@@ -1,15 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-const wechatRedirectCode = `
-  (function () {
-    var isWeChat = /MicroMessenger/i.test(navigator.userAgent);
-    if (isWeChat) {
-      location.replace('/wechat.html');
-    }
-  })();
-`;
-
 const navCards = [
   {
     id: 'daohang',
@@ -71,8 +62,13 @@ const navCards = [
 ---
 
 <Layout>
-  <script is:inline define:vars={{ wechatRedirectCode }}>
-    {wechatRedirectCode}
+  <script is:inline>
+    (function () {
+      var isWeChat = /MicroMessenger/i.test(navigator.userAgent);
+      if (isWeChat) {
+        location.replace('/wechat.html');
+      }
+    })();
   </script>
 
   <nav class="navbar">
@@ -146,10 +142,6 @@ const navCards = [
     </div>
     <p>© <span id="year">2026</span> 不白搞机 · 部分来源网络收集，侵权联系删除</p>
   </footer>
-
-  <script is:inline define:vars={{ wechatRedirectCode }}>
-    {wechatRedirectCode}
-  </script>
 
   <script>
     const startDate = new Date('2026-12-01 00:00:00');
