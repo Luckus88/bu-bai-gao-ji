@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.3, viewport-fit=cover">
+  <title>不白搞机 · 请用浏览器打开</title>
+  <script>
+    (function () {
+      var isWeChat = /MicroMessenger/i.test(navigator.userAgent);
+      var isHttp = location.protocol === 'http:' || location.protocol === 'https:';
+
+      // 被微信「在浏览器打开」后进入系统浏览器：自动回到主站首页
+      if (!isWeChat && isHttp) {
+        location.replace('/');
+      }
+    })();
+  </script>
+  <link rel="preload" as="image" href="/share.png">
+  <link rel="preload" as="image" href="/gallery.png">
+  <link rel="preload" as="image" href="/cube.png">
+  <link rel="preload" as="image" href="/browser.png">
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --text: #1c2430;
+      --text-2: #6b7686;
+      --line: #e9edf3;
+      --brand: #2563eb;
+      --brand-soft: #eaf1ff;
+      --radius: 28px;
+      --shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 18px 44px rgba(16, 24, 40, .10);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body { min-height: 100%; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: calc(36px + env(safe-area-inset-top)) 20px calc(32px + env(safe-area-inset-bottom));
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 360px;
+      margin: auto;
+      position: relative;
+    }
+
+    .head { text-align: center; position: relative; margin-bottom: 22px; }
+
+    .head-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: .5px;
+      color: var(--brand);
+    }
+
+    .check {
+      width: 28px;
+      height: 28px;
+      flex: none;
+      border-radius: 50%;
+      background: var(--brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .check svg { width: 16px; height: 16px; }
+
+    .head-sub {
+      margin-top: 10px;
+      font-size: 15px;
+      color: var(--text-2);
+    }
+
+    .head-sub b { color: var(--brand); font-weight: 600; }
+
+    .head-arrow {
+      position: fixed;
+      top: calc(env(safe-area-inset-top) + 14px);
+      right: 16px;
+      color: var(--brand);
+      pointer-events: none;
+      animation: arrow-nudge 1.4s ease-in-out infinite;
+    }
+
+    .head-arrow svg { width: 52px; height: 52px; }
+
+    @keyframes arrow-nudge {
+      0%, 100% { transform: translate(0, 0); opacity: .85; }
+      50% { transform: translate(6px, -7px); opacity: 1; }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 34px 24px 26px;
+      text-align: center;
+    }
+
+    .app-icon {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 18px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, #2f9e5f, #1f7a48);
+      box-shadow: 0 10px 24px rgba(16, 24, 40, .14);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .app-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .app-name {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: .5px;
+    }
+
+    .app-slogan {
+      margin-top: 10px;
+      font-size: 16px;
+      color: var(--text-2);
+      letter-spacing: 2px;
+    }
+
+    .divider {
+      margin: 20px 0 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-2);
+      font-size: 12.5px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .icon-row {
+      margin-top: 26px;
+      background: #f3f5f9;
+      border-radius: 18px;
+      padding: 16px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+    }
+
+    .icon-item {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(16, 24, 40, .06);
+    }
+
+    .icon-item img { width: 100%; height: 100%; object-fit: contain; }
+
+    .icon-item.active {
+      border: 2px solid var(--brand);
+    }
+
+    .copy-btn {
+      width: 100%;
+      margin-top: 20px;
+      padding: 14px 0;
+      border: 0;
+      border-radius: 14px;
+      background: var(--brand);
+      color: #fff;
+      font: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: .5px;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, .25);
+      transition: background .18s ease, transform .12s ease;
+    }
+
+    .copy-btn:active { transform: scale(.985); }
+
+    .copy-btn.copied {
+      background: #1f8a4c;
+      box-shadow: 0 8px 18px rgba(31, 138, 76, .22);
+    }
+
+    .copy-tip {
+      display: none;
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: #c47e1a;
+    }
+
+    .copy-tip.show { display: block; }
+
+    @media (max-width: 360px) {
+      .card { padding: 28px 18px 22px; }
+      .app-name { font-size: 23px; }
+      .head-title { font-size: 21px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <div class="head-arrow" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 38 C 18 27, 28 19, 37 13"/>
+          <polygon points="40.5,10.5 28.5,15 34.5,24.5" fill="currentColor" stroke="none"/>
+        </svg>
+      </div>
+      <div class="head-title">
+        <span class="check">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+        </span>
+        <span>从浏览器打开</span>
+      </div>
+      <p class="head-sub">点击右上角 <b>「···」</b>，选择在<b>浏览器</b>中打开</p>
+    </div>
+
+    <div class="card">
+      <div class="app-icon">
+        <img src="/logo.png" alt="不白搞机 logo" onerror="this.style.display='none'">
+      </div>
+
+      <div class="app-name">不白搞机</div>
+      <div class="app-slogan">搞的是机｜聊的是招</div>
+
+      <div class="icon-row">
+        <div class="icon-item"><img src="/share.png" alt="分享" loading="eager"></div>
+        <div class="icon-item"><img src="/gallery.png" alt="相册" loading="eager"></div>
+        <div class="icon-item"><img src="/cube.png" alt="合集" loading="eager"></div>
+        <div class="icon-item active"><img src="/browser.png" alt="浏览器" loading="eager"></div>
+      </div>
+
+      <div class="divider">或者复制后到浏览器访问</div>
+
+      <button class="copy-btn" id="copyBtn" type="button">复制链接</button>
+      <p class="copy-tip" id="copyTip" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var SITE_URL = 'https://xbgaoji.top';
+      var copyBtn = document.getElementById('copyBtn');
+      var copyTip = document.getElementById('copyTip');
+      var resetTimer = null;
+
+      function setCopiedState() {
+        copyBtn.textContent = '已复制';
+        copyBtn.classList.add('copied');
+        copyTip.classList.remove('show');
+        if (resetTimer) clearTimeout(resetTimer);
+        resetTimer = setTimeout(function () {
+          copyBtn.textContent = '复制链接';
+          copyBtn.classList.remove('copied');
+          resetTimer = null;
+        }, 2000);
+      }
+
+      function showFailTip() {
+        copyTip.textContent = '复制失败，请手动复制：' + SITE_URL;
+        copyTip.classList.add('show');
+      }
+
+      function fallbackCopy() {
+        return new Promise(function (resolve, reject) {
+          var ta = document.createElement('textarea');
+          ta.value = SITE_URL;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          ta.style.left = '-9999px';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, SITE_URL.length);
+
+          var ok = false;
+          try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+          document.body.removeChild(ta);
+          ok ? resolve() : reject();
+        });
+      }
+
+      function copyLink() {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(SITE_URL).catch(fallbackCopy);
+        }
+        return fallbackCopy();
+      }
+
+      copyBtn.addEventListener('click', function () {
+        copyLink().then(setCopiedState).catch(showFailTip);
+      });
+    })();
+  </script>
+</body>
+</html>

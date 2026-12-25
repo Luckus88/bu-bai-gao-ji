@@ -1,314 +1,265 @@
 ---
 import { getCollection } from 'astro:content';
+import '../../styles/websites.css';
 
 const websites = (await getCollection('websites', ({ data }) => !data.draft))
   .sort((a, b) => a.data.sort - b.data.sort);
+
+const siteData = websites.map((site) => ({
+  id: site.id,
+  title: site.data.title,
+  description: site.data.description,
+  url: site.data.url,
+  category: site.data.category || '在线网站',
+  icon: site.data.icon || site.data.title.trim().charAt(0).toUpperCase(),
+  featured: site.data.featured ?? false,
+}));
+
+const categories = ['全部站点', ...Array.from(new Set(siteData.map((site) => site.category)))];
+const siteDataJson = JSON.stringify(siteData).replace(/</g, '\\u003c');
+const categoriesJson = JSON.stringify(categories).replace(/</g, '\\u003c');
 ---
 
 <!doctype html>
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>在线网站 - 不白搞机</title>
-    <style>
-      :root {
-        --bg: #f6f7fb;
-        --card: #ffffff;
-        --text: #17181f;
-        --muted: #6b7280;
-        --line: #e8eaf1;
-        --primary: #4f46e5;
-        --primary-soft: #eef2ff;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--text);
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
-          "Microsoft YaHei", sans-serif;
-      }
-
-      .container {
-        width: min(1120px, calc(100% - 32px));
-        margin: 0 auto;
-        padding: 48px 0 72px;
-      }
-
-      .header {
-        margin-bottom: 28px;
-      }
-
-      .back {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        margin-bottom: 18px;
-        color: var(--muted);
-        text-decoration: none;
-        font-size: 14px;
-      }
-
-      .back:hover {
-        color: var(--primary);
-      }
-
-      h1 {
-        margin: 0 0 8px;
-        font-size: 32px;
-        line-height: 1.2;
-      }
-
-      .subtitle {
-        margin: 0;
-        color: var(--muted);
-        font-size: 15px;
-      }
-
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-        gap: 16px;
-      }
-
-      .card {
-        display: flex;
-        flex-direction: column;
-        gap: 14px;
-        padding: 20px;
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: 18px;
-        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
-      }
-
-      .card-top {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-      }
-
-      .icon {
-        width: 42px;
-        height: 42px;
-        flex: 0 0 42px;
-        display: grid;
-        place-items: center;
-        border-radius: 12px;
-        background: var(--primary-soft);
-        color: var(--primary);
-        font-weight: 700;
-      }
-
-      .title-wrap {
-        min-width: 0;
-      }
-
-      .title {
-        margin: 0;
-        font-size: 18px;
-        font-weight: 700;
-      }
-
-      .category {
-        display: inline-block;
-        margin-top: 4px;
-        color: var(--muted);
-        font-size: 12px;
-      }
-
-      .description {
-        margin: 0;
-        color: var(--muted);
-        font-size: 14px;
-        line-height: 1.7;
-      }
-
-      .footer {
-        display: flex;
-        justify-content: flex-end;
-        margin-top: auto;
-      }
-
-      .visit {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 9px 16px;
-        border: 0;
-        border-radius: 999px;
-        background: var(--primary);
-        color: #fff;
-        text-decoration: none;
-        font-size: 14px;
-        font-weight: 600;
-        cursor: pointer;
-      }
-
-      .visit:hover {
-        filter: brightness(1.05);
-      }
-
-      .modal {
-        position: fixed;
-        inset: 0;
-        z-index: 999;
-        display: none;
-        align-items: center;
-        justify-content: center;
-        padding: 20px;
-        pointer-events: none;
-      }
-
-      .modal.open {
-        display: flex;
-      }
-
-      .modal-card {
-        width: min(420px, 100%);
-        padding: 24px;
-        background: #fff;
-        border: 1px solid var(--line);
-        border-radius: 20px;
-        box-shadow: 0 24px 70px rgba(15, 23, 42, 0.22);
-        pointer-events: auto;
-      }
-
-      .modal-title {
-        margin: 0 0 10px;
-        font-size: 20px;
-        font-weight: 700;
-      }
-
-      .modal-text {
-        margin: 0 0 22px;
-        color: var(--muted);
-        font-size: 14px;
-        line-height: 1.8;
-        word-break: break-all;
-      }
-
-      .modal-actions {
-        display: flex;
-        justify-content: flex-end;
-        gap: 10px;
-      }
-
-      .btn {
-        padding: 9px 16px;
-        border-radius: 999px;
-        font-size: 14px;
-        font-weight: 600;
-        cursor: pointer;
-        border: 1px solid var(--line);
-      }
-
-      .btn-cancel {
-        background: #fff;
-        color: var(--muted);
-      }
-
-      .btn-confirm {
-        background: var(--primary);
-        color: #fff;
-        border-color: var(--primary);
-      }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>在线导航 · 不白搞机</title>
+    <meta name="description" content="不白搞机在线导航：收集整理的各类在线网站与常用站点，点开直达。" />
   </head>
   <body>
-    <main class="container">
-      <header class="header">
-        <a class="back" href="/">← 返回首页</a>
-        <h1>在线网站</h1>
-        <p class="subtitle">由 Astro 内容集合自动生成，后续可通过 CMS 管理。</p>
-      </header>
+    <nav class="websites-navbar">
+      <div class="websites-wrap websites-navbar-inner">
+        <div class="websites-brand">
+          <img class="websites-brand-logo" src="/logo.png" alt="不白搞机 logo" />
+          <span class="websites-brand-name">不白搞机</span>
+        </div>
+        <a class="websites-back-home" href="/">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+          返回首页
+        </a>
+      </div>
+    </nav>
 
-      <section class="grid">
-        {websites.map((site) => {
-          const firstLetter = site.data.title.trim().charAt(0).toUpperCase();
+    <div class="websites-wrap websites-current">
+      <a class="websites-current-home" href="/">首页</a>
+      <span class="websites-current-sep">/</span>
+      <span class="websites-current-page">在线导航</span>
+    </div>
 
-          return (
-            <article class="card">
-              <div class="card-top">
-                <div class="icon">
-                  {site.data.icon || firstLetter}
-                </div>
-                <div class="title-wrap">
-                  <h2 class="title">{site.data.title}</h2>
-                  <span class="category">{site.data.category}</span>
-                </div>
-              </div>
+    <header class="websites-wrap websites-hero">
+      <h1>在线导航</h1>
+      <p>收集整理的各类在线网站与常用站点，分类收录，点开直达。</p>
+      <div class="websites-search-pill" id="searchPill">
+        <span class="websites-live-dot"></span>
+        <svg class="websites-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-3.5-3.5" />
+        </svg>
+        <input id="searchInput" type="text" placeholder="搜一搜" />
+      </div>
+    </header>
 
-              <p class="description">{site.data.description}</p>
-
-              <div class="footer">
-                <button
-                  class="visit"
-                  type="button"
-                  data-title={site.data.title}
-                  data-url={site.data.url}
-                >
-                  前往
-                </button>
-              </div>
-            </article>
-          );
-        })}
-      </section>
+    <main class="websites-wrap">
+      <h2 class="websites-section-title" id="sectionTitle">全部站点</h2>
+      <div class="websites-chips" id="chips"></div>
+      <div class="websites-grid" id="grid"></div>
+      <div class="websites-empty-tip" id="emptyTip" style="display: none;">没有找到匹配的网站</div>
     </main>
 
-    <div class="modal" id="externalModal" aria-hidden="true">
-      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-        <h2 class="modal-title" id="modalTitle">即将离开本站</h2>
-        <p class="modal-text">
-          该网站来源于互联网，即将跳转至站外。请自行判断网站安全性。
-          <br />
-          <strong id="modalSiteName"></strong>
-          <br />
-          <span id="modalSiteUrl"></span>
-        </p>
-        <div class="modal-actions">
-          <button class="btn btn-cancel" type="button" id="cancelBtn">取消</button>
-          <a class="btn btn-confirm" id="confirmBtn" href="#" target="_blank" rel="noopener noreferrer">继续访问</a>
+    <footer class="websites-footer">
+      <a class="websites-back-link" href="/">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+        返回首页
+      </a>
+      <div class="websites-stats">
+        <span id="runTimeText"></span>
+        <span class="websites-stats-divider">|</span>
+        本站总访问：<span id="busuanzi_site_pv">加载中...</span> 次
+      </div>
+      <p>© <span id="year">2026</span> 不白搞机 · 部分来源网络收集，侵权联系删除</p>
+    </footer>
+
+    <div class="websites-modal-mask" id="modalMask">
+      <div class="websites-modal" role="dialog" aria-modal="true">
+        <h3>即将跳转到第三方网站</h3>
+        <p>本站收录的网站来源于互联网公开收集，页面内容与安全性请自行辨别，是否继续访问？</p>
+        <div class="websites-modal-actions">
+          <button class="websites-btn-cancel" id="modalCancel" type="button">取消</button>
+          <button class="websites-btn-ok" id="modalOk" type="button">继续访问</button>
         </div>
       </div>
     </div>
 
-    <script>
-      const modal = document.getElementById('externalModal');
-      const modalSiteName = document.getElementById('modalSiteName');
-      const modalSiteUrl = document.getElementById('modalSiteUrl');
-      const cancelBtn = document.getElementById('cancelBtn');
-      const confirmBtn = document.getElementById('confirmBtn');
+    <script define:vars={{ siteDataJson, categoriesJson }}>
+      const sites = JSON.parse(siteDataJson);
+      const categoryList = JSON.parse(categoriesJson);
+      const grid = document.getElementById('grid');
+      const emptyTip = document.getElementById('emptyTip');
+      const chipsEl = document.getElementById('chips');
+      const sectionTitle = document.getElementById('sectionTitle');
+      const searchInput = document.getElementById('searchInput');
+      const modalMask = document.getElementById('modalMask');
+      const modalOk = document.getElementById('modalOk');
+      let currentCat = '全部站点';
+      let pendingUrl = '';
 
-      let currentUrl = '';
+      function render(list) {
+        grid.innerHTML = '';
+        if (!list.length) {
+          emptyTip.style.display = 'block';
+          return;
+        }
+        emptyTip.style.display = 'none';
 
-      function closeModal() {
-        modal.classList.remove('open');
-        modal.setAttribute('aria-hidden', 'true');
+        const arrow = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+
+        list.forEach((item) => {
+          const card = document.createElement('article');
+          card.className = 'websites-card';
+          card.dataset.url = item.url || '';
+
+          const tagHtml = item.category
+            ? `<span class="websites-card-tag">${item.category}</span>`
+            : '';
+
+          const sideHtml = item.url
+            ? '<span class="websites-card-side"><span class="websites-side-dot"></span>站外链接</span>'
+            : '';
+
+          const btn = document.createElement('button');
+          btn.className = 'websites-btn-go';
+          btn.type = 'button';
+          btn.textContent = item.url ? '直达' : '暂未开放';
+          btn.insertAdjacentHTML('beforeend', arrow);
+
+          card.innerHTML =
+            '<div class="websites-card-body">' +
+              `<span class="websites-card-icon">${item.icon}</span>` +
+              '<div class="websites-card-main">' +
+                `<div class="websites-card-title">${item.title}${tagHtml}</div>` +
+                `<div class="websites-card-desc">${item.description}</div>` +
+              '</div>' +
+              '<div class="websites-card-foot">' +
+                '<span class="btn-slot"></span>' +
+                sideHtml +
+              '</div>' +
+            '</div>';
+
+          card.querySelector('.btn-slot').appendChild(btn);
+          grid.appendChild(card);
+        });
       }
 
-      document.querySelectorAll('.visit').forEach((button) => {
-        button.addEventListener('click', () => {
-          currentUrl = button.dataset.url;
-          modalSiteName.textContent = button.dataset.title;
-          modalSiteUrl.textContent = currentUrl;
-          confirmBtn.href = currentUrl;
-          modal.classList.add('open');
-          modal.setAttribute('aria-hidden', 'false');
+      function filtered() {
+        const keyword = searchInput.value.trim().toLowerCase();
+        return sites.filter((item) => {
+          const categoryOk = currentCat === '全部站点' || item.category === currentCat;
+          const keywordOk = !keyword || `${item.title}${item.description}${item.category}`.toLowerCase().includes(keyword);
+          return categoryOk && keywordOk;
         });
+      }
+
+      function applyFilter() {
+        render(filtered());
+      }
+
+      function syncChips() {
+        Array.prototype.forEach.call(chipsEl.children, (chip) => {
+          chip.classList.toggle('active', chip.dataset.cat === currentCat);
+        });
+      }
+
+      categoryList.forEach((category) => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = `websites-chip${category === currentCat ? ' active' : ''}`;
+        chip.dataset.cat = category;
+        chip.textContent = category;
+        chip.addEventListener('click', () => {
+          currentCat = category;
+          sectionTitle.textContent = category;
+          syncChips();
+          applyFilter();
+        });
+        chipsEl.appendChild(chip);
       });
 
-      cancelBtn.addEventListener('click', closeModal);
+      applyFilter();
+      searchInput.addEventListener('input', applyFilter);
+      document.getElementById('searchPill').addEventListener('click', () => searchInput.focus());
 
-      document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') closeModal();
+      function openModal(url) {
+        pendingUrl = url;
+        modalMask.classList.add('show');
+      }
+
+      function closeModal() {
+        pendingUrl = '';
+        modalMask.classList.remove('show');
+      }
+
+      document.getElementById('modalCancel').addEventListener('click', closeModal);
+      modalMask.addEventListener('click', (event) => {
+        if (event.target === modalMask) closeModal();
       });
+      modalOk.addEventListener('click', () => {
+        if (pendingUrl) window.open(pendingUrl, '_blank', 'noopener,noreferrer');
+        closeModal();
+      });
+
+      grid.addEventListener('click', (event) => {
+        const btn = event.target.closest('.websites-btn-go');
+        if (!btn) return;
+        const card = event.target.closest('.websites-card');
+        if (!card) return;
+        const url = card.dataset.url;
+        if (!url) return;
+        event.preventDefault();
+        if (/^https?:/.test(url)) openModal(url);
+        else window.location.href = url;
+      });
+
+      function leavePage(url) {
+        document.body.classList.add('page-leaving');
+        setTimeout(() => {
+          window.location.href = url;
+        }, 180);
+      }
+
+      document.addEventListener('click', (event) => {
+        const link = event.target.closest('a[href]');
+        if (!link) return;
+        const href = link.getAttribute('href');
+        if (link.target === '_blank') return;
+        if (/^https?:/.test(href)) return;
+        if (!href || href[0] === '#' || href === 'javascript:void(0)') return;
+        event.preventDefault();
+        leavePage(href);
+      });
+
+      window.addEventListener('pagehide', () => document.body.classList.remove('page-leaving'));
+      window.addEventListener('pageshow', () => document.body.classList.remove('page-leaving'));
+
+      const startDate = new Date('2026-12-01 00:00:00');
+      function calcRunTime() {
+        const now = new Date();
+        let years = 0;
+        while (new Date(startDate.getFullYear() + years + 1, startDate.getMonth(), startDate.getDate()) <= now) years++;
+        const anniversary = new Date(startDate.getFullYear() + years, startDate.getMonth(), startDate.getDate());
+        const diffDay = Math.floor((now - anniversary) / (1000 * 60 * 60 * 24));
+        const yearsText = years > 0 ? `${years} 年` : '';
+        document.getElementById('runTimeText').textContent = `本站已运行 ${(yearsText + ` ${diffDay} 天`).trim()}`;
+      }
+      calcRunTime();
+      document.getElementById('year').textContent = new Date().getFullYear();
     </script>
+
+    <script src="https://api.tssl.cc/busuanzi/3.6.9/busuanzi.min.js" defer></script>
   </body>
 </html>
