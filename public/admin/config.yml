@@ -1,9 +1,7 @@
 backend:
-  name: proxy
-  proxy_url: http://localhost:8081/api/v1
+  name: turbo-github
+  turbo_site_id: 40109ff6-f8d9-466c-b841-e58fcdcbc312
   branch: main
-  # 本地开发时使用本地代理；正式上线后再切换为 GitHub/Git Gateway 登录。
-  local_backend: true
 
 media_folder: "public/uploads"
 public_folder: "/uploads"
