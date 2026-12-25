@@ -1,0 +1,65 @@
+backend:
+  name: proxy
+  proxy_url: http://localhost:8081/api/v1
+  branch: main
+  # 本地开发时使用本地代理；正式上线后再切换为 GitHub/Git Gateway 登录。
+  local_backend: true
+
+media_folder: "public/uploads"
+public_folder: "/uploads"
+
+collections:
+  - name: websites
+    label: 在线网站
+    label_singular: 在线网站
+    folder: "src/content/websites"
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    summary: "{{title}} — {{category}}"
+    fields:
+      - label: 站点名称
+        name: title
+        widget: string
+        required: true
+      - label: 简介
+        name: description
+        widget: text
+        required: true
+      - label: 网站链接
+        name: url
+        widget: string
+        required: true
+        pattern: ["^https?://.+", "请输入以 http:// 或 https:// 开头的链接"]
+      - label: 分类
+        name: category
+        widget: string
+        default: 在线网站
+        required: false
+      - label: 图标文字
+        name: icon
+        widget: string
+        required: false
+        hint: 留空时自动取站点名称首字
+      - label: 置顶推荐
+        name: featured
+        widget: boolean
+        default: false
+      - label: 草稿（不显示在前台）
+        name: draft
+        widget: boolean
+        default: false
+      - label: 排序
+        name: sort
+        widget: number
+        value_type: int
+        default: 100
+        hint: 数字越小越靠前
+      - label: 发布时间
+        name: publishedAt
+        widget: datetime
+        required: false
+      - label: 备注/正文
+        name: body
+        widget: markdown
+        required: false

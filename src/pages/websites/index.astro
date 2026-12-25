@@ -1,0 +1,314 @@
+---
+import { getCollection } from 'astro:content';
+
+const websites = (await getCollection('websites', ({ data }) => !data.draft))
+  .sort((a, b) => a.data.sort - b.data.sort);
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>在线网站 - 不白搞机</title>
+    <style>
+      :root {
+        --bg: #f6f7fb;
+        --card: #ffffff;
+        --text: #17181f;
+        --muted: #6b7280;
+        --line: #e8eaf1;
+        --primary: #4f46e5;
+        --primary-soft: #eef2ff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+          "Microsoft YaHei", sans-serif;
+      }
+
+      .container {
+        width: min(1120px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 48px 0 72px;
+      }
+
+      .header {
+        margin-bottom: 28px;
+      }
+
+      .back {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 18px;
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 14px;
+      }
+
+      .back:hover {
+        color: var(--primary);
+      }
+
+      h1 {
+        margin: 0 0 8px;
+        font-size: 32px;
+        line-height: 1.2;
+      }
+
+      .subtitle {
+        margin: 0;
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 16px;
+      }
+
+      .card {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding: 20px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+      }
+
+      .card-top {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .icon {
+        width: 42px;
+        height: 42px;
+        flex: 0 0 42px;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        background: var(--primary-soft);
+        color: var(--primary);
+        font-weight: 700;
+      }
+
+      .title-wrap {
+        min-width: 0;
+      }
+
+      .title {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      .category {
+        display: inline-block;
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .description {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      .footer {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: auto;
+      }
+
+      .visit {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 9px 16px;
+        border: 0;
+        border-radius: 999px;
+        background: var(--primary);
+        color: #fff;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .visit:hover {
+        filter: brightness(1.05);
+      }
+
+      .modal {
+        position: fixed;
+        inset: 0;
+        z-index: 999;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        pointer-events: none;
+      }
+
+      .modal.open {
+        display: flex;
+      }
+
+      .modal-card {
+        width: min(420px, 100%);
+        padding: 24px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        box-shadow: 0 24px 70px rgba(15, 23, 42, 0.22);
+        pointer-events: auto;
+      }
+
+      .modal-title {
+        margin: 0 0 10px;
+        font-size: 20px;
+        font-weight: 700;
+      }
+
+      .modal-text {
+        margin: 0 0 22px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.8;
+        word-break: break-all;
+      }
+
+      .modal-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+      }
+
+      .btn {
+        padding: 9px 16px;
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        border: 1px solid var(--line);
+      }
+
+      .btn-cancel {
+        background: #fff;
+        color: var(--muted);
+      }
+
+      .btn-confirm {
+        background: var(--primary);
+        color: #fff;
+        border-color: var(--primary);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <a class="back" href="/">← 返回首页</a>
+        <h1>在线网站</h1>
+        <p class="subtitle">由 Astro 内容集合自动生成，后续可通过 CMS 管理。</p>
+      </header>
+
+      <section class="grid">
+        {websites.map((site) => {
+          const firstLetter = site.data.title.trim().charAt(0).toUpperCase();
+
+          return (
+            <article class="card">
+              <div class="card-top">
+                <div class="icon">
+                  {site.data.icon || firstLetter}
+                </div>
+                <div class="title-wrap">
+                  <h2 class="title">{site.data.title}</h2>
+                  <span class="category">{site.data.category}</span>
+                </div>
+              </div>
+
+              <p class="description">{site.data.description}</p>
+
+              <div class="footer">
+                <button
+                  class="visit"
+                  type="button"
+                  data-title={site.data.title}
+                  data-url={site.data.url}
+                >
+                  前往
+                </button>
+              </div>
+            </article>
+          );
+        })}
+      </section>
+    </main>
+
+    <div class="modal" id="externalModal" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <h2 class="modal-title" id="modalTitle">即将离开本站</h2>
+        <p class="modal-text">
+          该网站来源于互联网，即将跳转至站外。请自行判断网站安全性。
+          <br />
+          <strong id="modalSiteName"></strong>
+          <br />
+          <span id="modalSiteUrl"></span>
+        </p>
+        <div class="modal-actions">
+          <button class="btn btn-cancel" type="button" id="cancelBtn">取消</button>
+          <a class="btn btn-confirm" id="confirmBtn" href="#" target="_blank" rel="noopener noreferrer">继续访问</a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const modal = document.getElementById('externalModal');
+      const modalSiteName = document.getElementById('modalSiteName');
+      const modalSiteUrl = document.getElementById('modalSiteUrl');
+      const cancelBtn = document.getElementById('cancelBtn');
+      const confirmBtn = document.getElementById('confirmBtn');
+
+      let currentUrl = '';
+
+      function closeModal() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+      }
+
+      document.querySelectorAll('.visit').forEach((button) => {
+        button.addEventListener('click', () => {
+          currentUrl = button.dataset.url;
+          modalSiteName.textContent = button.dataset.title;
+          modalSiteUrl.textContent = currentUrl;
+          confirmBtn.href = currentUrl;
+          modal.classList.add('open');
+          modal.setAttribute('aria-hidden', 'false');
+        });
+      });
+
+      cancelBtn.addEventListener('click', closeModal);
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') closeModal();
+      });
+    </script>
+  </body>
+</html>
