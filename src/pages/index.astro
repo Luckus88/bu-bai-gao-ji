@@ -93,7 +93,7 @@ const navCards = [
 
   <header class="wrap hero">
     <h1>好资源，好工具 · <span class="hl">一点即达</span></h1>
-    <p>主打飞书资料 · AI 知识库 · 搞机软件，全量资源库持续更新。</p>
+    <p>优质在线站 · AI 知识库 · 搞机教程，全量资源库持续更新。</p>
   </header>
 
   <main class="wrap">
@@ -105,17 +105,15 @@ const navCards = [
             <span class={`card-icon icon-${item.iconBg}`}>
               <img class="card-icon-img" src={item.icon} alt="" />
             </span>
-            <div class="card-head-text">
-              <div class="card-title">{item.name}</div>
-              <div class="card-meta">{item.meta}</div>
+          <div class="card-head-text">
+            <div class="card-title">{item.name}</div>
+            <div class="card-extra">
+              {item.tags.map((tag) => <span class="tag">{tag}</span>)}
             </div>
+          </div>
           </div>
 
           <div class="card-desc">{item.desc}</div>
-
-          <div class="card-extra">
-            {item.tags.map((tag) => <span class="tag">{tag}</span>)}
-          </div>
 
           <div class="card-foot">
             <span class="card-side">
@@ -318,7 +316,7 @@ const navCards = [
 
   .hero p {
     margin-top: 14px;
-    font-size: clamp(14px, 1.8vw, 17px);
+    font-size: clamp(12.5px, 1.6vw, 15px);
     color: var(--text-2);
   }
 

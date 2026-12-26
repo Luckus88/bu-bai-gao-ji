@@ -1,5 +1,11 @@
 /* 在线导航列表页：列表卡片由脚本运行时生成，必须使用全局样式文件 */
 
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
 :root {
   --websites-bg: #f5f7fa;
   --websites-card: #ffffff;
@@ -90,14 +96,14 @@ body {
   flex: none;
   align-items: center;
   justify-content: center;
-  min-height: 32px;
+  min-height: 36px;
   gap: 7px;
-  padding: 5px 14px;
+  padding: 7px 16px;
   border: 1px solid var(--websites-line);
   border-radius: 999px;
   background: #fff;
   color: var(--websites-text-2);
-  font-size: 14.5px;
+  font-size: 13.5px;
   font-weight: 600;
   line-height: 1;
   transition: color 0.16s ease, border-color 0.16s ease;
@@ -112,7 +118,7 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding-top: 14px;
+  padding-top: 10px;
   font-size: 13px;
   color: var(--websites-text-2);
 }
@@ -136,7 +142,7 @@ body {
 }
 
 .websites-hero {
-  padding: 30px 0 22px;
+  padding: 18px 0 22px;
   text-align: center;
 }
 
@@ -165,11 +171,11 @@ body {
   align-items: center;
   gap: 10px;
   padding: 12px 18px;
-  border: 1px solid var(--websites-line);
+  border: 1px solid transparent;
   border-radius: 999px;
-  background: var(--websites-card);
-  box-shadow: var(--websites-shadow);
-  color: var(--websites-text);
+  background: #161d29;
+  box-shadow: 0 6px 16px rgba(16, 24, 40, 0.22);
+  color: #fff;
 }
 
 .websites-search-pill input {
@@ -178,29 +184,39 @@ body {
   border: 0;
   outline: 0;
   background: transparent;
-  color: var(--websites-text);
+  color: #fff;
   font: inherit;
   font-size: 15px;
 }
 
 .websites-search-pill input::placeholder {
-  color: var(--websites-text-2);
+  color: #9aa4b2;
 }
 
 .websites-live-dot {
-  width: 8px;
-  height: 8px;
+  width: 22px;
+  height: 22px;
   flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(52, 211, 153, 0.16);
+}
+
+.websites-live-dot::before {
+  content: "";
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   background: #34d399;
-  box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.2);
 }
 
 .websites-search-ico {
   width: 18px;
   height: 18px;
   flex: none;
-  color: var(--websites-text-2);
+  color: #c3cbd6;
 }
 
 .websites-section-title {
@@ -210,24 +226,81 @@ body {
   letter-spacing: 0.3px;
 }
 
-.websites-chips {
+.websites-chips-row {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   gap: 10px;
   margin: 0 0 16px;
 }
 
+.websites-chips {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.websites-chips::-webkit-scrollbar {
+  display: none;
+}
+
+#chipsAll {
+  flex: none;
+  overflow: visible;
+}
+
+.websites-chips-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.websites-chips-wrap::before,
+.websites-chips-wrap::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 24px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.websites-chips-wrap::before {
+  left: 0;
+  background: linear-gradient(to right, var(--websites-bg), transparent);
+}
+
+.websites-chips-wrap::after {
+  right: 0;
+  background: linear-gradient(to left, var(--websites-bg), transparent);
+}
+
+.websites-chips-wrap.has-overflow-left::before,
+.websites-chips-wrap.has-overflow-right::after {
+  opacity: 1;
+}
+
 .websites-chip {
   display: inline-flex;
+  flex: none;
   align-items: center;
   gap: 6px;
   padding: 8px 16px;
+  scroll-snap-align: start;
   border: 1px solid var(--websites-line);
   border-radius: 999px;
   background: #fff;
   color: var(--websites-text-2);
   font-size: 14px;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
   transition: all 0.16s ease;
 }
@@ -241,7 +314,7 @@ body {
   border-color: var(--websites-brand);
   background: var(--websites-brand);
   color: #fff;
-  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.32);
+  box-shadow: none;
 }
 
 .websites-grid {
@@ -286,6 +359,19 @@ body {
   color: var(--websites-brand);
   font-size: 24px;
   font-weight: 800;
+}
+
+.websites-card-icon-img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.websites-card-icon-text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .websites-card-main {
@@ -486,18 +572,18 @@ body {
   }
 
   .websites-back-home {
-    min-height: 32px;
-    padding: 5px 12px;
-    font-size: 13px;
+    min-height: 36px;
+    padding: 7px 16px;
+    font-size: 13.5px;
   }
 
   .websites-current {
-    padding-top: 12px;
+    padding-top: 8px;
     font-size: 12.5px;
   }
 
   .websites-hero {
-    padding: 24px 0 18px;
+    padding: 14px 0 18px;
   }
 
   .websites-search-pill {
@@ -508,6 +594,10 @@ body {
 
   .websites-search-pill input {
     min-width: 0;
+  }
+
+  .websites-chips-row {
+    gap: 8px;
   }
 
   .websites-chips {
@@ -538,6 +628,12 @@ body {
     height: 48px;
     border-radius: 14px;
     font-size: 21px;
+  }
+
+  .websites-card-icon-img {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
   }
 
   .websites-card-title {

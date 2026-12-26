@@ -34,11 +34,11 @@ collections:
         widget: string
         default: 在线网站
         required: false
-      - label: 图标文字
+      - label: 图标链接
         name: icon
         widget: string
         required: false
-        hint: 留空时自动取站点名称首字
+        hint: 可选填图片链接；留空时自动获取网站 favicon，加载失败显示名称首字
       - label: 置顶推荐
         name: featured
         widget: boolean

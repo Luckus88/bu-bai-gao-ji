@@ -5,15 +5,27 @@ import '../../styles/websites.css';
 const websites = (await getCollection('websites', ({ data }) => !data.draft))
   .sort((a, b) => a.data.sort - b.data.sort);
 
-const siteData = websites.map((site) => ({
-  id: site.id,
-  title: site.data.title,
-  description: site.data.description,
-  url: site.data.url,
-  category: site.data.category || '在线网站',
-  icon: site.data.icon || site.data.title.trim().charAt(0).toUpperCase(),
-  featured: site.data.featured ?? false,
-}));
+const siteData = websites.map((site) => {
+  const rawIcon = site.data.icon || '';
+  const fallback = site.data.title.trim().charAt(0).toUpperCase();
+  let favDomain = '';
+  try {
+    favDomain = new URL(site.data.url).hostname;
+  } catch {
+    favDomain = '';
+  }
+  return {
+    id: site.id,
+    title: site.data.title,
+    description: site.data.description,
+    url: site.data.url,
+    category: site.data.category || '在线网站',
+    manualIcon: /^https?:\/\//i.test(rawIcon) ? rawIcon : '',
+    favDomain,
+    fallback,
+    featured: site.data.featured ?? false,
+  };
+});
 
 const categories = ['全部站点', ...Array.from(new Set(siteData.map((site) => site.category)))];
 const siteDataJson = JSON.stringify(siteData).replace(/</g, '\\u003c');
@@ -24,9 +36,9 @@ const categoriesJson = JSON.stringify(categories).replace(/</g, '\\u003c');
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.2, viewport-fit=cover" />
     <title>在线导航 · 不白搞机</title>
-    <meta name="description" content="不白搞机在线导航：收集整理的各类在线网站与常用站点，点开直达。" />
+    <meta name="description" content="不白搞机在线导航：收集整理的各类在线网站与常用站点，分类收录。" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
@@ -54,7 +66,7 @@ const categoriesJson = JSON.stringify(categories).replace(/</g, '\\u003c');
     <header class="websites-hero">
       <div class="websites-wrap">
         <h1>在线导航</h1>
-        <p>收集整理的各类在线网站与常用站点，分类收录，点开直达。</p>
+        <p>收集整理的各类在线网站与常用站点，分类收录。</p>
       </div>
       <div class="websites-wrap websites-search-wrap">
         <div class="websites-search-pill" id="searchPill">
@@ -70,7 +82,12 @@ const categoriesJson = JSON.stringify(categories).replace(/</g, '\\u003c');
 
     <main class="websites-wrap">
       <h2 class="websites-section-title" id="sectionTitle">全部站点</h2>
-      <div class="websites-chips" id="chips"></div>
+      <div class="websites-chips-row">
+        <div class="websites-chips" id="chipsAll"></div>
+        <div class="websites-chips-wrap">
+          <div class="websites-chips" id="chips"></div>
+        </div>
+      </div>
       <div class="websites-grid" id="grid"></div>
       <div class="websites-empty-tip" id="emptyTip" style="display: none;">没有找到匹配的网站</div>
     </main>
@@ -107,6 +124,8 @@ const categoriesJson = JSON.stringify(categories).replace(/</g, '\\u003c');
       const grid = document.getElementById('grid');
       const emptyTip = document.getElementById('emptyTip');
       const chipsEl = document.getElementById('chips');
+      const chipsAllEl = document.getElementById('chipsAll');
+      const chipsWrap = chipsEl.parentElement;
       const sectionTitle = document.getElementById('sectionTitle');
       const searchInput = document.getElementById('searchInput');
       const modalMask = document.getElementById('modalMask');
@@ -143,9 +162,39 @@ const categoriesJson = JSON.stringify(categories).replace(/</g, '\\u003c');
           btn.textContent = item.url ? '直达' : '暂未开放';
           btn.insertAdjacentHTML('beforeend', arrow);
 
-          card.innerHTML =
+          const iconSlot = document.createElement('span');
+          iconSlot.className = 'websites-card-icon';
+
+          const fallbackSpan = document.createElement('span');
+          fallbackSpan.className = 'websites-card-icon-text';
+          fallbackSpan.textContent = item.fallback;
+
+          const img = document.createElement('img');
+  img.className = 'websites-card-icon-img';
+  img.alt = item.title + ' 图标';
+  img.loading = 'lazy';
+
+  const primarySrc = item.manualIcon || (item.favDomain ? `https://a.favicon.im/${item.favDomain}?larger=true` : '');
+  let usedFallback = false;
+
+  function showFallback() {
+    if (usedFallback) return;
+    usedFallback = true;
+    img.remove();
+    iconSlot.appendChild(fallbackSpan);
+  }
+
+  if (primarySrc) {
+    img.onerror = showFallback;
+    img.src = primarySrc;
+    iconSlot.appendChild(img);
+  } else {
+    iconSlot.appendChild(fallbackSpan);
+  }
+
+  card.innerHTML =
             '<div class="websites-card-body">' +
-              `<span class="websites-card-icon">${item.icon}</span>` +
+              '<span class="websites-card-icon-slot"></span>' +
               '<div class="websites-card-main">' +
                 `<div class="websites-card-title">${item.title}${tagHtml}</div>` +
                 `<div class="websites-card-desc">${item.description}</div>` +
@@ -156,8 +205,9 @@ const categoriesJson = JSON.stringify(categories).replace(/</g, '\\u003c');
               '</div>' +
             '</div>';
 
-          card.querySelector('.btn-slot').appendChild(btn);
-          grid.appendChild(card);
+  card.querySelector('.websites-card-icon-slot').replaceWith(iconSlot);
+  card.querySelector('.btn-slot').appendChild(btn);
+  grid.appendChild(card);
         });
       }
 
@@ -174,8 +224,20 @@ const categoriesJson = JSON.stringify(categories).replace(/</g, '\\u003c');
         render(filtered());
       }
 
+      function updateChipsFade() {
+        const { scrollLeft, scrollWidth, clientWidth } = chipsEl;
+        chipsWrap.classList.toggle('has-overflow-left', scrollLeft > 2);
+        chipsWrap.classList.toggle('has-overflow-right', scrollLeft + clientWidth < scrollWidth - 2);
+      }
+
+      chipsEl.addEventListener('scroll', updateChipsFade);
+      window.addEventListener('resize', updateChipsFade);
+
       function syncChips() {
         Array.prototype.forEach.call(chipsEl.children, (chip) => {
+          chip.classList.toggle('active', chip.dataset.cat === currentCat);
+        });
+        Array.prototype.forEach.call(chipsAllEl.children, (chip) => {
           chip.classList.toggle('active', chip.dataset.cat === currentCat);
         });
       }
@@ -190,12 +252,18 @@ const categoriesJson = JSON.stringify(categories).replace(/</g, '\\u003c');
           currentCat = category;
           sectionTitle.textContent = category;
           syncChips();
+          chip.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
           applyFilter();
         });
-        chipsEl.appendChild(chip);
+        if (category === '全部站点') {
+          chipsAllEl.appendChild(chip);
+        } else {
+          chipsEl.appendChild(chip);
+        }
       });
 
       applyFilter();
+      updateChipsFade();
       searchInput.addEventListener('input', applyFilter);
       document.getElementById('searchPill').addEventListener('click', () => searchInput.focus());
 
