@@ -140,6 +140,10 @@ body {
   text-align: center;
 }
 
+.websites-search-wrap {
+  margin-top: 20px;
+}
+
 .websites-hero h1 {
   font-size: clamp(26px, 4vw, 36px);
   font-weight: 900;
@@ -155,8 +159,9 @@ body {
 .websites-search-pill {
   width: 100%;
   max-width: 340px;
-  margin: 20px auto 8px;
+  margin: 0 auto 8px;
   display: flex;
+  box-sizing: border-box;
   align-items: center;
   gap: 10px;
   padding: 12px 18px;

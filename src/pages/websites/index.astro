@@ -51,16 +51,20 @@ const categoriesJson = JSON.stringify(categories).replace(/</g, '\\u003c');
       <span class="websites-current-page">在线导航</span>
     </div>
 
-    <header class="websites-wrap websites-hero">
-      <h1>在线导航</h1>
-      <p>收集整理的各类在线网站与常用站点，分类收录，点开直达。</p>
-      <div class="websites-search-pill" id="searchPill">
-        <span class="websites-live-dot"></span>
-        <svg class="websites-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <circle cx="11" cy="11" r="7" />
-          <path d="M20 20l-3.5-3.5" />
-        </svg>
-        <input id="searchInput" type="text" placeholder="搜一搜" />
+    <header class="websites-hero">
+      <div class="websites-wrap">
+        <h1>在线导航</h1>
+        <p>收集整理的各类在线网站与常用站点，分类收录，点开直达。</p>
+      </div>
+      <div class="websites-wrap websites-search-wrap">
+        <div class="websites-search-pill" id="searchPill">
+          <span class="websites-live-dot"></span>
+          <svg class="websites-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" />
+          </svg>
+          <input id="searchInput" type="text" placeholder="搜一搜" />
+        </div>
       </div>
     </header>
 
