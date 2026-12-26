@@ -8,12 +8,10 @@
     (function () {
       var ua = navigator.userAgent;
       var isWeChat = /MicroMessenger/i.test(ua);
-      var isQQ = /\bQQ\//i.test(ua);
-      var isInApp = isWeChat || isQQ;
       var isHttp = location.protocol === 'http:' || location.protocol === 'https:';
 
       // 被引导到系统浏览器后：自动回到主站首页
-      if (!isInApp && isHttp) {
+      if (!isWeChat && isHttp) {
         location.replace('/');
       }
     })();

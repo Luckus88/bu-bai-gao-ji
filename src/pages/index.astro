@@ -67,8 +67,10 @@ const navCards = [
       var ua = navigator.userAgent;
       var isWeChat = /MicroMessenger/i.test(ua);
       var isQQ = /\bQQ\//i.test(ua);
-      if (isWeChat || isQQ) {
+      if (isWeChat) {
         location.replace('/wechat.html');
+      } else if (isQQ) {
+        location.replace('/qq.html');
       }
     })();
   </script>
