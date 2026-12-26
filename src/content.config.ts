@@ -15,7 +15,7 @@ const websites = defineCollection({
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
     sort: z.number().default(100),
-    publishedAt: z.coerce.date().optional(),
+    publishedAt: z.coerce.date().optional().or(z.literal('')),
   }),
 });
 
