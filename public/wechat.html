@@ -6,11 +6,14 @@
   <title>不白搞机 · 请用浏览器打开</title>
   <script>
     (function () {
-      var isWeChat = /MicroMessenger/i.test(navigator.userAgent);
+      var ua = navigator.userAgent;
+      var isWeChat = /MicroMessenger/i.test(ua);
+      var isQQ = /\bQQ\//i.test(ua);
+      var isInApp = isWeChat || isQQ;
       var isHttp = location.protocol === 'http:' || location.protocol === 'https:';
 
-      // 被微信「在浏览器打开」后进入系统浏览器：自动回到主站首页
-      if (!isWeChat && isHttp) {
+      // 被引导到系统浏览器后：自动回到主站首页
+      if (!isInApp && isHttp) {
         location.replace('/');
       }
     })();

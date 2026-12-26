@@ -42,6 +42,16 @@ const categoriesJson = JSON.stringify(categories).replace(/</g, '\\u003c');
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
+    <script is:inline>
+      (function () {
+        var ua = navigator.userAgent;
+        var isWeChat = /MicroMessenger/i.test(ua);
+        var isQQ = /\bQQ\//i.test(ua);
+        if (isWeChat || isQQ) {
+          location.replace('/wechat.html');
+        }
+      })();
+    </script>
     <nav class="websites-navbar">
       <div class="websites-wrap websites-navbar-inner">
         <div class="websites-brand">
