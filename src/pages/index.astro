@@ -137,12 +137,32 @@ const navCards = [
   </main>
 
   <footer class="footer">
-    <div class="stats">
+    <div class="footer-runtime">
+      <svg class="footer-planet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="7" />
+        <ellipse cx="12" cy="12" rx="11" ry="3.6" transform="rotate(-20 12 12)" />
+      </svg>
       <span id="runTimeText"></span>
-      <span class="stats-divider">|</span>
-      本站总访问：<span id="busuanzi_site_pv">加载中...</span> 次
     </div>
-    <p>© <span id="year">2026</span> 不白搞机 · 部分来源网络收集，侵权联系删除</p>
+    <div class="footer-stats">
+      <div class="footer-stat">
+        <div class="footer-stat-num" id="busuanzi_today_uv">加载中</div>
+        <div class="footer-stat-label">今日访客</div>
+      </div>
+      <div class="footer-stat">
+        <div class="footer-stat-num" id="busuanzi_today_pv">加载中</div>
+        <div class="footer-stat-label">今日访问</div>
+      </div>
+      <div class="footer-stat">
+        <div class="footer-stat-num" id="busuanzi_site_uv">加载中</div>
+        <div class="footer-stat-label">累计访客</div>
+      </div>
+      <div class="footer-stat">
+        <div class="footer-stat-num" id="busuanzi_site_pv">加载中</div>
+        <div class="footer-stat-label">累计访问</div>
+      </div>
+    </div>
+    <p class="footer-copy">© <span id="year">2026</span> 不白搞机 · 部分来源网络收集，侵权联系删除</p>
   </footer>
 
   <script>
@@ -497,20 +517,57 @@ const navCards = [
   }
 
   .footer {
-    padding: 26px 0 10px;
-    border-top: 1px solid var(--line);
+    padding: 30px 0 16px;
     color: #9aa4b2;
     text-align: center;
     font-size: 12.5px;
   }
 
-  .stats {
-    margin-bottom: 6px;
-    line-height: 1.7;
+  .footer-runtime {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    font-size: 13.5px;
+    color: var(--text-2);
   }
 
-  .stats-divider {
-    margin: 0 6px;
+  .footer-planet {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    color: var(--brand);
+  }
+
+  .footer-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px 40px;
+    margin-bottom: 18px;
+  }
+
+  .footer-stat {
+    min-width: 72px;
+  }
+
+  .footer-stat-num {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .footer-stat-label {
+    margin-top: 2px;
+    font-size: 12px;
+    color: var(--text-2);
+  }
+
+  .footer-copy {
+    font-size: 12.5px;
+    color: #9aa4b2;
   }
 
   @media (max-width: 860px) {

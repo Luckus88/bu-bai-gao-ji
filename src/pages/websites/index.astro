@@ -111,12 +111,32 @@ const categoriesJson = JSON.stringify(categories).replace(/</g, '\\u003c');
         </svg>
         返回首页
       </a>
-      <div class="websites-stats">
+      <div class="websites-runtime">
+        <svg class="websites-planet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="7" />
+          <ellipse cx="12" cy="12" rx="11" ry="3.6" transform="rotate(-20 12 12)" />
+        </svg>
         <span id="runTimeText"></span>
-        <span class="websites-stats-divider">|</span>
-        本站总访问：<span id="busuanzi_site_pv">加载中...</span> 次
       </div>
-      <p>© <span id="year">2026</span> 不白搞机 · 部分来源网络收集，侵权联系删除</p>
+      <div class="websites-stats">
+        <div class="websites-stat">
+          <div class="websites-stat-num" id="busuanzi_today_uv">加载中</div>
+          <div class="websites-stat-label">今日访客</div>
+        </div>
+        <div class="websites-stat">
+          <div class="websites-stat-num" id="busuanzi_today_pv">加载中</div>
+          <div class="websites-stat-label">今日访问</div>
+        </div>
+        <div class="websites-stat">
+          <div class="websites-stat-num" id="busuanzi_site_uv">加载中</div>
+          <div class="websites-stat-label">累计访客</div>
+        </div>
+        <div class="websites-stat">
+          <div class="websites-stat-num" id="busuanzi_site_pv">加载中</div>
+          <div class="websites-stat-label">累计访问</div>
+        </div>
+      </div>
+      <p class="websites-copy">© <span id="year">2026</span> 不白搞机 · 部分来源网络收集，侵权联系删除</p>
     </footer>
 
     <div class="websites-modal-mask" id="modalMask">
