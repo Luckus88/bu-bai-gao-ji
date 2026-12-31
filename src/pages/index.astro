@@ -96,8 +96,47 @@ const navCards = [
   </nav>
 
   <header class="wrap hero">
-    <h1>好资源，好工具 · <span class="hl">一点即达</span></h1>
-    <p>优质在线站 · AI 知识库 · 搞机教程，全量资源库持续更新。</p>
+    <div class="hero-card">
+      <canvas class="hero-ink" id="heroInk" aria-hidden="true"></canvas>
+      <div class="hero-card__inner">
+        <span class="hero-identity"><i></i><span>不白搞机</span></span>
+        <h1 class="hero-title">搞的是机，聊的是招</h1>
+        <p class="hero-subtitle"><span class="type-target">不追热点，只追那点不肯灭的喜欢</span></p>
+        <nav class="hero-nav" aria-label="首页快捷入口">
+          <a href="#">
+            <svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="currentColor" d="M5 21q-.825 0-1.412-.587T3 19V5q0-.825.588-1.412T5 3h14q.825 0 1.413.588T21 5v14q0 .825-.587 1.413T19 21zm2-4h7v-2H7zm0-4h10v-2H7zm0-4h10V7H7z"></path></svg>
+            <span>文章</span>
+          </a>
+          <a href="#">
+            <svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="currentColor" d="M11 17H7q-2.075 0-3.537-1.463T2 12t1.463-3.537T7 7h4v2H7q-1.25 0-2.125.875T4 12t.875 2.125T7 15h4zm-3-4v-2h8v2zm5 4v-2h4q1.25 0 2.125-.875T20 12t-.875-2.125T17 9h-4V7h4q2.075 0 3.538 1.463T22 12t-1.463 3.538T17 17z"></path></svg>
+            <span>友链</span>
+          </a>
+          <a href="#">
+            <svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="currentColor" d="M5 21q-.825 0-1.412-.587T3 19v-6q0-.825.588-1.412T5 11t1.413.588T7 13v6q0 .825-.587 1.413T5 21m7 0q-.825 0-1.412-.587T10 19V5q0-.825.588-1.412T12 3t1.413.588T14 5v14q0 .825-.587 1.413T12 21m7 0q-.825 0-1.412-.587T17 19v-9q0-.825.588-1.412T19 8t1.413.588T21 10v9q0 .825-.587 1.413T19 21"></path></svg>
+            <span>站点统计</span>
+          </a>
+          <a href="#">
+            <svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="currentColor" d="M11 17h2v-6h-2zm1.713-8.287Q13 8.425 13 8t-.288-.712T12 7t-.712.288T11 8t.288.713T12 9t.713-.288M12 22q-2.075 0-3.9-.788t-3.175-2.137T2.788 15.9T2 12t.788-3.9t2.137-3.175T8.1 2.788T12 2t3.9.788t3.175 2.137T21.213 8.1T22 12t-.788 3.9t-2.137 3.175t-3.175 2.138T12 22"></path></svg>
+            <span>关于</span>
+          </a>
+        </nav>
+        <div class="hero-ribbons">
+          <a class="ribbon ribbon--pink" href="https://github.com/" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg>
+          </a>
+          <button type="button" class="ribbon ribbon--yellow" data-copy="1825053706@qq.com" title="邮箱" aria-label="邮箱">
+            <svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="currentColor" d="M4 20q-.825 0-1.412-.587T2 18V6q0-.825.588-1.412T4 4h16q.825 0 1.413.588T22 6v12q0 .825-.587 1.413T20 20zm8-7l8-5V6l-8 5l-8-5v2z"></path></svg>
+          </button>
+          <a class="ribbon ribbon--green" href="https://qun.qq.com/universal-share/share?ac=1&authKey=WPUeJrcrTm8msCsvgG7RhVqY8LR4sWZLSBmdUYEWWlI0cmxb%2BsgUt8GOYKnFYuhZ&busi_data=eyJncm91cENvZGUiOiI3OTIwNDU1NjciLCJ0b2tlbiI6ImJ4b1FIVFRjSHhDRDlYMXdtdFhxMEdjZmliZXh1TkREeG9kTHRJNVJORmZYR0d6VS9xaVJwS3owVW5Nb1ZRWU0iLCJ1aW4iOiIxODI1MDUzNzA2In0%3D&data=mqYMAIECrZssSgkCGtlrsSHxL6ThWTdvP5e-gpY7Cf1nekZCMwrre8RZpqe9Affhu4goQgMRm2-fz42wO1IkFw&svctype=4&tempid=h5_group_info" target="_blank" rel="noopener noreferrer" title="QQ群" aria-label="QQ群">
+            <svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="currentColor" d="M8.5 11a3 3 0 1 0-3-3 3 3 0 0 0 3 3zm0 1.5c-2.33 0-7 1.17-7 3.5V19h7v-3c0-.93.38-1.78 1-2.4-.3-.07-.64-.1-1-.1zM15.5 11a3 3 0 1 0-3-3 3 3 0 0 0 3 3zm0 1.5c-.36 0-.7.03-1 .1.62.62 1 1.47 1 2.4v3h7v-3c0-2.33-4.67-3.5-7-3.5z"></path></svg>
+          </a>
+          <button type="button" class="ribbon ribbon--blue" data-open-qrcode title="公众号" aria-label="公众号">
+            <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"></path><path d="M15 9h3a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-1v2l-3-2"></path></svg>
+          </button>
+        </div>
+      </div>
+      <span class="hero-note" aria-hidden="true">欢迎访问</span>
+    </div>
   </header>
 
   <main class="wrap">
@@ -105,6 +144,9 @@ const navCards = [
     <div class="grid">
       {navCards.map((item) => (
         <article class={`card ${item.cardBg}`} id={item.id}>
+          <span class="card-watermark" aria-hidden="true">
+            <img src={item.icon} alt="" />
+          </span>
           <div class="card-top">
             <span class={`card-icon icon-${item.iconBg}`}>
               <img class="card-icon-img" src={item.icon} alt="" />
@@ -144,7 +186,6 @@ const navCards = [
       <div class="footer-card">
         <div class="footer-intro">
           <div class="footer-identity">
-            <div class="footer-sign">不追热点，只追那点不肯灭的喜欢</div>
             <nav class="footer-nav" aria-label="页脚快捷导航">
               <a href="https://xbgaoji.top/" target="_blank" rel="noopener noreferrer" title="博客">
                 <svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10 12 4l7 6v8q0 3-3 3H8q-3 0-3-3Z" fill="var(--brand)" fill-opacity=".23" stroke="none"></path><path d="M2.3 10.6 10 4a3 3 0 0 1 4 0l7.7 6.6M4.7 8.8v9a3 3 0 0 0 3 3h8.6a3 3 0 0 0 3-3v-9"></path><path d="M10 16.8h4" stroke="var(--brand)"></path></g></svg>
@@ -295,6 +336,106 @@ const navCards = [
     document.querySelectorAll('[data-open-qrcode]').forEach(btn => btn.addEventListener('click', openModal));
     document.querySelectorAll('[data-close-qrcode]').forEach(el => el.addEventListener('click', closeModal));
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    // 副标题打字机动效
+    const typeEl = document.querySelector('.type-target');
+    if (typeEl) {
+      const fullText = typeEl.textContent;
+      const reducedType = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reducedType) {
+        typeEl.textContent = '';
+        let ti = 0;
+        let deleting = false;
+        const typeSpeed = 110;
+        const delSpeed = 60;
+        const holdTime = 2000;
+        const pauseTime = 400;
+        const step = () => {
+          if (!deleting) {
+            ti += 1;
+            typeEl.textContent = fullText.slice(0, ti);
+            if (ti >= fullText.length) {
+              deleting = true;
+              setTimeout(step, holdTime);
+            } else {
+              setTimeout(step, typeSpeed);
+            }
+          } else {
+            ti -= 1;
+            typeEl.textContent = fullText.slice(0, ti);
+            if (ti <= 0) {
+              deleting = false;
+              setTimeout(step, pauseTime);
+            } else {
+              setTimeout(step, delSpeed);
+            }
+          }
+        };
+        step();
+      }
+    }
+
+    // 顶部卡片墨水扩散 / 光斑漂浮 Canvas 动画
+    const ink = document.getElementById('heroInk');
+    if (ink) {
+      const ictx = ink.getContext('2d');
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let iw = 0, ih = 0;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const palette = ['#62b1f9', '#5cc8e6', '#8a9bf0', '#7fc4f0'];
+      const blobs = Array.from({ length: 10 }, (_, i) => ({
+    nx: 0.14 + 0.72 * ((i * 0.37 + 0.13) % 1),
+    ny: 0.18 + 0.64 * ((i * 0.53 + 0.21) % 1),
+    r: 0.20 + 0.10 * ((i * 0.29) % 1),
+    color: palette[i % palette.length],
+    drift: 0.06 + 0.02 * (i % 3),
+    phase: i * 1.7,
+    speed: 0.18 + 0.06 * (i % 3),
+    alpha: 0.08 + 0.02 * (i % 3)
+  }));
+
+      function sizeInk() {
+        const r = ink.getBoundingClientRect();
+        iw = r.width;
+        ih = r.height;
+        ink.width = Math.round(iw * dpr);
+        ink.height = Math.round(ih * dpr);
+        ictx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function drawInk(t) {
+        ictx.clearRect(0, 0, iw, ih);
+        const minSide = Math.min(iw, ih);
+    blobs.forEach(b => {
+      const dx = Math.sin(t * b.speed + b.phase) * b.drift * iw;
+      const dy = Math.cos(t * b.speed * 0.8 + b.phase) * b.drift * ih;
+      const cx = b.nx * iw + dx;
+      const cy = b.ny * ih + dy;
+      const breathe = 0.85 + 0.15 * Math.sin(t * b.speed * 1.6 + b.phase);
+      const R = b.r * minSide * breathe;
+      const g = ictx.createRadialGradient(cx, cy, 0, cx, cy, R);
+      g.addColorStop(0, b.color + Math.round(b.alpha * 255).toString(16).padStart(2, '0'));
+      g.addColorStop(1, b.color + '00');
+      ictx.fillStyle = g;
+      ictx.beginPath();
+      ictx.arc(cx, cy, R, 0, Math.PI * 2);
+      ictx.fill();
+    });
+      }
+
+      function frame(ts) {
+        drawInk(ts / 1000);
+        if (!reduced) requestAnimationFrame(frame);
+      }
+
+      sizeInk();
+      if (reduced) drawInk(0); else requestAnimationFrame(frame);
+      window.addEventListener('resize', () => {
+        sizeInk();
+        if (reduced) drawInk(0);
+      });
+    }
   </script>
 
   <script src="https://api.tssl.cc/busuanzi/3.6.9/busuanzi.min.js" defer></script>
@@ -302,16 +443,16 @@ const navCards = [
 
 <style>
   :root {
-    --bg: #f5f7fa;
+    --bg: #f4f3ef;
     --card: #ffffff;
-    --text: #161d29;
-    --text-2: #6b7686;
-    --line: #e9edf3;
-    --brand: #2563eb;
-    --brand-soft: #eaf1ff;
-    --dark: #161d29;
+    --text: #211f1b;
+    --text-2: #6e6a61;
+    --line: #e8e5dd;
+    --brand: #3f8df0;
+    --brand-soft: #edf3fc;
+    --dark: #211f1b;
     --radius: 16px;
-    --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 24px rgba(16, 24, 40, 0.06);
+    --shadow: 0 1px 2px rgba(60, 50, 30, 0.05), 0 8px 24px rgba(60, 50, 30, 0.07);
   }
 
   * {
@@ -331,12 +472,7 @@ const navCards = [
     font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
-    background:
-      radial-gradient(rgba(37, 99, 235, 0.08) 1px, transparent 1px),
-      radial-gradient(900px 420px at 85% -10%, rgba(37, 99, 235, 0.1), transparent 60%),
-      radial-gradient(700px 360px at -10% 0%, rgba(56, 178, 100, 0.08), transparent 60%),
-      var(--bg);
-    background-size: 22px 22px, auto, auto, auto;
+    background: var(--bg);
     animation: pageIn 0.28s ease;
   }
 
@@ -365,7 +501,7 @@ const navCards = [
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgba(245, 247, 250, 0.82);
+    background: rgba(255, 255, 255, 0.82);
     backdrop-filter: saturate(1.4) blur(12px);
     -webkit-backdrop-filter: saturate(1.4) blur(12px);
     border-bottom: 1px solid transparent;
@@ -415,40 +551,216 @@ const navCards = [
     align-items: center;
     justify-content: center;
     min-height: 36px;
-    background: var(--dark);
+    background: linear-gradient(180deg, #62b1f9 0%, #3f8df0 100%);
     color: #fff;
     font-size: 13.5px;
     font-weight: 600;
     padding: 7px 16px;
     border-radius: 999px;
-    transition: opacity 0.16s ease, transform 0.16s ease;
+    box-shadow: 0 6px 16px rgba(63, 141, 240, 0.3);
+    transition: opacity 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
   }
 
   .cta:hover {
-    opacity: 0.9;
+    opacity: 0.92;
     transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(63, 141, 240, 0.4);
   }
 
   .hero {
-    padding: 56px 0 34px;
+    padding: 32px 0 48px;
+  }
+
+  .hero-card {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    padding: 24px 30.4px 0;
     text-align: center;
+    overflow: visible;
   }
 
-  .hero h1 {
-    font-size: clamp(30px, 5.4vw, 46px);
-    font-weight: 900;
-    letter-spacing: 0.5px;
-    line-height: 1.25;
+  .hero-ink {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    display: block;
+    z-index: 0;
+    border-radius: 20px;
   }
 
-  .hero h1 .hl {
-    color: var(--brand);
+  .hero-card__inner {
+    position: relative;
+    z-index: 1;
+    padding-top: 16px;
   }
 
-  .hero p {
-    margin-top: 14px;
-    font-size: clamp(12.5px, 1.6vw, 15px);
+  .hero-identity {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6.4px;
     color: var(--text-2);
+    font-size: 11.84px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 5.6px;
+  }
+
+  .hero-identity i {
+    display: block;
+    width: 6.7px;
+    height: 6.7px;
+    border-radius: 1px;
+    background: #f2a7b6;
+  }
+
+  .hero-title {
+    display: inline-block;
+    position: relative;
+    padding-bottom: 10px;
+    font-size: clamp(22px, 3.6vw, 29.3px);
+    font-weight: 800;
+    letter-spacing: 1.76px;
+    line-height: 1.3;
+    color: var(--text);
+    font-family: "LXGW WenKai Screen", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  }
+
+  .hero-title::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 7px;
+    background-repeat: repeat-x;
+    background-position: 0 50%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='8' viewBox='0 0 18 8'%3E%3Cpath d='M0 4C1.5 1.1 3 1.1 4.5 4S7.5 6.9 9 4S12 1.1 13.5 4S16.5 6.9 18 4' fill='none' stroke='%23f2b3bf' stroke-linecap='round' stroke-width='3.2' opacity='.62'/%3E%3C/svg%3E");
+  }
+
+  .hero-subtitle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 15.2px;
+    font-size: 14.72px;
+    color: var(--text-2);
+  }
+
+  .hero-subtitle::before,
+  .hero-subtitle::after {
+    content: "";
+    width: 25.6px;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .type-target::after {
+    content: "";
+  display: inline-block;
+  width: 1.5px;
+  height: 1em;
+  margin-left: 2px;
+  background: var(--text-2);
+  vertical-align: -0.15em;
+  animation: typecaret 1s steps(1) infinite;
+  }
+
+  @keyframes typecaret {
+    50% { opacity: 0; }
+  }
+
+  .hero-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5.6px 24px;
+    margin-top: 16.8px;
+  }
+
+  .hero-nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4.8px;
+    color: var(--text-2);
+    font-size: 12.16px;
+    font-weight: 700;
+  }
+
+  .hero-nav a svg {
+    width: 18.4px;
+    height: 18.4px;
+  }
+
+  .hero-nav a:hover {
+    color: var(--text);
+  }
+
+  .hero-ribbons {
+    display: flex;
+    justify-content: center;
+    gap: 13.6px;
+    margin-top: 16px;
+    margin-bottom: -34px;
+  }
+
+  .ribbon {
+    position: relative;
+    width: 40px;
+    height: 69px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 13px;
+    color: var(--ic, #7a2434);
+    background: none;
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .ribbon::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%);
+    background:
+      repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.18) 0px, rgba(255, 255, 255, 0.18) 1px, transparent 1px, transparent 6px),
+      linear-gradient(rgba(255, 255, 255, 0.38), rgba(0, 0, 0, 0.07)),
+      var(--rc, #f6aab6);
+  }
+
+  .ribbon svg {
+    position: relative;
+    width: 18px;
+    height: 18px;
+  }
+
+  .ribbon--pink { --rc: #f6aab6; --ic: #7a2434; }
+  .ribbon--yellow { --rc: #f0d078; --ic: #6b4c08; }
+  .ribbon--green { --rc: #96cdac; --ic: #1a4a37; }
+  .ribbon--blue { --rc: #92bee6; --ic: #1b3f66; }
+
+  .hero-note {
+    position: absolute;
+    z-index: 2;
+    right: -15px;
+    bottom: -14px;
+    padding: 4.8px 12px;
+    border-radius: 4px;
+    background: linear-gradient(160deg, #fdf3a6, #f6e07a);
+    color: #6d5a15;
+    font-size: 13px;
+    font-weight: 700;
+    transform: rotate(-6deg);
+    box-shadow: 0 4px 10px rgba(33, 31, 27, 0.12);
   }
 
   .section-title {
@@ -466,6 +778,7 @@ const navCards = [
   }
 
   .card {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -476,21 +789,15 @@ const navCards = [
     transition: transform 0.18s ease, box-shadow 0.18s ease;
   }
 
-  .bg-green {
-    background: linear-gradient(150deg, #f0f9f3 0%, #f7f9fc 55%, #f3f8fb 100%);
-  }
-
+  .bg-blue,
+  .bg-green,
   .bg-purple {
-    background: linear-gradient(150deg, #f5f2fe 0%, #f7f8fc 55%, #f5f7fc 100%);
-  }
-
-  .bg-blue {
-    background: linear-gradient(150deg, #edf4ff 0%, #f6f8fd 55%, #f2f8fb 100%);
+    background: var(--card);
   }
 
   .card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 16px 36px rgba(16, 24, 40, 0.12);
+    box-shadow: 0 16px 36px rgba(33, 31, 27, 0.12);
   }
 
   .card-top {
@@ -519,6 +826,26 @@ const navCards = [
     object-fit: contain;
   }
 
+  .card-watermark {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 96px;
+    height: 96px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .card-watermark img {
+    width: 88px;
+    height: 88px;
+    object-fit: contain;
+    opacity: 0.12;
+  }
+
   .icon-light {
     background: #fff;
     border: 1px solid var(--line);
@@ -531,6 +858,13 @@ const navCards = [
 
   .card-head-text {
     min-width: 0;
+  }
+
+  .card-top,
+  .card-desc,
+  .card-foot {
+    position: relative;
+    z-index: 1;
   }
 
   .card-title {
@@ -561,7 +895,7 @@ const navCards = [
   .tag {
     padding: 5px 13px;
     border-radius: 99px;
-    background: #f1f3f7;
+    background: #f1efe9;
     color: var(--text-2);
     font-size: 12.5px;
   }
@@ -582,18 +916,18 @@ const navCards = [
     gap: 8px;
     padding: 12px 24px;
     border-radius: 999px;
-    background: #2563eb;
+    background: linear-gradient(180deg, #62b1f9 0%, #3f8df0 100%);
     color: #fff;
     font-size: 15px;
     font-weight: 700;
-    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.32);
+    box-shadow: 0 6px 16px rgba(63, 141, 240, 0.34);
     transition: opacity 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
   }
 
   .card:hover .btn-go {
     opacity: 0.92;
     transform: translateY(-1px);
-    box-shadow: 0 8px 22px rgba(37, 99, 235, 0.42);
+    box-shadow: 0 8px 22px rgba(63, 141, 240, 0.44);
   }
 
   .card-side {
@@ -631,7 +965,7 @@ const navCards = [
   }
 
   .footer-stage {
-    width: min(100%, 59rem);
+    width: min(100% - 24px, 59rem);
     margin: 0 auto;
   }
 
@@ -655,7 +989,7 @@ const navCards = [
   .footer-card {
     position: relative;
     background:
-      radial-gradient(ellipse at 3% 0%, rgba(37, 99, 235, 0.06), transparent 52%),
+      radial-gradient(ellipse at 3% 0%, rgba(63, 141, 240, 0.06), transparent 52%),
       radial-gradient(ellipse at 100% 0%, rgba(167, 146, 251, 0.07), transparent 47%),
       #fff;
     border: 1px solid rgba(0, 0, 0, 0.08);
@@ -688,15 +1022,6 @@ const navCards = [
     gap: 0.25rem;
   border-left: 1px solid var(--line);
   padding-left: clamp(0.9rem, 3vw, 2.25rem);
-  }
-
-  .footer-sign {
-  font-size: 18px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  line-height: 1.5;
-  color: var(--text);
-  font-family: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", cursive;
   }
 
   .footer-nav {
@@ -804,7 +1129,7 @@ const navCards = [
   content: "";
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, var(--line), rgba(37, 99, 235, 0.35));
+  background: linear-gradient(90deg, var(--line), rgba(63, 141, 240, 0.35));
   }
 
   .footer-divider::after { transform: scaleX(-1); }
@@ -828,7 +1153,7 @@ const navCards = [
   .footer-modal-mask {
   position: absolute;
   inset: 0;
-  background: rgba(15, 23, 42, 0.5);
+  background: rgba(33, 31, 27, 0.5);
   backdrop-filter: blur(2px);
   }
 
@@ -838,7 +1163,7 @@ const navCards = [
   border-radius: 18px;
   padding: 18px;
   width: min(300px, calc(100vw - 48px));
-  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.25);
+  box-shadow: 0 16px 40px rgba(33, 31, 27, 0.25);
   }
 
   .footer-modal-card img {
@@ -856,7 +1181,7 @@ const navCards = [
   height: 30px;
   border-radius: 50%;
   border: 0;
-  background: #f1f3f7;
+  background: #f1efe9;
   color: var(--text);
   font-size: 18px;
   line-height: 1;
@@ -871,7 +1196,7 @@ const navCards = [
   left: 50%;
   bottom: 12%;
   transform: translateX(-50%) translateY(8px);
-  background: rgba(15, 23, 42, 0.88);
+  background: rgba(33, 31, 27, 0.9);
   color: #fff;
   font-size: 13px;
   padding: 9px 16px;
@@ -915,7 +1240,28 @@ const navCards = [
     }
 
     .hero {
-      padding: 38px 0 24px;
+      padding: 20px 0 20px;
+    }
+
+    .hero-card {
+      padding: 24px 16px 22px;
+    }
+
+    .hero-card__inner {
+      padding-top: 8px;
+    }
+
+    .hero-note {
+      right: -10px;
+      bottom: -12px;
+    }
+
+    .hero-nav {
+      gap: 12px 20px;
+    }
+
+    .hero-ribbons {
+      gap: 12px;
     }
 
     .grid {
@@ -957,10 +1303,6 @@ const navCards = [
       gap: 0.3rem;
     }
 
-    .footer-sign {
-      font-size: 16px;
-    }
-
     .footer-nav {
       gap: 0.4rem 0.6rem;
     }
@@ -988,15 +1330,27 @@ const navCards = [
     }
 
     .card-icon {
-      width: 48px;
-      height: 48px;
+      width: 52px;
+      height: 52px;
       border-radius: 14px;
       font-size: 21px;
     }
 
     .card-icon-img {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
+    }
+
+    .card-watermark {
+      width: 72px;
+      height: 72px;
+      top: 16px;
+      right: 16px;
+    }
+
+    .card-watermark img {
+      width: 66px;
+      height: 66px;
     }
 
     .card-title {
