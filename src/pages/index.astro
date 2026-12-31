@@ -137,56 +137,68 @@ const navCards = [
   </main>
 
   <footer class="footer">
-    <div class="footer-runtime">
-      <svg class="footer-planet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="7" />
-        <ellipse cx="12" cy="12" rx="11" ry="3.6" transform="rotate(-20 12 12)" />
-      </svg>
-      <span id="runTimeText"></span>
+    <div class="footer-inner">
+      <div class="footer-banner">
+        <img src="/footer-friends.png" alt="本站友人横幅" loading="lazy" decoding="async" />
+      </div>
+      <div class="footer-card">
+        <div class="footer-sign">不追热点，只追那点不肯灭的喜欢</div>
+        <div class="footer-runtime">
+          <svg class="footer-planet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="7" />
+            <ellipse cx="12" cy="12" rx="11" ry="3.6" transform="rotate(-20 12 12)" />
+          </svg>
+          <span id="runTimeText"></span>
+        </div>
+        <div class="footer-stats">
+          <div class="footer-stat">
+            <div class="footer-stat-num" id="busuanzi_today_uv">加载中</div>
+            <div class="footer-stat-label">今日访客</div>
+          </div>
+          <div class="footer-stat">
+            <div class="footer-stat-num" id="busuanzi_today_pv">加载中</div>
+            <div class="footer-stat-label">今日访问</div>
+          </div>
+          <div class="footer-stat">
+            <div class="footer-stat-num" id="busuanzi_site_uv">加载中</div>
+            <div class="footer-stat-label">累计访客</div>
+          </div>
+          <div class="footer-stat">
+            <div class="footer-stat-num" id="busuanzi_site_pv">加载中</div>
+            <div class="footer-stat-label">累计访问</div>
+          </div>
+      </div>
+      <p class="footer-copy">© <span id="year">2026</span> 不白搞机 · 部分来源网络收集，侵权联系删除</p>
+      </div>
     </div>
-    <div class="footer-stats">
-      <div class="footer-stat">
-        <div class="footer-stat-num" id="busuanzi_today_uv">加载中</div>
-        <div class="footer-stat-label">今日访客</div>
-      </div>
-      <div class="footer-stat">
-        <div class="footer-stat-num" id="busuanzi_today_pv">加载中</div>
-        <div class="footer-stat-label">今日访问</div>
-      </div>
-      <div class="footer-stat">
-        <div class="footer-stat-num" id="busuanzi_site_uv">加载中</div>
-        <div class="footer-stat-label">累计访客</div>
-      </div>
-      <div class="footer-stat">
-        <div class="footer-stat-num" id="busuanzi_site_pv">加载中</div>
-        <div class="footer-stat-label">累计访问</div>
-      </div>
-    </div>
-    <p class="footer-copy">© <span id="year">2026</span> 不白搞机 · 部分来源网络收集，侵权联系删除</p>
   </footer>
 
   <script>
     const startDate = new Date('2026-12-01 00:00:00');
+    const runtimeEl = document.getElementById('runTimeText');
+
+    function pad(n) { return String(n).padStart(2, '0'); }
 
     function calcRunTime() {
       const now = new Date();
       let years = 0;
-
       while (true) {
         const next = new Date(startDate.getFullYear() + years + 1, startDate.getMonth(), startDate.getDate());
         if (next > now) break;
         years++;
       }
-
       const anniversary = new Date(startDate.getFullYear() + years, startDate.getMonth(), startDate.getDate());
-      const diffDay = Math.floor((now - anniversary) / (1000 * 60 * 60 * 24));
-      const yearsText = years > 0 ? `${years} 年` : '';
-      const daysText = ` ${diffDay} 天`;
-
-      document.getElementById('runTimeText').textContent = `本站已运行 ${(yearsText + daysText).trim()}`;
+      let diff = Math.floor((now - anniversary) / 1000);
+      const days = Math.floor(diff / 86400); diff %= 86400;
+      const hours = Math.floor(diff / 3600); diff %= 3600;
+      const mins = Math.floor(diff / 60);
+      const secs = diff % 60;
+      const yearsText = years > 0 ? `${years} 年 ` : '';
+      runtimeEl.textContent = `本站已运行 ${yearsText}${days} 天 ${pad(hours)} 小时 ${pad(mins)} 分 ${pad(secs)} 秒`;
     }
 
     calcRunTime();
+    setInterval(calcRunTime, 1000);
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 
@@ -523,6 +535,43 @@ const navCards = [
     font-size: 12.5px;
   }
 
+  .footer-inner {
+    width: min(1080px, calc(100% - 40px));
+    margin: 0 auto;
+  }
+
+  .footer-banner {
+    max-width: 100%;
+    margin: 0 auto -132px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .footer-card {
+    position: relative;
+    background: linear-gradient(150deg, #f6f9ff 0%, #f8fafc 55%, #f5f8fb 100%);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    padding: 156px 24px 22px;
+  }
+
+  .footer-sign {
+    margin-bottom: 16px;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    line-height: 1.5;
+    color: var(--text);
+    font-family: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", cursive;
+  }
+
   .footer-runtime {
     display: flex;
     align-items: center;
@@ -544,12 +593,18 @@ const navCards = [
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 14px 40px;
+    gap: 14px 0;
     margin-bottom: 18px;
   }
 
   .footer-stat {
     min-width: 72px;
+    padding: 0 22px;
+    border-right: 1px solid var(--line);
+  }
+
+  .footer-stat:last-child {
+    border-right: 0;
   }
 
   .footer-stat-num {
@@ -610,6 +665,24 @@ const navCards = [
       padding-top: 22px;
       font-size: 12px;
       line-height: 1.7;
+    }
+
+    .footer-card {
+      padding: 136px 16px 18px;
+      border-radius: 18px;
+    }
+
+    .footer-sign {
+      font-size: 16px;
+    }
+
+    .footer-stats {
+      gap: 12px 0;
+    }
+
+    .footer-stat {
+      min-width: 45%;
+      padding: 0 10px;
     }
 
     .card {

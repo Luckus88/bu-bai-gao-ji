@@ -105,38 +105,46 @@ const categoriesJson = JSON.stringify(categories).replace(/</g, '\\u003c');
     </main>
 
     <footer class="websites-footer">
-      <a class="websites-back-link" href="/">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M15 18l-6-6 6-6" />
-        </svg>
-        返回首页
-      </a>
-      <div class="websites-runtime">
-        <svg class="websites-planet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="7" />
-          <ellipse cx="12" cy="12" rx="11" ry="3.6" transform="rotate(-20 12 12)" />
-        </svg>
-        <span id="runTimeText"></span>
+      <div class="websites-footer-inner">
+        <div class="websites-banner">
+          <img src="/footer-friends.png" alt="本站友人横幅" loading="lazy" decoding="async" />
+        </div>
+        <a class="websites-back-link" href="/">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+          返回首页
+        </a>
+        <div class="websites-card websites-footer-card">
+          <div class="websites-sign">不追热点，只追那点不肯灭的喜欢</div>
+          <div class="websites-runtime">
+            <svg class="websites-planet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="7" />
+              <ellipse cx="12" cy="12" rx="11" ry="3.6" transform="rotate(-20 12 12)" />
+            </svg>
+            <span id="runTimeText"></span>
+          </div>
+          <div class="websites-stats">
+            <div class="websites-stat">
+              <div class="websites-stat-num" id="busuanzi_today_uv">加载中</div>
+              <div class="websites-stat-label">今日访客</div>
+            </div>
+            <div class="websites-stat">
+              <div class="websites-stat-num" id="busuanzi_today_pv">加载中</div>
+              <div class="websites-stat-label">今日访问</div>
+            </div>
+            <div class="websites-stat">
+              <div class="websites-stat-num" id="busuanzi_site_uv">加载中</div>
+              <div class="websites-stat-label">累计访客</div>
+            </div>
+            <div class="websites-stat">
+              <div class="websites-stat-num" id="busuanzi_site_pv">加载中</div>
+              <div class="websites-stat-label">累计访问</div>
+            </div>
+          </div>
+          <p class="websites-copy">© <span id="year">2026</span> 不白搞机 · 部分来源网络收集，侵权联系删除</p>
+        </div>
       </div>
-      <div class="websites-stats">
-        <div class="websites-stat">
-          <div class="websites-stat-num" id="busuanzi_today_uv">加载中</div>
-          <div class="websites-stat-label">今日访客</div>
-        </div>
-        <div class="websites-stat">
-          <div class="websites-stat-num" id="busuanzi_today_pv">加载中</div>
-          <div class="websites-stat-label">今日访问</div>
-        </div>
-        <div class="websites-stat">
-          <div class="websites-stat-num" id="busuanzi_site_uv">加载中</div>
-          <div class="websites-stat-label">累计访客</div>
-        </div>
-        <div class="websites-stat">
-          <div class="websites-stat-num" id="busuanzi_site_pv">加载中</div>
-          <div class="websites-stat-label">累计访问</div>
-        </div>
-      </div>
-      <p class="websites-copy">© <span id="year">2026</span> 不白搞机 · 部分来源网络收集，侵权联系删除</p>
     </footer>
 
     <div class="websites-modal-mask" id="modalMask">
@@ -352,16 +360,23 @@ const categoriesJson = JSON.stringify(categories).replace(/</g, '\\u003c');
       window.addEventListener('pageshow', () => document.body.classList.remove('page-leaving'));
 
       const startDate = new Date('2026-12-01 00:00:00');
+      const runtimeEl = document.getElementById('runTimeText');
+      const pad = n => String(n).padStart(2, '0');
       function calcRunTime() {
         const now = new Date();
         let years = 0;
         while (new Date(startDate.getFullYear() + years + 1, startDate.getMonth(), startDate.getDate()) <= now) years++;
         const anniversary = new Date(startDate.getFullYear() + years, startDate.getMonth(), startDate.getDate());
-        const diffDay = Math.floor((now - anniversary) / (1000 * 60 * 60 * 24));
-        const yearsText = years > 0 ? `${years} 年` : '';
-        document.getElementById('runTimeText').textContent = `本站已运行 ${(yearsText + ` ${diffDay} 天`).trim()}`;
+        let diff = Math.floor((now - anniversary) / 1000);
+        const days = Math.floor(diff / 86400); diff %= 86400;
+        const hours = Math.floor(diff / 3600); diff %= 3600;
+        const mins = Math.floor(diff / 60);
+        const secs = diff % 60;
+        const yearsText = years > 0 ? `${years} 年 ` : '';
+        runtimeEl.textContent = `本站已运行 ${yearsText}${days} 天 ${pad(hours)} 小时 ${pad(mins)} 分 ${pad(secs)} 秒`;
       }
       calcRunTime();
+      setInterval(calcRunTime, 1000);
       document.getElementById('year').textContent = new Date().getFullYear();
     </script>
 
