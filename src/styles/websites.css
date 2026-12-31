@@ -611,7 +611,8 @@ body {
   font-weight: 550;
 }
 
-.websites-nav a {
+.websites-nav a,
+.websites-nav button {
   display: inline-flex;
   flex: none;
   align-items: center;
@@ -621,11 +622,19 @@ body {
   color: inherit;
   text-decoration: none;
   white-space: nowrap;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
 }
 
-.websites-nav a svg { width: 1.3em; height: 1.3em; flex: none; }
-.websites-nav a span { white-space: nowrap; }
-.websites-nav a:hover { color: var(--websites-brand); }
+.websites-nav a svg,
+.websites-nav button svg { width: 1.3em; height: 1.3em; flex: none; }
+.websites-nav a span,
+.websites-nav button span { white-space: nowrap; }
+.websites-nav a:hover,
+.websites-nav button:hover { color: var(--websites-brand); }
 
 .websites-runtime {
   display: flex;
@@ -642,6 +651,23 @@ body {
   height: 20px;
   flex: none;
   color: var(--websites-brand);
+  overflow: visible;
+}
+
+.websites-planet .planet-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dot-pulse 2s linear infinite;
+  animation-delay: var(--dl);
+}
+
+@keyframes dot-pulse {
+  0%, 100% { opacity: .25; transform: scale(.8); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .websites-planet .planet-dot { animation: none; opacity: 1; }
 }
 
 .websites-traffic {
@@ -688,6 +714,95 @@ body {
 .websites-copy {
   color: var(--websites-text-2);
   font-size: max(0.74rem, 12px);
+}
+
+/* 公众号二维码弹窗 */
+.websites-qrcode-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.websites-qrcode-modal.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.websites-qrcode-mask {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.websites-qrcode-card {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  padding: 18px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(16, 24, 40, 0.16), 0 24px 60px rgba(16, 24, 40, 0.22);
+  transform: translateY(10px) scale(0.97);
+  transition: transform 0.2s ease;
+}
+
+.websites-qrcode-modal.show .websites-qrcode-card {
+  transform: none;
+}
+
+.websites-qrcode-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
+.websites-qrcode-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.08);
+  color: var(--websites-text-2);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.websites-qrcode-close:hover { background: rgba(15, 23, 42, 0.15); }
+
+/* 复制提示 */
+.websites-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 48px;
+  z-index: 130;
+  transform: translateX(-50%) translateY(10px);
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.9);
+  color: #fff;
+  font-size: 14px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+.websites-toast.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
 }
 
 @media (max-width: 860px) {
@@ -821,13 +936,15 @@ body {
     gap: 0.4rem 0.6rem;
   }
 
-  .websites-nav a {
+  .websites-nav a,
+  .websites-nav button {
     flex-direction: column;
     gap: 0.2rem;
     min-height: auto;
   }
 
-  .websites-nav a span {
+  .websites-nav a span,
+  .websites-nav button span {
     font-size: 11px;
   }
 
