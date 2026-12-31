@@ -168,11 +168,11 @@ body {
   align-items: center;
   gap: 10px;
   padding: 12px 18px;
-  border: 1px solid transparent;
+  border: 1px solid var(--websites-line);
   border-radius: 999px;
-  background: var(--websites-dark);
-  box-shadow: 0 6px 16px rgba(33, 31, 27, 0.22);
-  color: #fff;
+  background: var(--websites-card);
+  box-shadow: var(--websites-shadow);
+  color: var(--websites-text);
 }
 
 .websites-search-pill input {
@@ -181,24 +181,21 @@ body {
   border: 0;
   outline: 0;
   background: transparent;
-  color: #fff;
+  color: var(--websites-text);
   font: inherit;
   font-size: 15px;
 }
 
 .websites-search-pill input::placeholder {
-  color: #9aa4b2;
+  color: var(--websites-text-2);
 }
 
 .websites-live-dot {
   width: 22px;
-  height: 22px;
   flex: none;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
-  background: rgba(52, 211, 153, 0.16);
 }
 
 .websites-live-dot::before {
@@ -206,14 +203,14 @@ body {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #34d399;
+  background: var(--websites-brand);
 }
 
 .websites-search-ico {
   width: 18px;
   height: 18px;
   flex: none;
-  color: #c3cbd6;
+  color: var(--websites-brand);
 }
 
 .websites-section-title {
