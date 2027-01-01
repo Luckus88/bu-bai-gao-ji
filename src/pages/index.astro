@@ -100,7 +100,7 @@ const qqGroup =
         <span class="hero-line hero-line--grad" id="dailyQuote">收藏喜欢的数字工具</span>
       </h1>
       <p class="hero-desc landing-rise" style="--rise:2">
-        专为白嫖怪打造的互联网净土，收藏我，不在四处求人找资源。
+        专为白嫖怪打造的互联网净土。
       </p>
 
       <div class="hero-search landing-rise" style="--rise:3">
@@ -253,7 +253,7 @@ const qqGroup =
 
   </main>
 
-  <footer class="footer">
+  <footer class="footer" id="footer">
     <div class="footer-stage">
       <div class="footer-friends">
         <img src="/footer-friends.png" alt="本站友人横幅" decoding="async" />
@@ -611,6 +611,7 @@ const qqGroup =
 
   html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
   }
 
   body {
@@ -619,7 +620,6 @@ const qqGroup =
     line-height: 1.6;
     font-family: Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif;
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
     background: var(--bg-grad);
     background-attachment: fixed;
     animation: pageIn 0.28s ease;

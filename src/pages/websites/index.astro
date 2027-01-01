@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import SiteNav from '../../components/SiteNav.astro';
+import BottomNav from '../../components/BottomNav.astro';
 import '../../styles/websites.css';
 
 const websites = (await getCollection('websites', ({ data }) => !data.draft))
@@ -56,6 +57,7 @@ const categoriesJson = JSON.stringify(categories).replace(/</g, '\\u003c');
       })();
     </script>
     <SiteNav />
+    <BottomNav />
 
     <div class="websites-wrap websites-current">
       <a class="websites-current-home" href="/">首页</a>
