@@ -29,7 +29,7 @@ const stats = [
   { id: 'busuanzi_site_pv', label: '累计访问' },
 ];
 
-const chips = ['在线影视', '在线音乐', '在线壁纸', '在线工具'];
+const chips = ['影视', '音乐', '壁纸', '工具'];
 
 // —— 图标墙：抓取在线导航收录站点的 favicon ——
 const wallSites = (await getCollection('websites', ({ data }) => !data.draft))
@@ -65,15 +65,6 @@ const browseIconTilt = [
   'translate(0px, -20px) rotate(-2deg)',
 ];
 
-const tools = [
-  { title: '资源导航库', desc: '按分类、颜色、风格整理的站点合集，可按关键词检索浏览。' },
-  { title: '在线工具集', desc: '常用在线工具与合集，点开即用，按需收藏。' },
-  { title: '教程文档', desc: '玩机教程、资料合集，点开即可查阅。' },
-  { title: 'AI 知识库', desc: '提示词、使用技巧、工具导航与经验笔记。' },
-  { title: '素材下载', desc: '壁纸、音视频等素材整理与打包。' },
-  { title: '实用合集', desc: '持续补充的优质站点与服务合集。' },
-];
-
 
 
 const rankList = wallSites.slice(0, 10);
@@ -100,19 +91,19 @@ const qqGroup =
 
   <header class="hero">
     <div class="wrap hero__inner">
-      <span class="hero-pill">
+      <span class="hero-pill landing-rise" style="--rise:0">
         <i class="pill-dot" aria-hidden="true"></i>
-        资源持续更新 · 每日补充
+        全站免费资源 · 一触即达
       </span>
-      <h1 class="hero-title">
-        <span class="hero-line">搞的是机，聊的是招</span>
-        <span class="hero-line hero-line--grad">收藏喜欢的数字工具</span>
+      <h1 class="hero-title landing-rise" style="--rise:1">
+        <span class="hero-line">搞的是机 · 聊的是招</span>
+        <span class="hero-line hero-line--grad" id="dailyQuote">收藏喜欢的数字工具</span>
       </h1>
-      <p class="hero-desc">
-        占位描述：这里整理了在线影视、音乐、壁纸与常用工具，按分类收录，点开直达。
+      <p class="hero-desc landing-rise" style="--rise:2">
+        专为白嫖怪打造的互联网净土，收藏我，不在四处求人找资源。
       </p>
 
-      <div class="hero-search">
+      <div class="hero-search landing-rise" style="--rise:3">
         <div class="search-pill">
           <svg class="search-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 3l1.6 4.4L18.5 9l-4.9 1.6L12 15l-1.6-4.4L5.5 9l4.9-1.6L12 3z" />
@@ -123,7 +114,7 @@ const qqGroup =
         </div>
       </div>
 
-      <div class="hero-chips">
+      <div class="hero-chips landing-rise" style="--rise:4">
         <span class="chips-label">试试：</span>
         {chips.map((c) => (
           <button class="chip" type="button" data-keyword={c}>{c}</button>
@@ -208,38 +199,6 @@ const qqGroup =
 
     <section class="section">
       <div class="section-head">
-        <h2 class="section-title">从灵感到上线</h2>
-        <a class="more-link" href="/websites/">看全部
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-        </a>
-      </div>
-      <p class="section-sub">找到方向之后，这些板块帮你把资源用起来。</p>
-      <div class="h-scroll" id="toolScroll">
-        {tools.map((t) => (
-          <a class="tool-card" href="/websites/">
-            <span class="tool-card__preview" aria-hidden="true"></span>
-            <span class="tool-card__body">
-              <span class="tool-card__title">{t.title}</span>
-              <span class="tool-card__desc">{t.desc}</span>
-              <span class="tool-card__link">进入
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-              </span>
-            </span>
-          </a>
-        ))}
-      </div>
-      <div class="h-scroll-nav">
-        <button class="nav-btn" type="button" data-target="toolScroll" data-dir="-1" aria-label="上一步">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
-        </button>
-        <button class="nav-btn" type="button" data-target="toolScroll" data-dir="1" aria-label="下一步">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-        </button>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="section-head">
         <h2 class="section-title">精选排行</h2>
         <a class="more-link" href="/websites/">查看全部
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
@@ -292,24 +251,6 @@ const qqGroup =
       ))}
     </section>
 
-    <section class="section">
-      <div class="cta-card">
-        <div class="cta-blobs" aria-hidden="true">
-          <i class="blob blob--yellow"></i>
-          <i class="blob blob--pink"></i>
-          <i class="blob blob--purple"></i>
-          <i class="blob blob--blue"></i>
-        </div>
-        <div class="cta-card__inner">
-          <h2 class="cta-title">开始浏览本站资源</h2>
-          <p class="cta-desc">占位描述：整理好的在线影视、音乐、壁纸与工具，按分类归档，需要时再来取用。</p>
-          <div class="cta-actions">
-            <a class="btn-dark" href="/websites/">进入导航</a>
-            <a class="btn-light" href={qqGroup} target="_blank" rel="noopener noreferrer">加群交流</a>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="footer">
@@ -318,6 +259,12 @@ const qqGroup =
         <img src="/footer-friends.png" alt="本站友人横幅" decoding="async" />
       </div>
       <div class="footer-card">
+        <div class="footer-blobs" aria-hidden="true">
+          <i class="blob blob--yellow"></i>
+          <i class="blob blob--pink"></i>
+          <i class="blob blob--purple"></i>
+          <i class="blob blob--blue"></i>
+        </div>
         <div class="footer-intro">
           <div class="footer-identity">
             <nav class="footer-nav" aria-label="页脚快捷导航">
@@ -402,6 +349,11 @@ const qqGroup =
   <div class="footer-toast" id="footerToast" role="status"></div>
 
   <script>
+    // 首屏阶梯入场：先绘制隐藏态，再统一加播放类
+    setTimeout(() => {
+      document.querySelectorAll('.landing-rise').forEach(el => el.classList.add('is-in'));
+    }, 30);
+
     const startDate = new Date('2026-12-01 00:00:00');
     const runtimeEl = document.getElementById('runTimeText');
 
@@ -524,6 +476,29 @@ const qqGroup =
       chip.addEventListener('click', () => goSearch(chip.dataset.keyword || ''));
     });
 
+    // 每日一言：成功则替换渐变标题，失败保留兜底文案
+    const dailyQuoteEl = document.getElementById('dailyQuote');
+    if (dailyQuoteEl) {
+      const fitQuote = () => {
+        const avail = dailyQuoteEl.parentElement.clientWidth;
+        let size = parseFloat(getComputedStyle(dailyQuoteEl).fontSize);
+        dailyQuoteEl.style.fontSize = size + 'px';
+        while (dailyQuoteEl.scrollWidth > avail && size > 18) {
+          size -= 1;
+          dailyQuoteEl.style.fontSize = size + 'px';
+        }
+      };
+      fetch('https://v1.hitokoto.cn/?max_length=24')
+        .then(r => r.json())
+        .then(data => {
+          if (data && data.hitokoto) {
+            dailyQuoteEl.textContent = data.hitokoto;
+            fitQuote();
+          }
+        })
+        .catch(() => {});
+    }
+
     // 搜索框占位词循环打字（打出 → 删除 → 换下一个）
     const homeSearchEl = document.getElementById('homeSearch');
     if (homeSearchEl) {
@@ -557,16 +532,6 @@ const qqGroup =
       }
     }
 
-    // 横滑翻页按钮
-    document.querySelectorAll('.h-scroll-nav .nav-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = document.getElementById(btn.dataset.target);
-        if (!target) return;
-        const step = target.clientWidth * 0.8;
-        target.scrollBy({ left: step * Number(btn.dataset.dir), behavior: 'smooth' });
-      });
-    });
-
     // 统计数字计数滚动：滑入视口时从 0 滚到目标值
     const statValues = [...document.querySelectorAll('.stat-card__value')];
     const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
@@ -598,7 +563,7 @@ const qqGroup =
           runStatCount(el, target);
         }
       });
-    }, { threshold: 0.4 });
+    }, { threshold: 0.2, rootMargin: '0px 0px -10% 0px' });
     statValues.forEach(el => statIO.observe(el));
     // 不蒜子异步回填后，若已在视口且为数字，补做计数
     const statMO = new MutationObserver(() => {
@@ -676,6 +641,19 @@ const qqGroup =
   }
 
   /* ---------- Hero ---------- */
+  .landing-rise {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--rise, 0) * 70ms);
+    will-change: opacity, transform;
+  }
+
+  .landing-rise.is-in {
+    opacity: 1;
+    transform: none;
+  }
+
   .hero {
     padding: 56px 0 32px;
     text-align: center;
@@ -712,6 +690,9 @@ const qqGroup =
     display: flex;
     flex-direction: column;
     gap: 4px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     font-size: clamp(28px, 5vw, 44px);
     font-weight: 600;
     line-height: 1.18;
@@ -728,6 +709,9 @@ const qqGroup =
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+    white-space: nowrap;
+    width: 100%;
+    min-width: 0;
   }
 
   .hero-desc {
@@ -1124,21 +1108,24 @@ const qqGroup =
     animation-duration: 130s;
   }
 
-  .marquee-wrap:hover .marquee-row {
-    animation-play-state: paused;
-  }
-
   .marquee-icon {
     flex: none;
     width: 56px;
     height: 56px;
     border-radius: 17.5747%;
     overflow: hidden;
-    transition: transform 0.2s ease;
+    cursor: default;
+    background: var(--white);
+    box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.4);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
 
   .marquee-icon:hover {
-    transform: translateY(-4px);
+    transform: scale(1.06);
+  }
+
+  .marquee-icon:active {
+    transform: scale(1.12);
   }
 
   .marquee-icon img {
@@ -1154,7 +1141,7 @@ const qqGroup =
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--card-60);
+    background: var(--white);
     color: var(--text-2);
     font-size: 20px;
     font-weight: 600;
@@ -1171,91 +1158,9 @@ const qqGroup =
 
   @media (prefers-reduced-motion: reduce) {
     .marquee-row { animation: none; }
+    .landing-rise { opacity: 1; transform: none; transition: none; }
   }
 
-  /* ---------- 工具横滑 ---------- */
-  .h-scroll {
-    display: flex;
-    gap: 16px;
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    padding: 4px 2px 12px;
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-
-  .h-scroll::-webkit-scrollbar { display: none; }
-
-  .tool-card {
-    flex: none;
-    width: 304px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding: 10px;
-    border-radius: var(--radius-card);
-    background: var(--card-60);
-    border: 1px solid var(--white);
-    transition: transform 0.18s ease, box-shadow 0.18s ease;
-    scroll-snap-align: start;
-  }
-
-  .tool-card:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-hover);
-  }
-
-  .tool-card__preview {
-    height: 168px;
-    border-radius: 20px;
-    background: var(--card-40);
-  }
-
-  .tool-card__body {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 4px 10px 10px;
-  }
-
-  .tool-card__title { font-size: 16px; font-weight: 600; color: var(--text); }
-  .tool-card__desc { font-size: 13px; color: var(--text-3); line-height: 1.6; }
-
-  .tool-card__link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin-top: 2px;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--text-2);
-  }
-
-  .tool-card__link svg { width: 15px; height: 15px; }
-
-  .h-scroll-nav {
-    display: flex;
-    justify-content: flex-end;
-    gap: 8px;
-    margin-top: 4px;
-  }
-
-  .nav-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: var(--card-70);
-    border: 1px solid var(--line);
-    color: var(--text);
-    cursor: pointer;
-    transition: background 0.16s ease, color 0.16s ease;
-  }
-
-  .nav-btn svg { width: 16px; height: 16px; }
-  .nav-btn:hover { background: var(--text); color: var(--white); }
 
   /* ---------- 精选排行 ---------- */
   .rank-grid {
@@ -1383,7 +1288,7 @@ const qqGroup =
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px 0;
     padding: 32px 16px;
-    background: var(--card-40);
+    background: var(--card-70);
     border: 1px solid rgba(255, 255, 255, 0.7);
     border-radius: var(--radius-card);
   }
@@ -1413,24 +1318,6 @@ const qqGroup =
     .stat-cell--divide-lg { border-left: 1px solid rgba(17, 24, 39, 0.08); }
   }
 
-  /* ---------- CTA ---------- */
-  .cta-card {
-    position: relative;
-    overflow: hidden;
-    background: var(--card-70);
-    border: 1px solid var(--white);
-    border-radius: 32px;
-    padding: 56px 48px;
-    text-align: center;
-  }
-
-  .cta-blobs {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-  }
-
   .blob {
     position: absolute;
     width: 220px;
@@ -1444,65 +1331,6 @@ const qqGroup =
   .blob--pink { top: -40px; right: -30px; background: #ffb3d9; }
   .blob--purple { bottom: -70px; left: 30%; background: #c9b5ff; }
   .blob--blue { bottom: -50px; right: 20%; background: #9fd4ff; }
-
-  .cta-card__inner {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .cta-title {
-    font-size: clamp(22px, 3.2vw, 28px);
-    font-weight: 700;
-    color: var(--text);
-  }
-
-  .cta-desc {
-    margin-top: 12px;
-    max-width: 480px;
-    font-size: 15px;
-    line-height: 1.7;
-    color: var(--text-2);
-  }
-
-  .cta-actions {
-    margin-top: 24px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-  }
-
-  .btn-dark,
-  .btn-light {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 12px 24px;
-    border-radius: 9999px;
-    font-size: 16px;
-    font-weight: 500;
-    transition: opacity 0.16s ease, transform 0.16s ease;
-  }
-
-  .btn-dark {
-    background: #000;
-    color: #fff;
-  }
-
-  .btn-light {
-    background: var(--white);
-    color: var(--text);
-    border: 1px solid var(--line);
-  }
-
-  .btn-dark:hover,
-  .btn-light:hover {
-    opacity: 0.9;
-    transform: translateY(-1px);
-  }
 
   /* ---------- 页脚 ---------- */
   .footer {
@@ -1521,7 +1349,7 @@ const qqGroup =
     position: relative;
     z-index: 1;
     width: min(94%, 51rem);
-    margin: 0 auto -0.4rem;
+    margin: 0 auto -1.3rem;
     pointer-events: none;
   }
 
@@ -1536,6 +1364,7 @@ const qqGroup =
 
   .footer-card {
     position: relative;
+    overflow: hidden;
     background: var(--card-70);
     border: 1px solid var(--white);
     border-radius: 24px;
@@ -1543,7 +1372,20 @@ const qqGroup =
     padding: 1.4rem clamp(0.9rem, 3vw, 2.25rem) 1rem;
   }
 
+  .footer-blobs {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .footer-blobs .blob {
+    opacity: 0.45;
+  }
+
   .footer-intro {
+    position: relative;
+    z-index: 1;
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;
@@ -1810,10 +1652,6 @@ const qqGroup =
       gap: 10px;
     }
 
-    .cta-card {
-      padding: 36px 22px;
-    }
-
     .footer {
       padding-top: 22px;
       font-size: 12px;
@@ -1821,7 +1659,7 @@ const qqGroup =
     }
 
     .footer-friends {
-      margin: 0 auto -0.25rem;
+      margin: 0 auto -0.9rem;
     }
 
     .footer-card {
