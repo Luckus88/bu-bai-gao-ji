@@ -43,6 +43,29 @@ body {
   background: var(--websites-bg);
 }
 
+/* 全局滚动条（对齐参考站：细条、淡色圆角、内缝留白） */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #e3e8f7 #f7f9fe;
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #e3e8f7;
+  opacity: 0.5;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 2px solid #f7f9fe;
+}
+
+::-webkit-scrollbar-track {
+  background-color: #f7f9fe;
+}
+
 .websites-wrap {
   width: min(1080px, calc(100% - 40px));
   margin: 0 auto;
