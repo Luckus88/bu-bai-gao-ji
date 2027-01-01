@@ -7,7 +7,7 @@
 }
 
 :root {
-  --websites-bg: linear-gradient(to top, #c1c9db, #f7f9fe);
+  --websites-bg: #ffffff;
   --websites-card: rgba(255, 255, 255, 0.6);
   --websites-card-solid: #ffffff;
   --websites-text: #111827;
@@ -33,7 +33,6 @@ body {
   font-family: Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased;
   background: var(--websites-bg);
-  background-attachment: fixed;
 }
 
 .websites-wrap {
