@@ -63,15 +63,19 @@ const menuItems = [
 
 <style>
   .site-nav {
-    position: sticky;
-    top: 0;
+    --nav-fg: #111827;
+    position: relative;
     z-index: 50;
     border-bottom: 1px solid transparent;
     transition: background 0.22s ease, backdrop-filter 0.22s ease, border-color 0.22s ease;
   }
 
-  .site-nav--solid,
-  .site-nav--overlay.is-solid {
+  /* 深色/彩色横幅上的反转态：整排元素变白 */
+  .site-nav--invert {
+    --nav-fg: #fff;
+  }
+
+  .site-nav--solid {
     background: rgba(255, 255, 255, 0.82);
     backdrop-filter: saturate(1.4) blur(12px);
     -webkit-backdrop-filter: saturate(1.4) blur(12px);
@@ -98,7 +102,7 @@ const menuItems = [
     min-width: 0;
     align-items: center;
     gap: 10px;
-    color: #111827;
+    color: var(--nav-fg);
     text-decoration: none;
   }
 
@@ -135,6 +139,7 @@ const menuItems = [
     justify-content: center;
     width: 38px;
     height: 38px;
+    color: var(--nav-fg);
     text-decoration: none;
     transition: opacity 0.16s ease;
   }
@@ -147,6 +152,7 @@ const menuItems = [
     display: block;
     width: 30px;
     height: 30px;
+    fill: currentColor;
   }
 
   .site-nav__toggle {
@@ -160,24 +166,22 @@ const menuItems = [
     height: 38px;
     border: none;
     border-radius: 12px;
-    background: #fff;
-    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.1), 0 4px 14px rgba(17, 24, 39, 0.08);
+    background: transparent;
     cursor: pointer;
-    transition: opacity 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+    transition: opacity 0.16s ease, transform 0.16s ease;
   }
 
   .site-nav__toggle span {
     display: block;
-    width: 17px;
+    width: 18px;
     height: 2px;
     border-radius: 2px;
-    background: #111827;
+    background: var(--nav-fg);
     transition: transform 0.18s ease, opacity 0.18s ease;
   }
 
   .site-nav__toggle:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 10px rgba(17, 24, 39, 0.16);
+    opacity: 0.75;
   }
 
   .site-nav__toggle.open span:nth-child(1) {
@@ -324,21 +328,5 @@ const menuItems = [
       if (!navMenu.contains(e.target) && !navToggle.contains(e.target)) closeNav();
     });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeNav(); });
-  }
-
-  const navEl = document.querySelector('.site-nav');
-  if (navEl && navEl.classList.contains('site-nav--overlay')) {
-    const heroEl = document.querySelector('.hero');
-    const updateNavState = () => {
-      if (!heroEl) {
-        navEl.classList.add('is-solid');
-        return;
-      }
-      const threshold = heroEl.offsetTop + heroEl.offsetHeight - navEl.offsetHeight;
-      navEl.classList.toggle('is-solid', window.scrollY > threshold);
-    };
-    updateNavState();
-    window.addEventListener('scroll', updateNavState, { passive: true });
-    window.addEventListener('resize', updateNavState);
   }
 </script>
