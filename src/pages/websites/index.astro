@@ -200,6 +200,16 @@ const categoriesJson = JSON.stringify(categories).replace(/</g, '\\u003c');
       let currentCat = '全部站点';
       let pendingUrl = '';
 
+      // 回填主页带来的 ?q= 搜索关键词与 ?category= 分类
+      const params = new URLSearchParams(location.search);
+      const initQuery = params.get('q') || '';
+      if (initQuery) searchInput.value = initQuery;
+      const initCat = params.get('category') || '';
+      if (initCat && categoryList.includes(initCat)) {
+        currentCat = initCat;
+        sectionTitle.textContent = initCat;
+      }
+
       function render(list) {
         grid.innerHTML = '';
         if (!list.length) {
