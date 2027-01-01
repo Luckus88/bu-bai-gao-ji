@@ -6,6 +6,12 @@
   box-sizing: border-box;
 }
 
+img,
+video,
+iframe {
+  max-width: 100%;
+}
+
 :root {
   --websites-bg: #f7f9fe;
   --websites-card: rgba(255, 255, 255, 0.6);
@@ -32,6 +38,8 @@ html {
 body {
   font-family: Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  max-width: 100%;
   background: var(--websites-bg);
 }
 
