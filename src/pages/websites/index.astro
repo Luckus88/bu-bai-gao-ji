@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import SiteNav from '../../components/SiteNav.astro';
 import '../../styles/websites.css';
 
 const websites = (await getCollection('websites', ({ data }) => !data.draft))
@@ -54,20 +55,7 @@ const categoriesJson = JSON.stringify(categories).replace(/</g, '\\u003c');
         }
       })();
     </script>
-    <nav class="websites-navbar">
-      <div class="websites-wrap websites-navbar-inner">
-        <div class="websites-brand">
-          <img class="websites-brand-logo" src="/logo.png" alt="不白搞机 logo" />
-          <span class="websites-brand-name">不白搞机</span>
-        </div>
-        <a class="websites-back-home" href="/">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M15 18l-6-6 6-6" />
-          </svg>
-          返回首页
-        </a>
-      </div>
-    </nav>
+    <SiteNav />
 
     <div class="websites-wrap websites-current">
       <a class="websites-current-home" href="/">首页</a>

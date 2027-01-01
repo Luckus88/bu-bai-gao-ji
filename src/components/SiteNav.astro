@@ -1,0 +1,314 @@
+---
+const menuItems = [
+  { name: '在线导航栏', url: '/websites/', dot: 'dot-blue' },
+  { name: '工具软件库', url: '/websites/', dot: 'dot-blue' },
+  { name: '飞书资源库', url: 'https://my.feishu.cn/drive/folder/ILAEf6Ri8lgoEIdloebcYEMO6ig', dot: 'dot-green' },
+  { name: 'AI 知识库', url: 'https://my.feishu.cn/drive/folder/WKITfjiW4ljsBudSSuNcKe9n650', dot: 'dot-purple' },
+];
+---
+
+<nav class="site-nav">
+  <div class="site-nav__inner">
+    <a
+      class="site-nav__join"
+      href="https://qun.qq.com/universal-share/share?ac=1&authKey=WPUeJrcrTm8msCsvgG7RhVqY8LR4sWZLSBmdUYEWWlI0cmxb%2BsgUt8GOYKnFYuhZ&busi_data=eyJncm91cENvZGUiOiI3OTIwNDU1NjciLCJ0b2tlbiI6ImJ4b1FIVFRjSHhDRDlYMXdtdFhxMEdjZmliZXh1TkREeG9kTHRJNVJORmZYR0d6VS9xaVJwS3owVW5Nb1ZRWU0iLCJ1aW4iOiIxODI1MDUzNzA2In0%3D&data=mqYMAIECrZssSgkCGtlrsSHxL6ThWTdvP5e-gpY7Cf1nekZCMwrre8RZpqe9Affhu4goQgMRm2-fz42wO1IkFw&svctype=4&tempid=h5_group_info"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="加群"
+    >
+      <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M512 512m-348.835165 0a348.835165 348.835165 0 1 0 697.67033 0 348.835165 348.835165 0 1 0-697.67033 0Z" fill="#020202" />
+        <path d="M512 755.059341c-174.417582 0-319.578022-128.281319-344.896703-295.947253-2.813187 17.441758-3.938462 34.883516-3.938462 52.887912 0 192.421978 156.413187 348.835165 348.835165 348.835165s348.835165-156.413187 348.835165-348.835165c0-18.004396-1.125275-35.446154-3.938462-52.887912-25.318681 167.665934-170.479121 295.947253-344.896703 295.947253z" fill="#F90606" />
+        <path d="M539.006593 390.47033a90.584615 66.391209 90 1 0 132.782418 0 90.584615 66.391209 90 1 0-132.782418 0Z" fill="#FFFFFF" />
+        <path d="M367.402198 390.47033a90.584615 63.578022 90 1 0 127.156044 0 90.584615 63.578022 90 1 0-127.156044 0Z" fill="#FFFFFF" />
+        <path d="M444.483516 380.905495a33.195604 19.692308 90 1 0 39.384616 0 33.195604 19.692308 90 1 0-39.384616 0Z" fill="#070707" />
+        <path d="M473.740659 380.905495m-4.501099 0a4.501099 4.501099 0 1 0 9.002198 0 4.501099 4.501099 0 1 0-9.002198 0Z" fill="#FFFFFF" />
+        <path d="M605.397802 364.589011c15.753846 0 28.694505 22.505495 28.694506 50.074725h9.564835c0-36.571429-16.879121-66.391209-38.259341-66.391209-20.817582 0-38.259341 29.81978-38.25934 66.391209h9.564835c0-28.131868 12.940659-50.074725 28.694505-50.074725z" fill="#0F0F0F" />
+        <path d="M736.492308 639.718681c0 25.881319-104.087912 71.454945-224.492308 71.454945s-211.551648-45.573626-211.551648-71.454945 97.336264-46.698901 217.740659-46.698901 218.303297 20.817582 218.303297 46.698901z" fill="#FCF865" />
+      </svg>
+    </a>
+    <a class="site-nav__brand" href="/">
+      <img class="site-nav__logo" src="/logo.png" alt="不白搞机 logo" />
+      <span class="site-nav__name">不白搞机</span>
+    </a>
+    <div class="site-nav__actions">
+      <button
+        type="button"
+        class="site-nav__toggle"
+        id="siteNavToggle"
+        aria-label="打开菜单"
+        aria-expanded="false"
+        aria-controls="siteNavMenu"
+      >
+        <span></span><span></span><span></span>
+      </button>
+      <div class="site-nav__menu" id="siteNavMenu" aria-hidden="true">
+        {menuItems.map((item) => (
+          <a
+            class="site-nav__item"
+            href={item.url}
+            target={item.url.startsWith('http') ? '_blank' : undefined}
+            rel={item.url.startsWith('http') ? 'noopener noreferrer' : undefined}
+          >
+            <span class={`site-nav__dot ${item.dot}`}></span>
+            <span class="site-nav__text">{item.name}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</nav>
+
+<style>
+  .site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: saturate(1.4) blur(12px);
+    -webkit-backdrop-filter: saturate(1.4) blur(12px);
+    border-bottom: 1px solid transparent;
+  }
+
+  .site-nav__inner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 12px;
+    height: 64px;
+    width: min(1080px, calc(100% - 40px));
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .site-nav__join {
+    justify-self: start;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    text-decoration: none;
+    transition: opacity 0.16s ease;
+  }
+
+  .site-nav__join:hover {
+    opacity: 0.8;
+  }
+
+  .site-nav__join svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+  }
+
+  .site-nav__brand {
+    justify-self: center;
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 10px;
+    color: #211f1b;
+    text-decoration: none;
+  }
+
+  .site-nav__logo {
+    display: block;
+    width: 32px;
+    height: 32px;
+    flex: none;
+    border-radius: 9px;
+    object-fit: contain;
+  }
+
+  .site-nav__name {
+    overflow: hidden;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+
+  .site-nav__actions {
+    position: relative;
+    display: flex;
+    flex: none;
+    justify-self: end;
+    align-items: center;
+  }
+
+  .site-nav__toggle {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 38px;
+    height: 38px;
+    border: 1px solid #e8e5dd;
+    border-radius: 12px;
+    background: #fff;
+    cursor: pointer;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+  }
+
+  .site-nav__toggle span {
+    display: block;
+    width: 17px;
+    height: 2px;
+    border-radius: 2px;
+    background: #211f1b;
+    transition: transform 0.18s ease, opacity 0.18s ease;
+  }
+
+  .site-nav__toggle:hover {
+    box-shadow: 0 1px 2px rgba(60, 50, 30, 0.05), 0 8px 24px rgba(60, 50, 30, 0.07);
+  }
+
+  .site-nav__toggle.open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .site-nav__toggle.open span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .site-nav__toggle.open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .site-nav__menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 224px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+    background: #fff;
+    border: 1px solid #e8e5dd;
+    border-radius: 18px;
+    box-shadow: 0 1px 2px rgba(60, 50, 30, 0.05), 0 8px 24px rgba(60, 50, 30, 0.07);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px) scale(0.98);
+    transform-origin: top right;
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+    z-index: 60;
+  }
+
+  .site-nav__menu.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+  }
+
+  .site-nav__item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #f4f3ef;
+    color: #211f1b;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.16s ease, transform 0.16s ease;
+  }
+
+  .site-nav__item:hover {
+    background: #ece9e1;
+  }
+
+  .site-nav__dot {
+    width: 10px;
+    height: 10px;
+    flex: none;
+    border-radius: 50%;
+  }
+
+  .site-nav__text {
+    white-space: nowrap;
+  }
+
+  .dot-blue { background: #60a5fa; }
+  .dot-green { background: #34d399; }
+  .dot-purple { background: #a78bfa; }
+
+  @media (max-width: 640px) {
+    .site-nav__inner {
+      gap: 10px;
+      height: 58px;
+    }
+
+    .site-nav__logo {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+    }
+
+    .site-nav__name {
+      font-size: 16px;
+    }
+
+    .site-nav__toggle {
+      width: 36px;
+      height: 36px;
+    }
+
+    .site-nav__join {
+      width: 36px;
+      height: 36px;
+    }
+
+    .site-nav__join svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .site-nav__menu {
+      width: 200px;
+      gap: 9px;
+      padding: 10px;
+    }
+
+    .site-nav__item {
+      padding: 11px 12px;
+      font-size: 13.5px;
+    }
+  }
+</style>
+
+<script>
+  const navToggle = document.getElementById('siteNavToggle');
+  const navMenu = document.getElementById('siteNavMenu');
+  if (navToggle && navMenu) {
+    function closeNav() {
+      navToggle.classList.remove('open');
+      navMenu.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      navMenu.setAttribute('aria-hidden', 'true');
+    }
+    navToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = navMenu.classList.contains('open');
+      if (isOpen) {
+        closeNav();
+      } else {
+        navToggle.classList.add('open');
+        navMenu.classList.add('open');
+        navToggle.setAttribute('aria-expanded', 'true');
+        navMenu.setAttribute('aria-hidden', 'false');
+      }
+    });
+    navMenu.addEventListener('click', (e) => e.stopPropagation());
+    document.addEventListener('click', (e) => {
+      if (!navMenu.classList.contains('open')) return;
+      if (!navMenu.contains(e.target) && !navToggle.contains(e.target)) closeNav();
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeNav(); });
+  }
+</script>
