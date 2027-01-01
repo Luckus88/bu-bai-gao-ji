@@ -259,12 +259,6 @@ const qqGroup =
         <img src="/footer-friends.png" alt="本站友人横幅" decoding="async" />
       </div>
       <div class="footer-card">
-        <div class="footer-blobs" aria-hidden="true">
-          <i class="blob blob--yellow"></i>
-          <i class="blob blob--pink"></i>
-          <i class="blob blob--purple"></i>
-          <i class="blob blob--blue"></i>
-        </div>
         <div class="footer-intro">
           <div class="footer-identity">
             <nav class="footer-nav" aria-label="页脚快捷导航">
@@ -1317,20 +1311,6 @@ const qqGroup =
     .stat-cell--divide-lg { border-left: 1px solid rgba(17, 24, 39, 0.08); }
   }
 
-  .blob {
-    position: absolute;
-    width: 220px;
-    height: 220px;
-    border-radius: 50%;
-    filter: blur(60px);
-    opacity: 0.55;
-  }
-
-  .blob--yellow { top: -60px; left: -40px; background: #ffe48c; }
-  .blob--pink { top: -40px; right: -30px; background: #ffb3d9; }
-  .blob--purple { bottom: -70px; left: 30%; background: #c9b5ff; }
-  .blob--blue { bottom: -50px; right: 20%; background: #9fd4ff; }
-
   /* ---------- 页脚 ---------- */
   .footer {
     padding: 30px 0 16px;
@@ -1369,17 +1349,6 @@ const qqGroup =
     border-radius: 24px;
     box-shadow: var(--shadow);
     padding: 1.4rem clamp(0.9rem, 3vw, 2.25rem) 1rem;
-  }
-
-  .footer-blobs {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-  }
-
-  .footer-blobs .blob {
-    opacity: 0.45;
   }
 
   .footer-intro {
