@@ -1,7 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
 import SiteNav from '../../components/SiteNav.astro';
-import BottomNav from '../../components/BottomNav.astro';
 import '../../styles/websites.css';
 
 const websites = (await getCollection('websites', ({ data }) => !data.draft))
@@ -41,6 +40,7 @@ const categoriesJson = JSON.stringify(categories).replace(/</g, '\\u003c');
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.2, viewport-fit=cover" />
     <title>在线导航 · 不白搞机</title>
     <meta name="description" content="不白搞机在线导航：收集整理的各类在线网站与常用站点，分类收录。" />
+    <meta name="theme-color" content="#eef1f6" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
@@ -57,7 +57,6 @@ const categoriesJson = JSON.stringify(categories).replace(/</g, '\\u003c');
       })();
     </script>
     <SiteNav />
-    <BottomNav />
 
     <div class="websites-wrap websites-current">
       <a class="websites-current-home" href="/">首页</a>
@@ -456,12 +455,12 @@ const categoriesJson = JSON.stringify(categories).replace(/</g, '\\u003c');
       function openQr() {
         qrModal.classList.add('show');
         qrModal.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
+        document.documentElement.style.overflow = 'hidden';
       }
       function closeQr() {
         qrModal.classList.remove('show');
         qrModal.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
+        document.documentElement.style.overflow = '';
       }
       document.querySelectorAll('[data-open-qrcode]').forEach(btn => btn.addEventListener('click', openQr));
       document.querySelectorAll('[data-close-qrcode]').forEach(el => el.addEventListener('click', closeQr));

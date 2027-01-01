@@ -1,23 +1,63 @@
-<nav class="site-nav">
+---
+interface Props {
+	variant?: 'overlay' | 'solid';
+}
+const { variant = 'solid' } = Astro.props;
+
+const menuItems = [
+  { name: '主页', url: '/', dot: 'dot-blue' },
+  { name: '在线导航栏', url: '/websites/', dot: 'dot-purple' },
+  { name: '工具软件库', url: '/websites/', dot: 'dot-orange' },
+  { name: '飞书资源库', url: 'https://my.feishu.cn/drive/folder/ILAEf6Ri8lgoEIdloebcYEMO6ig', dot: 'dot-green' },
+  { name: 'AI 知识库', url: 'https://my.feishu.cn/drive/folder/WKITfjiW4ljsBudSSuNcKe9n650', dot: 'dot-pink' },
+];
+---
+
+<nav class={`site-nav site-nav--${variant}`}>
   <div class="site-nav__inner">
     <a class="site-nav__brand" href="/">
       <img class="site-nav__logo" src="/logo.svg" alt="不白搞机 logo" />
       <span class="site-nav__name">不白搞机</span>
     </a>
-    <a
-      class="site-nav__join"
-      href="https://qun.qq.com/universal-share/share?ac=1&authKey=WPUeJrcrTm8msCsvgG7RhVqY8LR4sWZLSBmdUYEWWlI0cmxb%2BsgUt8GOYKnFYuhZ&busi_data=eyJncm91cENvZGUiOiI3OTIwNDU1NjciLCJ0b2tlbiI6ImJ4b1FIVFRjSHhDRDlYMXdtdFhxMEdjZmliZXh1TkREeG9kTHRJNVJORmZYR0d6VS9xaVJwS3owVW5Nb1ZRWU0iLCJ1aW4iOiIxODI1MDUzNzA2In0%3D&data=mqYMAIECrZssSgkCGtlrsSHxL6ThWTdvP5e-gpY7Cf1nekZCMwrre8RZpqe9Affhu4goQgMRm2-fz42wO1IkFw&svctype=4&tempid=h5_group_info"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="加群"
-    >
-      <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M266.4448 795.5456c-20.0704-36.608-40.0896-73.1648-60.416-110.2848-13.568 16.384-26.1632 33.536-40.8064 48.7424-20.0704 20.8384-33.0752 16.5376-41.1648-11.5712-14.1824-49.4592-3.072-95.8464 20.1728-139.1616 15.7696-29.3888 35.1744-57.1392 55.5008-83.6096 9.9328-12.9536 14.7968-24.3712 14.08-40.8064-1.3824-32.2048 0.2048-64.0512 27.0336-88.7296 5.2736-4.864 4.7104-16.9472 5.376-25.8048C251.904 269.0048 271.872 198.7584 329.9328 146.944c76.8512-68.5568 166.912-89.5488 266.3424-60.2624 97.024 28.5696 156.3648 94.1056 180.5312 191.8976 2.3552 9.6256 3.6352 19.5072 5.4272 29.2352 5.2736 29.0304 4.4032 57.9584 24.7808 85.0432 12.7488 16.9472 8.0896 46.6944 12.5952 70.4512 2.0992 11.0592 4.8128 23.6544 11.6224 31.9488 36.7616 44.8 69.12 92.3648 78.7456 150.3232 4.352 26.1632 1.0752 54.4256-3.328 80.9984-3.9424 23.9104-19.6608 27.2384-37.2224 9.216-15.2576-15.6672-28.3648-33.3824-42.5472-50.2784-20.2752 36.9664-40.3456 73.472-60.5696 110.336 12.2368 8.8064 26.112 16.9984 37.8368 27.5456 41.6256 37.5808 32.256 95.6416-20.8384 112.5376-86.1696 27.392-169.4208 22.2208-246.3232-32.6144-9.5232-6.8096-32.5632-5.632-42.8032 1.3824-79.9232 54.6304-165.2736 59.8528-252.9792 27.8016-44.3904-16.1792-50.8416-71.5776-15.9744-105.8816 11.8784-11.6736 26.6752-20.2752 41.216-31.0784z" fill="#2595E8" />
-        <path d="M831.2832 495.1552c-6.8096-8.2944-9.5232-20.8896-11.6224-31.9488-4.5056-23.7568 0.2048-53.4528-12.5952-70.4512-20.3776-27.0848-19.5072-56.0128-24.7808-84.992-1.792-9.7792-3.072-19.6608-5.4272-29.2352-24.1664-97.792-83.5072-163.2768-180.5312-191.8976-99.4304-29.2864-189.4912-8.2944-266.3424 60.2624C271.9232 198.7072 251.9552 268.9536 246.272 344.2688c-0.6656 8.8576-0.1024 20.9408-5.376 25.8048-26.8288 24.6784-28.416 56.5248-27.0336 88.7296 0.7168 16.4864-4.1472 27.8528-14.08 40.8064-20.3264 26.5216-39.7312 54.2208-55.5008 83.6096-23.2448 43.3152-34.3552 89.7024-20.1728 139.1616 8.0384 28.16 21.0944 32.4096 41.1648 11.5712 14.6432-15.2064 27.1872-32.3584 40.8064-48.7424 20.3264 37.12 40.3456 73.6768 60.416 110.2848-14.5408 10.8032-29.2864 19.4048-41.0624 30.976-17.6128 17.3056-24.6784 39.9872-21.6576 60.3136 26.2656 3.4816 52.992 5.2736 80.2304 5.2736 254.2592 0 472.0128-156.416 562.2784-378.2144-4.9152-6.2464-9.9328-12.4928-15.0016-18.688z" fill="#3A9CED" />
-        <path d="M717.9264 161.2288c-30.464-34.5088-70.8096-59.648-121.6-74.5984-99.4304-29.2864-189.4912-8.2944-266.3424 60.2624C271.9232 198.7072 251.9552 268.9536 246.272 344.2688c-0.6656 8.8576-0.1024 20.9408-5.376 25.8048-26.8288 24.6784-28.416 56.5248-27.0336 88.7296 0.7168 16.4864-4.1472 27.8528-14.08 40.8064-20.3264 26.5216-39.7312 54.2208-55.5008 83.6096-15.9232 29.696-26.112 60.8256-26.4704 93.3376h0.1024c304.0768 0.0512 555.8784-223.5904 600.0128-515.328z" fill="#59ADF8" />
-        <path d="M531.1488 74.5984c-73.8304-5.376-141.4656 19.0464-201.1136 72.2432C271.9232 198.7072 251.9552 268.9536 246.272 344.2688c-0.6656 8.8576-0.1024 20.9408-5.376 25.8048-11.9808 11.008-18.8928 23.4496-22.784 36.7104 142.7968-65.536 255.7952-184.9344 313.0368-332.1856z" fill="#6BC2FC" />
-      </svg>
-    </a>
+    <div class="site-nav__actions">
+      <a
+        class="site-nav__join"
+        href="https://qun.qq.com/universal-share/share?ac=1&authKey=WPUeJrcrTm8msCsvgG7RhVqY8LR4sWZLSBmdUYEWWlI0cmxb%2BsgUt8GOYKnFYuhZ&busi_data=eyJncm91cENvZGUiOiI3OTIwNDU1NjciLCJ0b2tlbiI6ImJ4b1FIVFRjSHhDRDlYMXdtdFhxMEdjZmliZXh1TkREeG9kTHRJNVJORmZYR0d6VS9xaVJwS3owVW5Nb1ZRWU0iLCJ1aW4iOiIxODI1MDUzNzA2In0%3D&data=mqYMAIECrZssSgkCGtlrsSHxL6ThWTdvP5e-gpY7Cf1nekZCMwrre8RZpqe9Affhu4goQgMRm2-fz42wO1IkFw&svctype=4&tempid=h5_group_info"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="加群"
+      >
+        <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M266.4448 795.5456c-20.0704-36.608-40.0896-73.1648-60.416-110.2848-13.568 16.384-26.1632 33.536-40.8064 48.7424-20.0704 20.8384-33.0752 16.5376-41.1648-11.5712-14.1824-49.4592-3.072-95.8464 20.1728-139.1616 15.7696-29.3888 35.1744-57.1392 55.5008-83.6096 9.9328-12.9536 14.7968-24.3712 14.08-40.8064-1.3824-32.2048 0.2048-64.0512 27.0336-88.7296 5.2736-4.864 4.7104-16.9472 5.376-25.8048C251.904 269.0048 271.872 198.7584 329.9328 146.944c76.8512-68.5568 166.912-89.5488 266.3424-60.2624 97.024 28.5696 156.3648 94.1056 180.5312 191.8976 2.3552 9.6256 3.6352 19.5072 5.4272 29.2352 5.2736 29.0304 4.4032 57.9584 24.7808 85.0432 12.7488 16.9472 8.0896 46.6944 12.5952 70.4512 2.0992 11.0592 4.8128 23.6544 11.6224 31.9488 36.7616 44.8 69.12 92.3648 78.7456 150.3232 4.352 26.1632 1.0752 54.4256-3.328 80.9984-3.9424 23.9104-19.6608 27.2384-37.2224 9.216-15.2576-15.6672-28.3648-33.3824-42.5472-50.2784-20.2752 36.9664-40.3456 73.472-60.5696 110.336 12.2368 8.8064 26.112 16.9984 37.8368 27.5456 41.6256 37.5808 32.256 95.6416-20.8384 112.5376-86.1696 27.392-169.4208 22.2208-246.3232-32.6144-9.5232-6.8096-32.5632-5.632-42.8032 1.3824-79.9232 54.6304-165.2736 59.8528-252.9792 27.8016-44.3904-16.1792-50.8416-71.5776-15.9744-105.8816 11.8784-11.6736 26.6752-20.2752 41.216-31.0784z" fill="#2595E8" />
+          <path d="M831.2832 495.1552c-6.8096-8.2944-9.5232-20.8896-11.6224-31.9488-4.5056-23.7568 0.2048-53.4528-12.5952-70.4512-20.3776-27.0848-19.5072-56.0128-24.7808-84.992-1.792-9.7792-3.072-19.6608-5.4272-29.2352-24.1664-97.792-83.5072-163.2768-180.5312-191.8976-99.4304-29.2864-189.4912-8.2944-266.3424 60.2624C271.9232 198.7072 251.9552 268.9536 246.272 344.2688c-0.6656 8.8576-0.1024 20.9408-5.376 25.8048-26.8288 24.6784-28.416 56.5248-27.0336 88.7296 0.7168 16.4864-4.1472 27.8528-14.08 40.8064-20.3264 26.5216-39.7312 54.2208-55.5008 83.6096-23.2448 43.3152-34.3552 89.7024-20.1728 139.1616 8.0384 28.16 21.0944 32.4096 41.1648 11.5712 14.6432-15.2064 27.1872-32.3584 40.8064-48.7424 20.3264 37.12 40.3456 73.6768 60.416 110.2848-14.5408 10.8032-29.2864 19.4048-41.0624 30.976-17.6128 17.3056-24.6784 39.9872-21.6576 60.3136 26.2656 3.4816 52.992 5.2736 80.2304 5.2736 254.2592 0 472.0128-156.416 562.2784-378.2144-4.9152-6.2464-9.9328-12.4928-15.0016-18.688z" fill="#3A9CED" />
+          <path d="M717.9264 161.2288c-30.464-34.5088-70.8096-59.648-121.6-74.5984-99.4304-29.2864-189.4912-8.2944-266.3424 60.2624C271.9232 198.7072 251.9552 268.9536 246.272 344.2688c-0.6656 8.8576-0.1024 20.9408-5.376 25.8048-26.8288 24.6784-28.416 56.5248-27.0336 88.7296 0.7168 16.4864-4.1472 27.8528-14.08 40.8064-20.3264 26.5216-39.7312 54.2208-55.5008 83.6096-15.9232 29.696-26.112 60.8256-26.4704 93.3376h0.1024c304.0768 0.0512 555.8784-223.5904 600.0128-515.328z" fill="#59ADF8" />
+          <path d="M531.1488 74.5984c-73.8304-5.376-141.4656 19.0464-201.1136 72.2432C271.9232 198.7072 251.9552 268.9536 246.272 344.2688c-0.6656 8.8576-0.1024 20.9408-5.376 25.8048-11.9808 11.008-18.8928 23.4496-22.784 36.7104 142.7968-65.536 255.7952-184.9344 313.0368-332.1856z" fill="#6BC2FC" />
+        </svg>
+      </a>
+      <button
+        type="button"
+        class="site-nav__toggle"
+        id="siteNavToggle"
+        aria-label="打开菜单"
+        aria-expanded="false"
+        aria-controls="siteNavMenu"
+      >
+        <span></span><span></span><span></span>
+      </button>
+      <div class="site-nav__menu" id="siteNavMenu" aria-hidden="true">
+        {menuItems.map((item) => (
+          <a
+            class="site-nav__item"
+            href={item.url}
+            target={item.url.startsWith('http') ? '_blank' : undefined}
+            rel={item.url.startsWith('http') ? 'noopener noreferrer' : undefined}
+          >
+            <span class={`site-nav__dot ${item.dot}`}></span>
+            <span class="site-nav__text">{item.name}</span>
+          </a>
+        ))}
+      </div>
+    </div>
   </div>
 </nav>
 
@@ -26,10 +66,21 @@
     position: sticky;
     top: 0;
     z-index: 50;
+    border-bottom: 1px solid transparent;
+    transition: background 0.22s ease, backdrop-filter 0.22s ease, border-color 0.22s ease;
+  }
+
+  .site-nav--solid,
+  .site-nav--overlay.is-solid {
     background: rgba(255, 255, 255, 0.82);
     backdrop-filter: saturate(1.4) blur(12px);
     -webkit-backdrop-filter: saturate(1.4) blur(12px);
-    border-bottom: 1px solid transparent;
+  }
+
+  .site-nav--overlay {
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 
   .site-nav__inner {
@@ -68,8 +119,16 @@
     white-space: nowrap;
   }
 
-  .site-nav__join {
+  .site-nav__actions {
     margin-left: auto;
+    position: relative;
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .site-nav__join {
     flex: none;
     display: inline-flex;
     align-items: center;
@@ -90,6 +149,113 @@
     height: 30px;
   }
 
+  .site-nav__toggle {
+    flex: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.1), 0 4px 14px rgba(17, 24, 39, 0.08);
+    cursor: pointer;
+    transition: opacity 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+  }
+
+  .site-nav__toggle span {
+    display: block;
+    width: 17px;
+    height: 2px;
+    border-radius: 2px;
+    background: #111827;
+    transition: transform 0.18s ease, opacity 0.18s ease;
+  }
+
+  .site-nav__toggle:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(17, 24, 39, 0.16);
+  }
+
+  .site-nav__toggle.open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .site-nav__toggle.open span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .site-nav__toggle.open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .site-nav__menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 224px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: saturate(1.4) blur(12px);
+    -webkit-backdrop-filter: saturate(1.4) blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 18px;
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.05), 0 8px 24px rgba(17, 24, 39, 0.07);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px) scale(0.98);
+    transform-origin: top right;
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+    z-index: 60;
+  }
+
+  .site-nav__menu.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+  }
+
+  .site-nav__item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(17, 24, 39, 0.07);
+    color: #111827;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.16s ease, transform 0.16s ease;
+  }
+
+  .site-nav__item:hover {
+    background: rgba(17, 24, 39, 0.12);
+  }
+
+  .site-nav__dot {
+    width: 10px;
+    height: 10px;
+    flex: none;
+    border-radius: 50%;
+  }
+
+  .site-nav__text {
+    white-space: nowrap;
+  }
+
+  .dot-blue { background: #2595E8; }
+  .dot-purple { background: #7c5cff; }
+  .dot-orange { background: #f59e0b; }
+  .dot-green { background: #22c55e; }
+  .dot-pink { background: #ec4899; }
+
   @media (max-width: 640px) {
     .site-nav__inner {
       gap: 10px;
@@ -106,7 +272,8 @@
       font-size: 16px;
     }
 
-    .site-nav__join {
+    .site-nav__join,
+    .site-nav__toggle {
       width: 36px;
       height: 36px;
     }
@@ -115,5 +282,63 @@
       width: 28px;
       height: 28px;
     }
+
+    .site-nav__menu {
+      width: 200px;
+      gap: 9px;
+      padding: 10px;
+    }
+
+    .site-nav__item {
+      padding: 11px 12px;
+      font-size: 13.5px;
+    }
   }
 </style>
+
+<script>
+  const navToggle = document.getElementById('siteNavToggle');
+  const navMenu = document.getElementById('siteNavMenu');
+  if (navToggle && navMenu) {
+    function closeNav() {
+      navToggle.classList.remove('open');
+      navMenu.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      navMenu.setAttribute('aria-hidden', 'true');
+    }
+    navToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = navMenu.classList.contains('open');
+      if (isOpen) {
+        closeNav();
+      } else {
+        navToggle.classList.add('open');
+        navMenu.classList.add('open');
+        navToggle.setAttribute('aria-expanded', 'true');
+        navMenu.setAttribute('aria-hidden', 'false');
+      }
+    });
+    navMenu.addEventListener('click', (e) => e.stopPropagation());
+    document.addEventListener('click', (e) => {
+      if (!navMenu.classList.contains('open')) return;
+      if (!navMenu.contains(e.target) && !navToggle.contains(e.target)) closeNav();
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeNav(); });
+  }
+
+  const navEl = document.querySelector('.site-nav');
+  if (navEl && navEl.classList.contains('site-nav--overlay')) {
+    const heroEl = document.querySelector('.hero');
+    const updateNavState = () => {
+      if (!heroEl) {
+        navEl.classList.add('is-solid');
+        return;
+      }
+      const threshold = heroEl.offsetTop + heroEl.offsetHeight - navEl.offsetHeight;
+      navEl.classList.toggle('is-solid', window.scrollY > threshold);
+    };
+    updateNavState();
+    window.addEventListener('scroll', updateNavState, { passive: true });
+    window.addEventListener('resize', updateNavState);
+  }
+</script>

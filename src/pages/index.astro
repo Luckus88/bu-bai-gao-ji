@@ -87,7 +87,7 @@ const qqGroup =
     })();
   </script>
 
-  <SiteNav />
+  <SiteNav variant="overlay" />
 
   <header class="hero">
     <div class="wrap hero__inner">
@@ -419,12 +419,12 @@ const qqGroup =
     function openModal() {
       modal.classList.add('show');
       modal.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
+      document.documentElement.style.overflow = 'hidden';
     }
     function closeModal() {
       modal.classList.remove('show');
       modal.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
     }
     document.querySelectorAll('[data-open-qrcode]').forEach(btn => btn.addEventListener('click', openModal));
     document.querySelectorAll('[data-close-qrcode]').forEach(el => el.addEventListener('click', closeModal));
@@ -440,13 +440,13 @@ const qqGroup =
       pendingJumpUrl = url;
       jumpModal.classList.add('show');
       jumpModal.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
+      document.documentElement.style.overflow = 'hidden';
     }
     function closeJump() {
       pendingJumpUrl = '';
       jumpModal.classList.remove('show');
       jumpModal.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
     }
     document.querySelectorAll('.rank-card').forEach(card => {
       card.addEventListener('click', () => {
@@ -1553,7 +1553,10 @@ const qqGroup =
 
   .footer-modal-card {
     position: relative;
-    background: #fff;
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: saturate(1.4) blur(12px);
+    -webkit-backdrop-filter: saturate(1.4) blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
     border-radius: 18px;
     padding: 18px;
     width: min(300px, calc(100vw - 48px));
@@ -1597,7 +1600,10 @@ const qqGroup =
 
   .jump-modal {
     position: relative;
-    background: #fff;
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: saturate(1.4) blur(12px);
+    -webkit-backdrop-filter: saturate(1.4) blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
     border-radius: 18px;
     padding: 24px;
     width: min(380px, calc(100vw - 48px));

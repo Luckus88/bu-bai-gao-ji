@@ -404,7 +404,10 @@ body {
   max-width: 380px;
   padding: 26px;
   border-radius: 22px;
-  background: #fff;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: saturate(1.4) blur(12px);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
   box-shadow: 0 8px 24px rgba(17, 24, 39, 0.16), 0 24px 60px rgba(17, 24, 39, 0.22);
   opacity: 0;
   transform: translateY(16px) scale(0.9);
@@ -668,7 +671,10 @@ body {
   max-width: 320px;
   padding: 18px;
   border-radius: 22px;
-  background: #fff;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: saturate(1.4) blur(12px);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
   box-shadow: 0 8px 24px rgba(17, 24, 39, 0.16), 0 24px 60px rgba(17, 24, 39, 0.22);
   opacity: 0;
   transform: translateY(16px) scale(0.9);

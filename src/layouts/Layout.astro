@@ -1,5 +1,9 @@
 ---
-import BottomNav from '../components/BottomNav.astro';
+interface Props {
+	title?: string;
+	themeColor?: string;
+}
+const { title = '不白搞机 · 资源站', themeColor = '#eef1f6' } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -8,11 +12,11 @@ import BottomNav from '../components/BottomNav.astro';
 		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.2, viewport-fit=cover" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
-		<title>不白搞机 · 资源站</title>
+		<meta name="theme-color" content={themeColor} />
+		<title>{title}</title>
 	</head>
 	<body>
 		<slot />
-		<BottomNav />
 	</body>
 </html>
 
