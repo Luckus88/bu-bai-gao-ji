@@ -64,8 +64,12 @@ const menuItems = [
 <style>
   .site-nav {
     --nav-fg: #111827;
-    position: relative;
+    position: sticky;
+    top: 0;
     z-index: 50;
+    background: rgba(255, 255, 255, 0.52);
+    backdrop-filter: saturate(1.6) blur(24px);
+    -webkit-backdrop-filter: saturate(1.6) blur(24px);
     transition: background 0.22s ease, backdrop-filter 0.22s ease;
   }
 
@@ -76,14 +80,8 @@ const menuItems = [
 
   .site-nav--solid {
     background: rgba(255, 255, 255, 0.82);
-    backdrop-filter: saturate(1.4) blur(12px);
-    -webkit-backdrop-filter: saturate(1.4) blur(12px);
-  }
-
-  .site-nav--overlay {
-    background: transparent;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
+    backdrop-filter: saturate(1.6) blur(24px);
+    -webkit-backdrop-filter: saturate(1.6) blur(24px);
   }
 
   .site-nav__inner {
@@ -196,9 +194,9 @@ const menuItems = [
   }
 
   .site-nav__menu {
-    position: absolute;
-    top: calc(100% + 10px);
-    right: 0;
+    position: fixed;
+    top: 0;
+    left: 0;
     width: 224px;
     display: flex;
     flex-direction: column;
@@ -303,11 +301,22 @@ const menuItems = [
   const navToggle = document.getElementById('siteNavToggle');
   const navMenu = document.getElementById('siteNavMenu');
   if (navToggle && navMenu) {
+    // 面板挂到 body 下，避免被 sticky 顶栏的合成层裁剪
+    document.body.appendChild(navMenu);
+    function placeNavMenu() {
+      const r = navToggle.getBoundingClientRect();
+      const menuW = navMenu.offsetWidth;
+      const left = Math.max(12, Math.min(r.right - menuW, window.innerWidth - menuW - 12));
+      navMenu.style.top = (r.bottom + 10) + 'px';
+      navMenu.style.left = left + 'px';
+    }
     function closeNav() {
       navToggle.classList.remove('open');
       navMenu.classList.remove('open');
       navToggle.setAttribute('aria-expanded', 'false');
       navMenu.setAttribute('aria-hidden', 'true');
+      navMenu.style.top = '';
+      navMenu.style.left = '';
     }
     navToggle.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -319,6 +328,7 @@ const menuItems = [
         navMenu.classList.add('open');
         navToggle.setAttribute('aria-expanded', 'true');
         navMenu.setAttribute('aria-hidden', 'false');
+        placeNavMenu();
       }
     });
     navMenu.addEventListener('click', (e) => e.stopPropagation());
@@ -327,5 +337,6 @@ const menuItems = [
       if (!navMenu.contains(e.target) && !navToggle.contains(e.target)) closeNav();
     });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeNav(); });
+    window.addEventListener('resize', () => { if (navMenu.classList.contains('open')) placeNavMenu(); });
   }
 </script>
