@@ -231,7 +231,7 @@ const categoriesJson = JSON.stringify(categories).replace(/</g, '\\u003c');
 
         list.forEach((item) => {
           const card = document.createElement('article');
-          card.className = 'websites-card ' + (catClassMap[item.category] || '');
+          card.className = 'websites-card ' + (catClassMap[item.category] || '') + (item.featured ? ' is-featured' : '');
           card.dataset.url = item.url || '';
 
           const tagHtml = item.category
