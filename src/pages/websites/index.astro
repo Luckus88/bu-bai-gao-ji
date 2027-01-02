@@ -197,6 +197,13 @@ const categoriesJson = JSON.stringify(categories).replace(/</g, '\\u003c');
       let currentCat = '全部站点';
       let pendingUrl = '';
 
+      const catClassMap = {
+        '在线影视': 'cat-movie',
+        '在线音乐': 'cat-music',
+        '在线壁纸': 'cat-wall',
+        '在线工具': 'cat-tool'
+      };
+
       // 回填主页带来的 ?q= 搜索关键词与 ?category= 分类
       const params = new URLSearchParams(location.search);
       const initQuery = params.get('q') || '';
@@ -219,7 +226,7 @@ const categoriesJson = JSON.stringify(categories).replace(/</g, '\\u003c');
 
         list.forEach((item) => {
           const card = document.createElement('article');
-          card.className = 'websites-card';
+          card.className = 'websites-card ' + (catClassMap[item.category] || '');
           card.dataset.url = item.url || '';
 
           const tagHtml = item.category

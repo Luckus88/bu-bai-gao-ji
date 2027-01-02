@@ -345,6 +345,39 @@ html {
   vertical-align: middle;
 }
 
+/* 分类配色：标签底色 + 文字 + 站外链接点，取本站品牌紫 / 玫红 / 橙渐变同源色 */
+.websites-card.cat-movie .websites-card-tag {
+  background: rgba(224, 86, 155, 0.13);
+  color: #e0569b;
+}
+.websites-card.cat-movie .websites-side-dot {
+  background: #e0569b;
+}
+
+.websites-card.cat-music .websites-card-tag {
+  background: rgba(124, 92, 255, 0.13);
+  color: #7c5cff;
+}
+.websites-card.cat-music .websites-side-dot {
+  background: #7c5cff;
+}
+
+.websites-card.cat-wall .websites-card-tag {
+  background: rgba(245, 158, 11, 0.14);
+  color: #d97706;
+}
+.websites-card.cat-wall .websites-side-dot {
+  background: #f59e0b;
+}
+
+.websites-card.cat-tool .websites-card-tag {
+  background: rgba(91, 141, 239, 0.13);
+  color: #3b76d6;
+}
+.websites-card.cat-tool .websites-side-dot {
+  background: #5b8def;
+}
+
 .websites-card-desc {
   margin-top: 4px;
   color: var(--websites-text-2);

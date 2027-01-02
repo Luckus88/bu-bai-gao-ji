@@ -1,0 +1,248 @@
+/* 关于本站页：视觉与在线导航页保持同一套色板与圆角 */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+img,
+video,
+iframe {
+  max-width: 100%;
+}
+
+:root {
+  --about-bg: #f7f9fe;
+  --about-card: rgba(255, 255, 255, 0.6);
+  --about-card-solid: #ffffff;
+  --about-text: #111827;
+  --about-text-2: #4b5563;
+  --about-text-3: #6b7280;
+  --about-line: #e5e7eb;
+  --about-brand: #7c5cff;
+  --about-shadow: 0 1px 2px rgba(17, 24, 39, 0.05), 0 8px 24px rgba(17, 24, 39, 0.07);
+  --about-radius: 28px;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+html {
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+body {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
+  background: var(--about-bg);
+  color: var(--about-text);
+}
+
+.about-wrap {
+  width: min(1080px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+/* 面包屑：首页 › 关于本站 */
+.about-current {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 10px;
+  font-size: 13px;
+  color: var(--about-text-2);
+}
+
+.about-current-home {
+  color: var(--about-text-2);
+  text-decoration: none;
+}
+
+.about-current-home:hover {
+  color: var(--about-brand);
+}
+
+.about-current-sep {
+  color: #c2cbd6;
+}
+
+.about-current-page {
+  font-weight: 400;
+  color: var(--about-text-2);
+}
+
+/* 主卡片 */
+.about-main {
+  margin: 18px 0 40px;
+  background: var(--about-card);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: var(--about-radius);
+  box-shadow: var(--about-shadow);
+  padding: 32px 30px;
+}
+
+.about-hero {
+  margin-bottom: 24px;
+}
+
+.about-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(124, 92, 255, 0.1);
+  color: var(--about-brand);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.about-eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--about-brand);
+}
+
+.about-title {
+  margin-top: 14px;
+  font-size: clamp(26px, 4vw, 34px);
+  font-weight: 900;
+  letter-spacing: 0.5px;
+}
+
+.about-subtitle {
+  margin-top: 10px;
+  font-size: 15px;
+  color: var(--about-text-3);
+}
+
+.about-paragraphs p {
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--about-text-2);
+}
+
+.about-paragraphs p:first-child {
+  margin-top: 0;
+}
+
+/* 信息四宫格 */
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 26px;
+}
+
+.about-card {
+  background: var(--about-card-solid);
+  border: 1px solid var(--about-line);
+  border-radius: 20px;
+  padding: 18px 18px 16px;
+}
+
+.about-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: rgba(124, 92, 255, 0.1);
+  color: var(--about-brand);
+}
+
+.about-card__icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.about-card__title {
+  margin-top: 12px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.about-card__desc {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--about-text-3);
+}
+
+/* 联系条 */
+.about-contact {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--about-line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.about-contact-text {
+  font-size: 14px;
+  color: var(--about-text-2);
+  flex: 1 1 220px;
+}
+
+.about-contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.about-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+
+.about-btn--primary {
+  background: var(--about-brand);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(124, 92, 255, 0.28);
+}
+
+.about-btn--primary:hover {
+  transform: translateY(-1px);
+}
+
+.about-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+@media (max-width: 640px) {
+  .about-main {
+    padding: 24px 20px;
+    border-radius: 22px;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-contact {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
