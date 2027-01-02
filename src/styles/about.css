@@ -309,20 +309,20 @@ body {
   gap: 8px;
   padding: 11px 20px;
   border-radius: 9999px;
-  background: var(--about-brand);
+  background: #111827;
   color: #ffffff;
   font-size: 14px;
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
-  box-shadow: 0 8px 20px rgba(124, 92, 255, 0.3);
+  box-shadow: 0 8px 20px rgba(17, 24, 39, 0.18);
   transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
 }
 
 .about-btn:hover {
   transform: translateY(-1px);
-  background: #6d4bf5;
-  box-shadow: 0 10px 24px rgba(124, 92, 255, 0.36);
+  background: #000000;
+  box-shadow: 0 10px 24px rgba(17, 24, 39, 0.24);
 }
 
 .about-btn svg {

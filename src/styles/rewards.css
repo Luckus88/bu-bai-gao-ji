@@ -176,17 +176,15 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: #22c55e;
-  color: #ffffff;
+  width: 20px;
+  height: 20px;
+  background: transparent;
   flex: none;
 }
 
 .rewards-qr__icon svg {
-  width: 14px;
-  height: 14px;
+  width: 20px;
+  height: 20px;
 }
 
 /* ---------- 排序条 ---------- */
