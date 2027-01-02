@@ -4,10 +4,70 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#f7f9fe" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link href="/admin/config.yml" type="text/yaml" rel="cms-config-url" />
+    <link rel="stylesheet" href="/admin/cms-theme.css" />
     <title>内容管理后台 - 不白搞机</title>
+    <style>
+      html,
+      body {
+        background: #f7f9fe;
+      }
+    </style>
   </head>
   <body>
     <script src="https://cdn.jsdelivr.net/npm/decap-cms@^3.17.0/dist/decap-cms.js"></script>
+    <script>
+      /* 在线网站列表默认按「分类」分组，打开即按小分类分区摆放；用户手动取消后本次会话不再自动切换 */
+      (function () {
+        var autoGrouped = false;
+        function onWebsitesList() {
+          var h = location.hash || '';
+          return h === '#/collections/websites' || h.indexOf('#/collections/websites?') === 0;
+        }
+        function findGroupMenuItem() {
+          var items = document.querySelectorAll('#nc-root div[class*="dropdownItem"]');
+          for (var i = 0; i < items.length; i++) {
+            if (items[i].textContent.trim() === '分类') return items[i];
+          }
+          return null;
+        }
+        function closeDropdown() {
+          var heading = document.querySelector('#nc-root [class*="CollectionTopHeading"]');
+          if (heading) heading.click();
+        }
+        function tick() {
+          if (autoGrouped || !onWebsitesList()) return;
+          var controls = document.querySelector('#nc-root [class*="CollectionControlsContainer"]');
+          if (!controls) return;
+          if (document.querySelector('#nc-root [class*="GroupContainer"]')) {
+            autoGrouped = true;
+            return;
+          }
+          var btns = controls.querySelectorAll('[class*="StyledDropdownButton"]');
+          var groupBtn = null;
+          for (var i = 0; i < btns.length; i++) {
+            if (btns[i].textContent.trim().indexOf('分组') === 0) {
+              groupBtn = btns[i];
+              break;
+            }
+          }
+          if (!groupBtn) {
+            autoGrouped = true;
+            return;
+          }
+          var item = findGroupMenuItem();
+          if (item) {
+            item.click();
+            autoGrouped = true;
+            setTimeout(closeDropdown, 200);
+          } else {
+            groupBtn.click();
+          }
+        }
+        setInterval(tick, 300);
+      })();
+    </script>
   </body>
 </html>

@@ -6,6 +6,13 @@ backend:
 media_folder: "public/uploads"
 public_folder: "/uploads"
 
+locale: zh_Hans
+site_url: https://xbgaoji.top
+display_url: https://xbgaoji.top
+logo:
+  src: /logo.svg
+  show_in_header: true
+
 collections:
   - name: websites
     label: 在线网站
@@ -14,7 +21,18 @@ collections:
     create: true
     delete: true
     slug: "{{slug}}"
-    summary: "{{title}} — {{category}}"
+    summary: "{{title}}"
+    sortable_fields: ["publishedAt", "sort", "title"]
+    view_filters:
+      - label: "置顶推荐"
+        field: featured
+        pattern: "^true$"
+      - label: "草稿"
+        field: draft
+        pattern: "^true$"
+    view_groups:
+      - label: "分类"
+        field: category
     fields:
       - label: 站点名称
         name: title

@@ -1,0 +1,637 @@
+/* 不白搞机 · CMS 后台主题
+   延续前台的浅色底（#f7f9fe）、科技蓝（#1677ff）与圆角卡片风格。
+   选择器以 Decap 组件标签名（class 中的 AppHeader / SidebarContainer 等）为准，不依赖随机哈希。 */
+
+:root {
+  --cms-bg: #f7f9fe;
+  --cms-card: #ffffff;
+  --cms-text: #111827;
+  --cms-text-2: #4b5563;
+  --cms-text-3: #8a93a5;
+  --cms-line: #e8ecf5;
+  --cms-field: #f1f3f9;
+  --cms-brand: #1677ff;
+  --cms-brand-dark: #0958d9;
+  --cms-brand-soft: rgba(22, 119, 255, 0.1);
+  --cms-brand-ring: rgba(22, 119, 255, 0.18);
+  --cms-pink: #e0569b;
+  --cms-pink-soft: rgba(224, 86, 155, 0.1);
+  --cms-green: #16a34a;
+  --cms-radius: 20px;
+  --cms-radius-sm: 12px;
+  --cms-shadow: 0 1px 2px rgba(17, 24, 39, 0.04), 0 8px 24px rgba(17, 24, 39, 0.06);
+}
+
+html,
+body {
+  background: var(--cms-bg) !important;
+}
+
+#nc-root {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif !important;
+  color: var(--cms-text);
+  -webkit-font-smoothing: antialiased;
+  font-size: 14px;
+}
+
+#nc-root a {
+  text-decoration: none;
+}
+
+/* ---------- 顶栏 ---------- */
+#nc-root header[class*="AppHeader"] {
+  background: var(--cms-card) !important;
+  border-bottom: 1px solid var(--cms-line);
+  box-shadow: none !important;
+}
+
+#nc-root header [class*="AppHeaderLogo"] {
+  display: flex;
+  align-items: center;
+  padding: 0 6px 0 14px;
+}
+
+#nc-root header [class*="AppHeaderLogo"] img {
+  display: block;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+#nc-root header [class*="AppHeaderNavLink"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  line-height: 1;
+  border-radius: 9999px;
+  color: var(--cms-text-2);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 0 14px;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+#nc-root header [class*="AppHeaderNavLink"]:hover {
+  background: #f3f5fa;
+  color: var(--cms-text);
+}
+
+#nc-root header [class*="AppHeaderNavLink"][aria-current="page"] {
+  background: var(--cms-brand-soft);
+  color: var(--cms-brand);
+}
+
+#nc-root header [class*="AppHeaderQuickNewButton"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+  height: 36px;
+  line-height: 1;
+  background: var(--cms-brand);
+  color: #ffffff;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 0 28px 0 16px;
+  box-shadow: 0 6px 16px rgba(22, 119, 255, 0.28);
+  transition: background 0.16s ease, box-shadow 0.16s ease;
+}
+
+#nc-root header [class*="AppHeaderQuickNewButton"]::after {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  margin-top: -2px;
+  border-top-color: #ffffff;
+}
+
+#nc-root header [class*="AppHeaderQuickNewButton"]:hover {
+  background: var(--cms-brand-dark);
+  box-shadow: 0 8px 20px rgba(22, 119, 255, 0.34);
+}
+
+#nc-root header [class*="AppHeaderSiteLink"] {
+  color: var(--cms-text-3);
+  font-size: 13px;
+  padding: 6px 10px;
+  border-radius: 9999px;
+}
+
+#nc-root header [class*="AppHeaderSiteLink"]:hover {
+  color: var(--cms-brand);
+  background: var(--cms-brand-soft);
+}
+
+/* ---------- 侧栏 ---------- */
+#nc-root aside[class*="SidebarContainer"] {
+  background: var(--cms-card);
+  border: 1px solid var(--cms-line);
+  border-radius: var(--cms-radius);
+  box-shadow: var(--cms-shadow);
+  overflow: hidden;
+}
+
+#nc-root [class*="SidebarHeading"] {
+  color: var(--cms-text);
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: 0.3px;
+}
+
+#nc-root [class*="SearchInput"] {
+  background: var(--cms-field);
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  color: var(--cms-text);
+  font-size: 13.5px;
+  padding: 9px 14px 9px 36px;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+#nc-root [class*="SearchInput"]:focus {
+  background: #ffffff;
+  border-color: var(--cms-brand);
+  box-shadow: 0 0 0 3px var(--cms-brand-ring);
+  outline: none;
+}
+
+#nc-root [class*="SidebarNavLink"] {
+  display: flex;
+  align-items: center;
+  margin: 2px 10px;
+  padding: 10px 12px;
+  border-radius: var(--cms-radius-sm);
+  color: var(--cms-text-2);
+  font-weight: 600;
+  box-shadow: none;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+#nc-root [class*="SidebarNavLink"]:hover {
+  background: #f3f5fa;
+  color: var(--cms-text);
+}
+
+#nc-root [class*="SidebarNavLink"][aria-current="page"] {
+  background: var(--cms-brand-soft);
+  color: var(--cms-brand);
+  box-shadow: none;
+}
+
+#nc-root [class*="SidebarNavLink"][aria-current="page"] svg {
+  color: var(--cms-brand);
+  fill: var(--cms-brand);
+}
+
+/* ---------- 集合顶部工具条 ---------- */
+#nc-root [class*="CollectionTopContainer"] {
+  background: var(--cms-card);
+  border: 1px solid var(--cms-line);
+  border-radius: var(--cms-radius);
+  box-shadow: var(--cms-shadow);
+}
+
+#nc-root [class*="CollectionTopHeading"] {
+  color: var(--cms-text);
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+#nc-root a[class*="CollectionTopNewButton"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: auto;
+  line-height: 1.2;
+  background: var(--cms-brand);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--cms-radius-sm);
+  font-weight: 700;
+  font-size: 13.5px;
+  padding: 10px 16px;
+  box-shadow: 0 8px 18px rgba(22, 119, 255, 0.26);
+  transition: background 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+#nc-root a[class*="CollectionTopNewButton"]:hover {
+  background: var(--cms-brand-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(22, 119, 255, 0.32);
+}
+
+/* 排序 / 筛选 / 分组 / 视图切换 */
+#nc-root [class*="CollectionControlsContainer"] [class*="StyledDropdownButton"] {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  height: 34px;
+  line-height: 1;
+  background: var(--cms-card);
+  border: 1px solid var(--cms-line);
+  border-radius: 9999px;
+  color: var(--cms-text-2);
+  font-weight: 600;
+  font-size: 13px;
+  padding: 0 30px 0 14px;
+  box-shadow: none;
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
+
+#nc-root [class*="CollectionControlsContainer"] [class*="StyledDropdownButton"]::after {
+  right: 12px;
+  top: 50%;
+  margin-top: -2px;
+  border-top-color: var(--cms-text-3);
+}
+
+#nc-root [class*="CollectionControlsContainer"] [class*="StyledDropdownButton"]:hover {
+  border-color: rgba(22, 119, 255, 0.4);
+  color: var(--cms-brand);
+}
+
+#nc-root [class*="CollectionControlsContainer"] [class*="StyledDropdownButton"]:hover::after {
+  border-top-color: var(--cms-brand);
+}
+
+#nc-root [class*="ViewControlsButton"] {
+  color: var(--cms-text-3);
+  border-radius: 10px;
+  padding: 6px;
+}
+
+#nc-root [class*="ViewControlsButton"]:hover {
+  color: var(--cms-brand);
+  background: var(--cms-brand-soft);
+}
+
+/* ---------- 条目列表卡片 ---------- */
+#nc-root li[class*="ListCard"] {
+  background: var(--cms-card);
+  border: 1px solid var(--cms-line);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.03);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+#nc-root li[class*="ListCard"]:hover {
+  border-color: rgba(22, 119, 255, 0.38);
+  box-shadow: 0 10px 24px rgba(22, 119, 255, 0.12);
+  transform: translateY(-1px);
+}
+
+#nc-root [class*="ListCardTitle"] {
+  color: var(--cms-text);
+  font-weight: 600;
+}
+
+/* 按分类分组：分组标题做成科技蓝胶囊，卡片只留站点名 */
+#nc-root [class*="GroupContainer"] {
+  margin-top: 2px;
+}
+
+#nc-root [class*="GroupHeading"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  margin: 6px 0 2px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: var(--cms-brand-soft);
+  border: 1px solid rgba(22, 119, 255, 0.16);
+  color: var(--cms-brand-dark);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  line-height: 1.4;
+}
+
+#nc-root [class*="GroupHeading"]::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cms-brand);
+}
+
+/* ---------- 编辑器 ---------- */
+#nc-root [class*="EditorContainer"] {
+  background: var(--cms-bg);
+}
+
+#nc-root [class*="ToolbarContainer"] {
+  background: var(--cms-card);
+  border-bottom: 1px solid var(--cms-line);
+  box-shadow: none;
+}
+
+#nc-root [class*="ToolbarContainer"] [class*="BackCollection"] {
+  color: var(--cms-text-2);
+  font-weight: 600;
+}
+
+#nc-root [class*="ToolbarContainer"] [class*="BackStatus"] {
+  color: var(--cms-green);
+  font-weight: 700;
+}
+
+#nc-root [class*="ToolbarContainer"] a[class*="ToolbarButton"] {
+  color: var(--cms-brand);
+  font-weight: 600;
+}
+
+/* 状态胶囊：已发布 */
+#nc-root [class*="ToolbarSubSectionFirst"] [class*="StyledDropdownButton"] {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  height: 34px;
+  line-height: 1;
+  background: var(--cms-brand-soft);
+  color: var(--cms-brand-dark);
+  border: none;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 0 30px 0 16px;
+  box-shadow: none;
+}
+
+#nc-root [class*="ToolbarSubSectionFirst"] [class*="StyledDropdownButton"]::after {
+  right: 12px;
+  top: 50%;
+  margin-top: -2px;
+  border-top-color: var(--cms-brand-dark);
+}
+
+#nc-root [class*="ToolbarContainer"] [class*="PreviewLink"] {
+  color: var(--cms-brand);
+  font-weight: 600;
+}
+
+/* 删除按钮 */
+#nc-root [class*="ToolbarContainer"] button[class*="ToolbarButton"] {
+  background: var(--cms-pink-soft);
+  color: var(--cms-pink);
+  border: none;
+  border-radius: 9999px;
+  font-weight: 700;
+  transition: background 0.16s ease;
+}
+
+#nc-root [class*="ToolbarContainer"] button[class*="ToolbarButton"]:hover {
+  background: rgba(224, 86, 155, 0.18);
+}
+
+/* 左侧编辑区 */
+#nc-root [class*="ControlPaneContainer"] {
+  background: var(--cms-bg);
+}
+
+#nc-root [class*="ControlPaneContainer"] [class*="FieldLabel"],
+#nc-root [class*="ControlPaneContainer"] label {
+  background: transparent;
+  color: var(--cms-text);
+  font-weight: 700;
+  font-size: 13px;
+  padding: 0;
+  border-radius: 0;
+}
+
+#nc-root [class*="ControlPaneContainer"] [class*="ControlContainer"] {
+  background: var(--cms-card);
+  border: 1px solid var(--cms-line);
+  border-radius: 16px;
+  padding: 14px 16px 16px;
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.03);
+}
+
+#nc-root [class*="ControlPaneContainer"] [class*="ControlTopbar"] {
+  margin-bottom: 8px;
+}
+
+#nc-root [class*="ControlPaneContainer"] [class*="ControlHint"] {
+  color: var(--cms-text-3);
+  font-size: 12.5px;
+  margin-top: 8px;
+}
+
+#nc-root [class*="ControlPaneContainer"] input:not([type="checkbox"]):not([type="radio"]),
+#nc-root [class*="ControlPaneContainer"] textarea,
+#nc-root [class*="ControlPaneContainer"] select {
+  background: #ffffff;
+  border: 1px solid #e3e7f0;
+  border-radius: var(--cms-radius-sm);
+  color: var(--cms-text);
+  padding: 10px 12px;
+  box-shadow: none;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+#nc-root [class*="ControlPaneContainer"] input:not([type="checkbox"]):not([type="radio"]):focus,
+#nc-root [class*="ControlPaneContainer"] textarea:focus,
+#nc-root [class*="ControlPaneContainer"] select:focus {
+  border-color: var(--cms-brand);
+  box-shadow: 0 0 0 3px var(--cms-brand-ring);
+  outline: none;
+}
+
+/* 日期时间控件外层框线柔化 */
+#nc-root [class*="ControlPaneContainer"] [class*="DateTimeControl"] {
+  border-color: #e3e7f0;
+  border-radius: var(--cms-radius-sm);
+}
+
+/* 布尔开关外层的灰框去掉，只保留字段卡片本身 */
+#nc-root [class*="ControlPaneContainer"] div:has(> [class*="ToggleContainer"]) {
+  border: none;
+  background: transparent;
+  padding: 4px 0;
+  border-radius: 0;
+}
+
+#nc-root span[class*="ToggleHandle"] {
+  box-shadow: 0 1px 3px rgba(17, 24, 39, 0.18);
+}
+
+/* 日期控件里的 Now / Clear 小按钮 */
+#nc-root [class*="ControlPaneContainer"] [class*="DateTimeControl"] button,
+#nc-root [class*="ControlPaneContainer"] button[class*="button"] {
+  background: #eaeef7;
+  color: var(--cms-text-2);
+  border: none;
+  border-radius: 9999px;
+  padding: 5px 12px;
+  font-weight: 600;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+#nc-root [class*="ControlPaneContainer"] [class*="DateTimeControl"] button:hover,
+#nc-root [class*="ControlPaneContainer"] button[class*="button"]:hover {
+  background: var(--cms-brand-soft);
+  color: var(--cms-brand);
+}
+
+/* 右侧预览区 */
+#nc-root [class*="StyledSplitPane"] {
+  background: var(--cms-bg);
+}
+
+#nc-root [class*="PreviewPaneContainer"]:not([class*="ControlPaneContainer"]) {
+  background: var(--cms-card);
+  border-left: 1px solid var(--cms-line);
+}
+
+/* 圆形浮钮（预览显示 / 上下移动） */
+#nc-root [class*="ButtonRound"] {
+  background: var(--cms-card);
+  border: 1px solid var(--cms-line);
+  color: var(--cms-brand);
+  box-shadow: var(--cms-shadow);
+}
+
+/* ---------- 媒体库弹窗（挂在 #nc-root 之外的 ReactModalPortal 里） ---------- */
+.ReactModalPortal [class*="StyledModal"] {
+  border-radius: 24px;
+  box-shadow: 0 24px 60px rgba(17, 24, 39, 0.18);
+}
+
+.ReactModalPortal [class*="LibraryTitle"] {
+  color: var(--cms-text);
+  font-weight: 800;
+}
+
+.ReactModalPortal [class*="SearchInput"] {
+  background: var(--cms-field);
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  padding: 9px 14px 9px 36px;
+  color: var(--cms-text);
+}
+
+.ReactModalPortal [class*="ActionButton"] {
+  background: #eef1f8;
+  color: var(--cms-text-2);
+  border: none;
+  border-radius: 9999px;
+  font-weight: 600;
+  padding: 8px 16px;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.ReactModalPortal [class*="ActionButton"]:hover {
+  background: var(--cms-brand-soft);
+  color: var(--cms-brand);
+}
+
+.ReactModalPortal [class*="UploadButton"] {
+  background: var(--cms-brand);
+  color: #ffffff;
+  border: none;
+  border-radius: 9999px;
+  font-weight: 700;
+  padding: 8px 18px;
+  box-shadow: 0 6px 16px rgba(22, 119, 255, 0.26);
+  transition: background 0.16s ease;
+}
+
+.ReactModalPortal [class*="UploadButton"]:hover {
+  background: var(--cms-brand-dark);
+}
+
+/* ---------- 登录页 ---------- */
+#nc-root section[class*="StyledAuthenticationPage"] {
+  background:
+    radial-gradient(640px 320px at 12% 0%, rgba(22, 119, 255, 0.14), transparent 62%),
+    radial-gradient(560px 300px at 88% 8%, rgba(224, 86, 155, 0.1), transparent 62%),
+    var(--cms-bg) !important;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+}
+
+#nc-root section[class*="StyledAuthenticationPage"]::before {
+  content: "不白搞机 · 内容管理后台";
+  order: -1;
+  margin-bottom: 26px;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--cms-text);
+}
+
+#nc-root [class*="CustomIconWrapper"] {
+  display: block;
+  width: 88px;
+  height: 88px;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(22, 119, 255, 0.28);
+}
+
+#nc-root [class*="CustomIconWrapper"] img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+#nc-root button[class*="TurboLoginButton"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 260px;
+  height: 46px;
+  margin-top: 26px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 9999px;
+  background: var(--cms-brand);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(22, 119, 255, 0.32);
+  transition: background 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+#nc-root button[class*="TurboLoginButton"]:hover {
+  background: var(--cms-brand-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px rgba(22, 119, 255, 0.36);
+}
+
+#nc-root a[class*="GoBackButtonStyle"] {
+  color: var(--cms-text-3);
+  font-weight: 600;
+  transition: color 0.16s ease;
+}
+
+#nc-root a[class*="GoBackButtonStyle"]:hover {
+  color: var(--cms-brand);
+}
+
+#nc-root a[class*="GoBackButtonStyle"] svg path {
+  fill: currentColor;
+}
+
+/* 全局滚动条：对齐前台细条风格 */
+#nc-root ::-webkit-scrollbar {
+  width: 10px;
+  height: 6px;
+}
+
+#nc-root ::-webkit-scrollbar-thumb {
+  background: #e3e8f7;
+  border-radius: 8px;
+  border: 2px solid var(--cms-bg);
+}
+
+#nc-root ::-webkit-scrollbar-track {
+  background: transparent;
+}
