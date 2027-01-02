@@ -312,8 +312,7 @@ const menuItems = [
       navMenu.classList.remove('open');
       navToggle.setAttribute('aria-expanded', 'false');
       navMenu.setAttribute('aria-hidden', 'true');
-      navMenu.style.top = '';
-      navMenu.style.left = '';
+      // 保留展开时的定位，让面板在原位淡出，避免跳回左上角闪现
     }
     navToggle.addEventListener('click', (e) => {
       e.stopPropagation();
