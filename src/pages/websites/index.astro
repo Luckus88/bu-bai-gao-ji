@@ -4,37 +4,57 @@ import SiteNav from '../../components/SiteNav.astro';
 import PageLoader from '../../components/PageLoader.astro';
 import '../../styles/websites.css';
 
-const websites = (await getCollection('websites', ({ data }) => !data.draft))
-  .sort(
-    (a, b) =>
-      Number(b.data.featured ?? false) - Number(a.data.featured ?? false) ||
-      a.data.sort - b.data.sort ||
-      a.data.title.localeCompare(b.data.title, 'zh-Hans-CN')
-  );
+const settings = await getCollection('settings');
+const pageSetting = settings.find((item) => item.id === 'websites') ?? settings[0];
+const pageVisible = pageSetting?.data.visible ?? true;
 
-const siteData = websites.map((site) => {
-  const rawIcon = site.data.icon || '';
-  const fallback = site.data.title.trim().charAt(0).toUpperCase();
-  let favDomain = '';
-  try {
-    favDomain = new URL(site.data.url).hostname;
-  } catch {
-    favDomain = '';
-  }
-  return {
-    id: site.id,
-    title: site.data.title,
-    description: site.data.description,
-    url: site.data.url,
-    category: site.data.category || '在线网站',
-    manualIcon: /^https?:\/\//i.test(rawIcon) ? rawIcon : '',
-    favDomain,
-    fallback,
-    featured: site.data.featured ?? false,
-  };
-});
+let siteData: Array<{
+  id: string;
+  title: string;
+  description: string;
+  url: string;
+  category: string;
+  manualIcon: string;
+  favDomain: string;
+  fallback: string;
+  featured: boolean;
+}> = [];
+let categories: string[] = [];
 
-const categories = ['全部站点', ...Array.from(new Set(siteData.map((site) => site.category)))];
+if (pageVisible) {
+  const websites = (await getCollection('websites', ({ data }) => !data.draft))
+    .sort(
+      (a, b) =>
+        Number(b.data.featured ?? false) - Number(a.data.featured ?? false) ||
+        a.data.sort - b.data.sort ||
+        a.data.title.localeCompare(b.data.title, 'zh-Hans-CN')
+    );
+
+  siteData = websites.map((site) => {
+    const rawIcon = site.data.icon || '';
+    const fallback = site.data.title.trim().charAt(0).toUpperCase();
+    let favDomain = '';
+    try {
+      favDomain = new URL(site.data.url).hostname;
+    } catch {
+      favDomain = '';
+    }
+    return {
+      id: site.id,
+      title: site.data.title,
+      description: site.data.description,
+      url: site.data.url,
+      category: site.data.category || '在线网站',
+      manualIcon: /^https?:\/\//i.test(rawIcon) ? rawIcon : '',
+      favDomain,
+      fallback,
+      featured: site.data.featured ?? false,
+    };
+  });
+
+  categories = ['全部站点', ...Array.from(new Set(siteData.map((site) => site.category)))];
+}
+
 const siteDataJson = JSON.stringify(siteData).replace(/</g, '\\u003c');
 const categoriesJson = JSON.stringify(categories).replace(/</g, '\\u003c');
 ---
@@ -71,30 +91,48 @@ const categoriesJson = JSON.stringify(categories).replace(/</g, '\\u003c');
       <span class="websites-current-page">在线导航</span>
     </div>
 
-    <header class="websites-hero">
-      <div class="websites-wrap websites-search-wrap">
-        <div class="websites-search-pill" id="searchPill">
-          <span class="websites-live-dot"></span>
-          <svg class="websites-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <circle cx="11" cy="11" r="7" />
-            <path d="M20 20l-3.5-3.5" />
-          </svg>
-          <input id="searchInput" type="text" placeholder="搜一搜" />
-        </div>
-      </div>
-    </header>
+    {pageVisible ? (
+      <>
+        <header class="websites-hero">
+          <div class="websites-wrap websites-search-wrap">
+            <div class="websites-search-pill" id="searchPill">
+              <span class="websites-live-dot"></span>
+              <svg class="websites-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-3.5-3.5" />
+              </svg>
+              <input id="searchInput" type="text" placeholder="搜一搜" />
+            </div>
+          </div>
+        </header>
 
-    <main class="websites-wrap">
-      <h2 class="websites-section-title" id="sectionTitle">全部站点</h2>
-      <div class="websites-chips-row">
-        <div class="websites-chips" id="chipsAll"></div>
-        <div class="websites-chips-wrap">
-          <div class="websites-chips" id="chips"></div>
-        </div>
-      </div>
-      <div class="websites-grid" id="grid"></div>
-      <div class="websites-empty-tip" id="emptyTip" style="display: none;">没有找到匹配的网站</div>
-    </main>
+        <main class="websites-wrap">
+          <h2 class="websites-section-title" id="sectionTitle">全部站点</h2>
+          <div class="websites-chips-row">
+            <div class="websites-chips" id="chipsAll"></div>
+            <div class="websites-chips-wrap">
+              <div class="websites-chips" id="chips"></div>
+            </div>
+          </div>
+          <div class="websites-grid" id="grid"></div>
+          <div class="websites-empty-tip" id="emptyTip" style="display: none;">没有找到匹配的网站</div>
+        </main>
+      </>
+    ) : (
+      <main class="websites-wrap websites-closed-wrap">
+        <section class="websites-closed" role="status">
+          <span class="websites-closed__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="10" width="16" height="10" rx="2.5" />
+              <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+              <circle cx="12" cy="15" r="1.2" fill="currentColor" stroke="none" />
+            </svg>
+          </span>
+          <h1 class="websites-closed__title">该页面暂未开放</h1>
+          <p class="websites-closed__desc">在线导航正在整理维护中，请稍后再来。</p>
+        </section>
+      </main>
+    )}
 
     <footer class="websites-footer">
       <div class="websites-stage">
@@ -185,7 +223,8 @@ const categoriesJson = JSON.stringify(categories).replace(/</g, '\\u003c');
     </div>
     <div class="websites-toast" id="footerToast" role="status"></div>
 
-    <script define:vars={{ siteDataJson, categoriesJson }}>
+    <script define:vars={{ siteDataJson, categoriesJson, pageVisible }}>
+      if (pageVisible) {
       const sites = JSON.parse(siteDataJson);
       const categoryList = JSON.parse(categoriesJson);
       const grid = document.getElementById('grid');
@@ -382,6 +421,7 @@ const categoriesJson = JSON.stringify(categories).replace(/</g, '\\u003c');
         else if (window.__siteLoader) window.__siteLoader.go(url);
         else window.location.href = url;
       });
+      }
 
       const startDate = new Date('2026-12-01 00:00:00');
       const runtimeEl = document.getElementById('runTimeText');

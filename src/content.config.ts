@@ -31,7 +31,19 @@ const rewards = defineCollection({
   }),
 });
 
+// 全站页面开关：由 CMS 后台「全站设置」单文件维护
+const settings = defineCollection({
+  loader: glob({
+    pattern: '**/*.md',
+    base: 'src/content/settings',
+  }),
+  schema: z.object({
+    visible: z.boolean().default(true),
+  }),
+});
+
 export const collections = {
   websites,
   rewards,
+  settings,
 };

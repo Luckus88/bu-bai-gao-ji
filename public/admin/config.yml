@@ -3,6 +3,8 @@ backend:
   turbo_site_id: 40109ff6-f8d9-466c-b841-e58fcdcbc312
   branch: main
 
+local_backend: true
+
 media_folder: "public/uploads"
 public_folder: "/uploads"
 
@@ -14,9 +16,22 @@ logo:
   show_in_header: true
 
 collections:
+  - name: settings
+    label: 全站设置
+    files:
+      - name: websites
+        label: 在线导航页面
+        file: "src/content/settings/websites.md"
+        fields:
+          - label: 前台显示在线导航页面
+            name: visible
+            widget: boolean
+            default: true
+            hint: 关闭后，在线导航页只显示「该页面暂未开放」提示，不输出站点和分类内容；后台仍可正常编辑内容，重新打开并部署后恢复显示。
+
   - name: websites
-    label: 在线网站
-    label_singular: 在线网站
+    label: 在线导航页
+    label_singular: 在线导航页
     folder: "src/content/websites"
     create: true
     delete: true

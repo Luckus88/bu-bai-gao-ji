@@ -460,6 +460,55 @@ html {
   font-size: 14px;
 }
 
+/* 在线导航整页关闭时的占位提示（构建时条件渲染，不输出站点内容） */
+.websites-closed-wrap {
+  padding: 26px 0 34px;
+}
+
+.websites-closed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 340px;
+  padding: 56px 24px;
+  text-align: center;
+  background: var(--websites-card);
+  border: 1px solid #fff;
+  border-radius: var(--websites-radius);
+  box-shadow: var(--websites-shadow);
+}
+
+.websites-closed__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  background: rgba(124, 92, 255, 0.1);
+  color: var(--websites-brand);
+}
+
+.websites-closed__icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.websites-closed__title {
+  margin-top: 18px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: var(--websites-text);
+}
+
+.websites-closed__desc {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--websites-text-2);
+}
+
 .websites-modal-mask {
   position: fixed;
   inset: 0;
@@ -854,6 +903,20 @@ html {
   .websites-grid {
     grid-template-columns: 1fr;
     gap: 18px;
+  }
+
+  .websites-closed-wrap {
+    padding: 20px 0 28px;
+  }
+
+  .websites-closed {
+    min-height: 280px;
+    padding: 44px 18px;
+    border-radius: 22px;
+  }
+
+  .websites-closed__title {
+    font-size: 20px;
   }
 
   .websites-card {
