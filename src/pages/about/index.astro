@@ -5,26 +5,37 @@ import '../../styles/about.css';
 
 const email = '1825053706@qq.com';
 
+const tags = [
+  { name: '非盈利', color: '#7c5cff' },
+  { name: '免费 · 免登录', color: '#e0569b' },
+  { name: '少广告打扰', color: '#f59e0b' },
+  { name: '人工精选', color: '#5b8def' },
+];
+
 const cards = [
   {
+    tone: 'purple',
     title: '站点定位',
     desc: '非盈利的在线资源导航站，主打纯净、免费、免登录、少广告打扰，帮你少踩坑、少绕路。',
     icon: 'M12 3l7 4v5c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V7l7-4z',
   },
   {
+    tone: 'pink',
     title: '收录分类',
     desc: '在线影视、在线音乐、在线壁纸、在线工具，分门别类归档，持续补充与更新。',
     icon: 'M4 6h16M4 12h16M4 18h10',
   },
   {
+    tone: 'orange',
     title: '收录原则',
     desc: '人工筛选、分类整理，只收真正用过觉得好用耐看的站点；跳转第三方后的内容与安全性请自行辨别。',
     icon: 'M12 3l2.4 4.9L20 9l-4 3.9.9 5.6L12 15.9 7.1 18.5 8 12.9 4 9l5.6-1.1L12 3z',
   },
   {
+    tone: 'blue',
     title: '联系交流',
     desc: '有好用的站点想推荐，或遇到打不开的链接，欢迎通过邮箱联系站长。',
-    icon: 'M4 6h16v10H8l-4 4V6z',
+    icon: 'M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-4 4V6z',
   },
 ];
 ---
@@ -45,56 +56,82 @@ const cards = [
 
   <SiteNav variant="overlay" />
 
+  <div class="about-decor" aria-hidden="true">
+    <i class="about-decor__a"></i>
+    <i class="about-decor__b"></i>
+    <i class="about-decor__c"></i>
+  </div>
+
   <div class="about-wrap about-current">
     <a class="about-current-home" href="/">首页</a>
     <span class="about-current-sep">›</span>
     <span class="about-current-page">关于本站</span>
   </div>
 
-  <main class="about-wrap about-main">
-    <header class="about-hero">
-      <span class="about-eyebrow">不白搞机 · xbgaoji.top</span>
-      <h1 class="about-title">关于本站</h1>
-      <p class="about-subtitle">搞的是机 · 聊的是招，不追热点，直追那点不灭的喜欢。</p>
-    </header>
+  <header class="about-hero">
+    <span class="about-pill"><i aria-hidden="true"></i>不白搞机 · xbgaoji.top</span>
+    <h1 class="about-hero__title">关于本站</h1>
+    <p class="about-hero__lines">
+      <span>搞的是机 · 聊的是招</span>
+      <span class="about-hero__grad">不追热点，直追那点不灭的喜欢。</span>
+    </p>
+    <div class="about-tags" aria-label="站点特点">
+      {tags.map((tag) => (
+        <span class="about-tag" style={`--tag:${tag.color}`}>{tag.name}</span>
+      ))}
+    </div>
+  </header>
 
-    <section class="about-paragraphs">
-      <p>
-        不白搞机（xbgaoji.top）是一个非盈利的在线资源导航站，专注把优质的在线影视、音乐、壁纸、工具站点分门别类整理到一起，主打纯净、免费、免登录、少广告打扰，帮你少踩坑、少绕路。
-      </p>
-      <p>
-        本站出于个人爱好搭建，不追求盈利，也不参与任何利益竞争。不追热点、不蹭热度，只收录自己真正用过、觉得好用耐看的站点，把那些不灭的喜欢慢慢攒下来。
-      </p>
-      <p>
-        内容有影视、音乐、壁纸、工具，等等分类归档，持续筛选与整理。本站仅做导航与收录，跳转至第三方站点后的内容与安全性，请你自行辨别。
-      </p>
-      <p>
-        全站免费开放，没有付费会员，也不存在花钱解锁的特权。站长利用业余时间收集、筛选、整理、测评各个站点，你的一次访问、收藏、分享，都是本站继续更新下去的动力。
-      </p>
+  <main class="about-wrap about-body">
+    <section class="about-story" aria-labelledby="aboutStoryTitle">
+      <div class="about-story__inner">
+        <h2 class="about-story__label" id="aboutStoryTitle">站点自述</h2>
+        <div class="about-story__body">
+          <p>
+            不白搞机（xbgaoji.top）是一个非盈利的在线资源导航站，专注把优质的在线影视、音乐、壁纸、工具站点分门别类整理到一起，主打纯净、免费、免登录、少广告打扰，帮你少踩坑、少绕路。
+          </p>
+          <p>
+            本站出于个人爱好搭建，不追求盈利，也不参与任何利益竞争。不追热点、不蹭热度，只收录自己真正用过、觉得好用耐看的站点，把那些不灭的喜欢慢慢攒下来。
+          </p>
+          <p>
+            内容有影视、音乐、壁纸、工具，等等分类归档，持续筛选与整理。本站仅做导航与收录，跳转至第三方站点后的内容与安全性，请你自行辨别。
+          </p>
+          <p>
+            全站免费开放，没有付费会员，也不存在花钱解锁的特权。站长利用业余时间收集、筛选、整理、测评各个站点，你的一次访问、收藏、分享，都是本站继续更新下去的动力。
+          </p>
+        </div>
+      </div>
     </section>
 
-    <section class="about-grid">
-      {cards.map((card) => (
-        <div class="about-card">
-          <span class="about-card__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d={card.icon} />
-            </svg>
-          </span>
-          <div class="about-card__title">{card.title}</div>
-          <div class="about-card__desc">{card.desc}</div>
-        </div>
+    <section class="about-principles" aria-label="本站原则">
+      {cards.map((card, idx) => (
+        <article class={`about-card about-card--${card.tone}`}>
+          <div class="about-card__top">
+            <span class="about-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d={card.icon} />
+              </svg>
+            </span>
+            <span class="about-card__no" aria-hidden="true">{String(idx + 1).padStart(2, '0')}</span>
+          </div>
+          <h3 class="about-card__title">{card.title}</h3>
+          <p class="about-card__desc">{card.desc}</p>
+        </article>
       ))}
     </section>
 
-    <section class="about-contact">
-      <p class="about-contact-text">有站点想推荐或链接失效？欢迎随时联系站长。</p>
-      <div class="about-contact-actions">
-        <a class="about-btn about-btn--primary" href={`mailto:${email}`}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v10H8l-4 4V6z" /></svg>
-          {email}
-        </a>
+    <section class="about-cta">
+      <div class="about-cta__copy">
+        <p class="about-cta__title">有站点想推荐或链接失效？</p>
+        <p class="about-cta__sub">欢迎随时联系站长。</p>
       </div>
+      <a class="about-btn" href={`mailto:${email}`}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3.5" y="5.5" width="17" height="13" rx="2" />
+          <path d="M4.5 7l7.5 5.6L19.5 7" />
+        </svg>
+        <span>{email}</span>
+      </a>
     </section>
   </main>
 </Layout>

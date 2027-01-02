@@ -1,4 +1,4 @@
-/* 关于本站页：视觉与在线导航页保持同一套色板与圆角 */
+/* 关于本站页：延续首页的浅色底、品牌紫渐变与圆角卡片风格 */
 
 * {
   margin: 0;
@@ -14,14 +14,16 @@ iframe {
 
 :root {
   --about-bg: #f7f9fe;
-  --about-card: rgba(255, 255, 255, 0.6);
+  --about-card: rgba(255, 255, 255, 0.72);
   --about-card-solid: #ffffff;
   --about-text: #111827;
   --about-text-2: #4b5563;
   --about-text-3: #6b7280;
   --about-line: #e5e7eb;
   --about-brand: #7c5cff;
+  --about-grad: linear-gradient(to right, #7c5cff, #e0569b, #f59e0b);
   --about-shadow: 0 1px 2px rgba(17, 24, 39, 0.05), 0 8px 24px rgba(17, 24, 39, 0.07);
+  --about-shadow-hover: 0 16px 36px rgba(17, 24, 39, 0.12);
   --about-radius: 28px;
 }
 
@@ -36,6 +38,7 @@ html {
 }
 
 body {
+  position: relative;
   font-family: Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
@@ -45,7 +48,52 @@ body {
   color: var(--about-text);
 }
 
+/* 顶部柔光：品牌紫 / 玫红 / 橙，取自站点渐变字色 */
+.about-decor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 540px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.about-decor i {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  filter: blur(72px);
+}
+
+.about-decor__a {
+  width: 320px;
+  height: 320px;
+  left: calc(50% - 430px);
+  top: -150px;
+  background: rgba(124, 92, 255, 0.26);
+}
+
+.about-decor__b {
+  width: 260px;
+  height: 260px;
+  left: calc(50% + 110px);
+  top: -120px;
+  background: rgba(224, 86, 155, 0.18);
+}
+
+.about-decor__c {
+  width: 240px;
+  height: 240px;
+  left: calc(50% - 60px);
+  top: 100px;
+  background: rgba(245, 158, 11, 0.14);
+}
+
 .about-wrap {
+  position: relative;
+  z-index: 1;
   width: min(1080px, calc(100% - 40px));
   margin: 0 auto;
 }
@@ -78,171 +126,365 @@ body {
   color: var(--about-text-2);
 }
 
-/* 主卡片 */
-.about-main {
-  margin: 18px 0 40px;
-  background: var(--about-card);
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  border-radius: var(--about-radius);
-  box-shadow: var(--about-shadow);
-  padding: 32px 30px;
-}
-
+/* ---------- 头部标题区 ---------- */
 .about-hero {
-  margin-bottom: 24px;
+  position: relative;
+  z-index: 1;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 38px 20px 26px;
+  text-align: center;
 }
 
-.about-eyebrow {
+.about-pill {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: rgba(124, 92, 255, 0.1);
-  color: var(--about-brand);
-  font-size: 12px;
-  font-weight: 600;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid #ffffff;
+  color: var(--about-text-2);
+  font-size: 13px;
+  font-weight: 500;
 }
 
-.about-eyebrow::before {
-  content: "";
-  width: 7px;
-  height: 7px;
+.about-pill i {
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: var(--about-brand);
+  box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.16);
 }
 
-.about-title {
+.about-hero__title {
+  margin-top: 16px;
+  font-size: clamp(32px, 5vw, 46px);
+  font-weight: 800;
+  letter-spacing: 2px;
+  line-height: 1.15;
+}
+
+.about-hero__lines {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: clamp(16px, 2.4vw, 21px);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--about-text);
+}
+
+.about-hero__lines span {
+  display: block;
+}
+
+.about-hero__grad {
+  background: var(--about-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.about-tags {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.about-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid #ffffff;
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
+  color: var(--about-text-2);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.about-tag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tag, var(--about-brand));
+}
+
+/* ---------- 主体 ---------- */
+.about-body {
+  padding-bottom: 56px;
+}
+
+/* 站点自述 */
+.about-story {
+  background: var(--about-card);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: var(--about-radius);
+  box-shadow: var(--about-shadow);
+  padding: 28px 32px 30px;
+}
+
+.about-story__inner {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.about-story__label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: var(--about-brand);
+}
+
+.about-story__label::before {
+  content: "";
+  width: 18px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--about-grad);
+  flex: none;
+}
+
+.about-story__body {
   margin-top: 14px;
-  font-size: clamp(26px, 4vw, 34px);
-  font-weight: 900;
-  letter-spacing: 0.5px;
+  display: grid;
+  gap: 14px;
 }
 
-.about-subtitle {
-  margin-top: 10px;
+.about-story__body p {
   font-size: 15px;
-  color: var(--about-text-3);
-}
-
-.about-paragraphs p {
-  margin-top: 14px;
-  font-size: 15px;
-  line-height: 1.85;
+  line-height: 1.9;
   color: var(--about-text-2);
 }
 
-.about-paragraphs p:first-child {
-  margin-top: 0;
+.about-story__body p:first-child {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.85;
+  color: var(--about-text);
 }
 
-/* 信息四宫格 */
-.about-grid {
+/* 四张原则卡 */
+.about-principles {
+  margin-top: 18px;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
-  margin-top: 26px;
 }
 
 .about-card {
+  --acc: var(--about-brand);
+  --acc-soft: rgba(124, 92, 255, 0.12);
+  display: flex;
+  flex-direction: column;
   background: var(--about-card-solid);
-  border: 1px solid var(--about-line);
-  border-radius: 20px;
-  padding: 18px 18px 16px;
+  border-radius: 22px;
+  box-shadow: var(--about-shadow);
+  padding: 20px 18px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.about-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--about-shadow-hover);
+}
+
+.about-card--purple {
+  --acc: #7c5cff;
+  --acc-soft: rgba(124, 92, 255, 0.12);
+}
+
+.about-card--pink {
+  --acc: #e0569b;
+  --acc-soft: rgba(224, 86, 155, 0.12);
+}
+
+.about-card--orange {
+  --acc: #d97706;
+  --acc-soft: rgba(245, 158, 11, 0.14);
+}
+
+.about-card--blue {
+  --acc: #3b76d6;
+  --acc-soft: rgba(91, 141, 239, 0.13);
+}
+
+.about-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .about-card__icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  background: rgba(124, 92, 255, 0.1);
-  color: var(--about-brand);
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: var(--acc-soft);
+  color: var(--acc);
 }
 
 .about-card__icon svg {
-  width: 20px;
-  height: 20px;
+  width: 21px;
+  height: 21px;
+}
+
+.about-card__no {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: #d5d9e2;
 }
 
 .about-card__title {
-  margin-top: 12px;
-  font-size: 15px;
+  margin-top: 16px;
+  font-size: 15.5px;
   font-weight: 800;
+  color: var(--about-text);
 }
 
 .about-card__desc {
   margin-top: 6px;
   font-size: 13px;
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--about-text-3);
 }
 
 /* 联系条 */
-.about-contact {
-  margin-top: 26px;
-  padding-top: 22px;
-  border-top: 1px solid var(--about-line);
+.about-cta {
+  margin-top: 18px;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
-}
-
-.about-contact-text {
-  font-size: 14px;
-  color: var(--about-text-2);
-  flex: 1 1 220px;
-}
-
-.about-contact-actions {
-  display: flex;
+  justify-content: space-between;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 16px;
+  padding: 24px 28px;
+  border-radius: 24px;
+  border: 1px solid #ffffff;
+  background: linear-gradient(120deg, rgba(124, 92, 255, 0.14), rgba(224, 86, 155, 0.1) 55%, rgba(245, 158, 11, 0.12));
+  box-shadow: var(--about-shadow);
+}
+
+.about-cta__title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--about-text);
+}
+
+.about-cta__sub {
+  margin-top: 4px;
+  font-size: 13.5px;
+  color: var(--about-text-2);
 }
 
 .about-btn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 10px 18px;
-  border-radius: 999px;
-  font-size: 13.5px;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 9999px;
+  background: var(--about-brand);
+  color: #ffffff;
+  font-size: 14px;
   font-weight: 700;
   text-decoration: none;
-  cursor: pointer;
-  transition: transform 0.16s ease, background 0.16s ease;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(124, 92, 255, 0.3);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
 }
 
-.about-btn--primary {
-  background: var(--about-brand);
-  color: #fff;
-  box-shadow: 0 6px 16px rgba(124, 92, 255, 0.28);
-}
-
-.about-btn--primary:hover {
+.about-btn:hover {
   transform: translateY(-1px);
+  background: #6d4bf5;
+  box-shadow: 0 10px 24px rgba(124, 92, 255, 0.36);
 }
 
 .about-btn svg {
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+@media (max-width: 960px) {
+  .about-principles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 640px) {
-  .about-main {
-    padding: 24px 20px;
+  .about-hero {
+    padding: 28px 20px 22px;
+  }
+
+  .about-hero__title {
+    letter-spacing: 1px;
+  }
+
+  .about-tags {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .about-tag {
+    justify-content: center;
+  }
+
+  .about-story {
+    padding: 22px 20px 24px;
     border-radius: 22px;
   }
 
-  .about-grid {
-    grid-template-columns: 1fr;
+  .about-story__body p {
+    font-size: 14.5px;
   }
 
-  .about-contact {
+  .about-story__body p:first-child {
+    font-size: 15px;
+  }
+
+  .about-principles {
+    gap: 12px;
+  }
+
+  .about-card {
+    padding: 18px 16px;
+    border-radius: 20px;
+  }
+
+  .about-cta {
+    padding: 20px;
+    border-radius: 22px;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
+  }
+
+  .about-btn {
+    width: 100%;
+  }
+
+  .about-decor {
+    height: 420px;
+  }
+}
+
+@media (max-width: 560px) {
+  .about-principles {
+    grid-template-columns: 1fr;
   }
 }
