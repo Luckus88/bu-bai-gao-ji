@@ -61,3 +61,36 @@ collections:
         name: body
         widget: markdown
         required: false
+
+  - name: rewards
+    label: 赞赏
+    label_singular: 赞赏记录
+    folder: "src/content/rewards"
+    create: true
+    delete: true
+    identifier_field: name
+    slug: "{{year}}{{month}}{{day}}-{{hour}}{{minute}}{{second}}"
+    summary: "{{name}} · {{amount}}元"
+    sortable_fields: ["date", "amount", "name"]
+    fields:
+      - label: 昵称
+        name: name
+        widget: string
+        required: true
+        hint: 显示在赞赏名单里的名字
+      - label: 金额（元）
+        name: amount
+        widget: number
+        value_type: float
+        min: 0
+        required: true
+        hint: 只填数字，例如 10 或 2.01，不要带「元」
+      - label: 赞赏日期
+        name: date
+        widget: datetime
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        format: "YYYY-MM-DD"
+        picker_utc: true
+        required: true
+        hint: 名单里显示的日期，旧的记录可以手动选回对应日期

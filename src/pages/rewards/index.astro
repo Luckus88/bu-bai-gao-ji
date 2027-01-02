@@ -1,0 +1,233 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import SiteNav from '../../components/SiteNav.astro';
+import '../../styles/rewards.css';
+
+type RewardRecord = {
+  name: string;
+  amount: number;
+  date: string; // YYYY-MM-DD
+};
+
+// 赞赏名单数据来自 CMS 后台「赞赏」目录（src/content/rewards/*.md）
+const entries = await getCollection('rewards');
+const records: RewardRecord[] = entries
+  .map((entry) => ({
+    name: entry.data.name.trim(),
+    amount: entry.data.amount,
+    date: entry.data.date.toISOString().slice(0, 10),
+  }))
+  .filter((r) => r.name && Number.isFinite(r.amount) && r.amount > 0);
+---
+
+<Layout title="赞赏 · 不白搞机" themeColor="#f7f9fe">
+  <script is:inline>
+    (function () {
+      var ua = navigator.userAgent;
+      var isWeChat = /MicroMessenger/i.test(ua);
+      var isQQ = /\bQQ\//i.test(ua);
+      if (isWeChat) {
+        location.replace('/wechat.html');
+      } else if (isQQ) {
+        location.replace('/qq.html');
+      }
+    })();
+  </script>
+
+  <SiteNav variant="overlay" />
+
+  <div class="rewards-wrap rewards-current">
+    <a class="rewards-current-home" href="/">首页</a>
+    <span class="rewards-current-sep">›</span>
+    <span class="rewards-current-page">赞赏</span>
+  </div>
+
+  <main class="rewards-wrap rewards-body">
+    <section class="rewards-hero" aria-labelledby="rewardsTitle">
+      <span class="rewards-hero__badge">
+        <img src="/logo.png" alt="不白搞机 logo" width="64" height="64" />
+      </span>
+      <h1 class="rewards-hero__title" id="rewardsTitle">赞赏不白搞机的伙伴们</h1>
+      <p class="rewards-hero__sub">
+        感谢你给予我前进的力量。每一份支持都会用于域名、服务器与站点的持续维护。
+      </p>
+
+      <div class="rewards-qr">
+        <div class="rewards-qr__card">
+          <img src="/rewards-wechat.jpg" alt="不白搞机 微信赞赏码" width="586" height="586" />
+        </div>
+        <p class="rewards-qr__label">
+          <span class="rewards-qr__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 7l4 5 4-5" />
+              <path d="M12 12v6" />
+              <path d="M8.5 13.5h7" />
+              <path d="M8.5 16.2h7" />
+            </svg>
+          </span>
+          微信扫一扫
+        </p>
+      </div>
+    </section>
+
+    <section class="rewards-bar" aria-label="排序方式">
+      <div class="rewards-sort">
+        <span class="rewards-sort__label">排序方式</span>
+        <div class="rewards-seg" role="group" aria-label="排序方式">
+          <button type="button" class="rewards-seg__btn is-active" data-sort="date" aria-pressed="true">按日期</button>
+          <button type="button" class="rewards-seg__btn" data-sort="amount" aria-pressed="false">按金额</button>
+        </div>
+      </div>
+      <p class="rewards-bar__note">感谢你们支持不白搞机以及项目的发展</p>
+    </section>
+
+    <section class="rewards-list" aria-label="赞赏名单">
+      <div class="rewards-table" role="table" aria-label="赞赏名单">
+        <div class="rewards-row rewards-row--head" role="row">
+          <span role="columnheader">昵称</span>
+          <span role="columnheader">金额</span>
+          <span role="columnheader">时间</span>
+        </div>
+        <div id="rewardsRows" class="rewards-rows" role="rowgroup"></div>
+        <div id="rewardsEmpty" class="rewards-empty">
+          <span class="rewards-empty__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20s-7-4.4-7-9.4A4.1 4.1 0 0 1 12 8a4.1 4.1 0 0 1 7 2.6c0 5-7 9.4-7 9.4z" />
+            </svg>
+          </span>
+          <p class="rewards-empty__title">还没有赞赏记录</p>
+          <p class="rewards-empty__sub">你的第一份支持，会出现在这里。</p>
+        </div>
+      </div>
+
+      <nav id="rewardsPager" class="rewards-pager" aria-label="分页" hidden>
+        <button type="button" class="rewards-page-btn" id="rewardsFirst">首页</button>
+        <button type="button" class="rewards-page-btn" id="rewardsPrev">上一页</button>
+        <span class="rewards-pager__info" id="rewardsPagerInfo">第 1 页 / 共 1 页</span>
+        <button type="button" class="rewards-page-btn" id="rewardsNext">下一页</button>
+        <button type="button" class="rewards-page-btn" id="rewardsLast">尾页</button>
+      </nav>
+    </section>
+  </main>
+
+  <script type="application/json" id="rewardsData" set:html={JSON.stringify(records)}></script>
+</Layout>
+
+<script>
+  type Item = { name: string; amount: number; date: string };
+
+  const PAGE_SIZE = 20;
+  const dataEl = document.getElementById('rewardsData');
+  const rowsEl = document.getElementById('rewardsRows');
+  const emptyEl = document.getElementById('rewardsEmpty');
+  const pagerEl = document.getElementById('rewardsPager');
+  const infoEl = document.getElementById('rewardsPagerInfo');
+  const firstBtn = document.getElementById('rewardsFirst') as HTMLButtonElement | null;
+  const prevBtn = document.getElementById('rewardsPrev') as HTMLButtonElement | null;
+  const nextBtn = document.getElementById('rewardsNext') as HTMLButtonElement | null;
+  const lastBtn = document.getElementById('rewardsLast') as HTMLButtonElement | null;
+  const sortBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.rewards-seg__btn'));
+
+  if (dataEl && rowsEl && emptyEl && pagerEl && infoEl) {
+    let items: Item[] = [];
+    try {
+      const parsed = JSON.parse(dataEl.textContent || '[]');
+      if (Array.isArray(parsed)) items = parsed as Item[];
+    } catch {
+      items = [];
+    }
+
+    let sortMode: 'date' | 'amount' = 'date';
+    let page = 1;
+
+    function formatAmount(v: number): string {
+      return Number.isInteger(v) ? String(v) : String(parseFloat(v.toFixed(2)));
+    }
+
+    function sorted(): Item[] {
+      const list = items.slice();
+      if (sortMode === 'amount') {
+        list.sort((a, b) => b.amount - a.amount || (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+      } else {
+        list.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0) || b.amount - a.amount);
+      }
+      return list;
+    }
+
+    function render() {
+      const list = sorted();
+      const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+      page = Math.min(Math.max(1, page), pages);
+
+      rowsEl!.innerHTML = '';
+
+      if (list.length === 0) {
+        emptyEl!.hidden = false;
+        pagerEl!.hidden = true;
+        return;
+      }
+
+      emptyEl!.hidden = true;
+      pagerEl!.hidden = false;
+
+      const start = (page - 1) * PAGE_SIZE;
+      const slice = list.slice(start, start + PAGE_SIZE);
+
+      for (const it of slice) {
+        const row = document.createElement('div');
+        row.className = 'rewards-row';
+        row.setAttribute('role', 'row');
+        if (it.amount >= 100) row.classList.add('rewards-row--high');
+        else if (it.amount >= 20) row.classList.add('rewards-row--mid');
+
+        const name = document.createElement('span');
+        name.className = 'rewards-cell rewards-cell--name';
+        name.setAttribute('role', 'cell');
+        name.textContent = it.name;
+        name.title = it.name;
+
+        const amount = document.createElement('span');
+        amount.className = 'rewards-cell rewards-cell--amount';
+        amount.setAttribute('role', 'cell');
+        amount.textContent = formatAmount(it.amount) + '元';
+
+        const time = document.createElement('span');
+        time.className = 'rewards-cell rewards-cell--time';
+        time.setAttribute('role', 'cell');
+        time.textContent = it.date;
+
+        row.append(name, amount, time);
+        rowsEl!.appendChild(row);
+      }
+
+      infoEl!.textContent = `第 ${page} 页 / 共 ${pages} 页`;
+      if (firstBtn) firstBtn.disabled = page === 1;
+      if (prevBtn) prevBtn.disabled = page === 1;
+      if (nextBtn) nextBtn.disabled = page === pages;
+      if (lastBtn) lastBtn.disabled = page === pages;
+    }
+
+    for (const btn of sortBtns) {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.sort === 'amount' ? 'amount' : 'date';
+        if (mode === sortMode) return;
+        sortMode = mode;
+        page = 1;
+        for (const b of sortBtns) {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        }
+        render();
+      });
+    }
+
+    firstBtn?.addEventListener('click', () => { page = 1; render(); });
+    prevBtn?.addEventListener('click', () => { page -= 1; render(); });
+    nextBtn?.addEventListener('click', () => { page += 1; render(); });
+    lastBtn?.addEventListener('click', () => { page = Number.MAX_SAFE_INTEGER; render(); });
+
+    render();
+  }
+</script>

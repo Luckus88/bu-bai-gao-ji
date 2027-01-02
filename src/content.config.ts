@@ -19,6 +19,20 @@ const websites = defineCollection({
   }),
 });
 
+// 赞赏记录：由 CMS 后台「赞赏」目录登记，每条记录一个 md 文件
+const rewards = defineCollection({
+  loader: glob({
+    pattern: '**/*.md',
+    base: 'src/content/rewards',
+  }),
+  schema: z.object({
+    name: z.string(),
+    amount: z.coerce.number(),
+    date: z.coerce.date(),
+  }),
+});
+
 export const collections = {
   websites,
+  rewards,
 };

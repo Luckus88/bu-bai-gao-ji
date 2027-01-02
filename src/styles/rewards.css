@@ -1,0 +1,505 @@
+/* 赞赏页：延续关于页 / 首页的浅色底、品牌紫渐变与圆角卡片风格 */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+img,
+video,
+iframe {
+  max-width: 100%;
+}
+
+:root {
+  --rewards-bg: #f7f9fe;
+  --rewards-card: rgba(255, 255, 255, 0.72);
+  --rewards-text: #111827;
+  --rewards-text-2: #4b5563;
+  --rewards-text-3: #6b7280;
+  --rewards-line: #eef1f7;
+  --rewards-brand: #7c5cff;
+  --rewards-pink: #e0569b;
+  --rewards-orange: #d97706;
+  --rewards-grad: linear-gradient(to right, #7c5cff, #e0569b, #f59e0b);
+  --rewards-shadow: 0 1px 2px rgba(17, 24, 39, 0.05), 0 8px 24px rgba(17, 24, 39, 0.07);
+  --rewards-radius: 28px;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+html {
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+body {
+  position: relative;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
+  background: var(--rewards-bg);
+  color: var(--rewards-text);
+}
+
+/* 顶部背景与主页保持一致：纯色底 #f7f9fe，不加彩色柔光 */
+
+.rewards-wrap {
+  position: relative;
+  z-index: 1;
+  width: min(1080px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+/* 面包屑：首页 › 赞赏 */
+.rewards-current {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 10px;
+  font-size: 13px;
+  color: var(--rewards-text-2);
+}
+
+.rewards-current-home {
+  color: var(--rewards-text-2);
+  text-decoration: none;
+}
+
+.rewards-current-home:hover {
+  color: var(--rewards-brand);
+}
+
+.rewards-current-sep {
+  color: #c2cbd6;
+}
+
+.rewards-current-page {
+  font-weight: 400;
+  color: var(--rewards-text-2);
+}
+
+.rewards-body {
+  padding: 14px 0 56px;
+}
+
+/* ---------- 顶部主卡：标题 + 赞赏码 ---------- */
+.rewards-hero {
+  background: var(--rewards-card);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: var(--rewards-radius);
+  box-shadow: var(--rewards-shadow);
+  padding: 38px 28px 40px;
+  text-align: center;
+}
+
+.rewards-hero__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 10px 24px rgba(124, 92, 255, 0.22);
+}
+
+.rewards-hero__badge img {
+  display: block;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  object-fit: contain;
+}
+
+.rewards-hero__title {
+  margin-top: 18px;
+  font-size: clamp(26px, 4.4vw, 38px);
+  font-weight: 800;
+  letter-spacing: 1px;
+  line-height: 1.2;
+}
+
+.rewards-hero__sub {
+  max-width: 560px;
+  margin: 12px auto 0;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--rewards-text-2);
+}
+
+.rewards-qr {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.rewards-qr__card {
+  padding: 16px;
+  background: #ffffff;
+  border: 1px solid var(--rewards-line);
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(17, 24, 39, 0.08);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.rewards-qr__card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(17, 24, 39, 0.11);
+}
+
+.rewards-qr__card img {
+  display: block;
+  width: clamp(180px, 30vw, 220px);
+  height: auto;
+  border-radius: 14px;
+}
+
+.rewards-qr__label {
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--rewards-text);
+}
+
+.rewards-qr__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #22c55e;
+  color: #ffffff;
+  flex: none;
+}
+
+.rewards-qr__icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ---------- 排序条 ---------- */
+.rewards-bar {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  padding: 14px 22px;
+  background: var(--rewards-card);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  box-shadow: var(--rewards-shadow);
+}
+
+.rewards-sort {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rewards-sort__label {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--rewards-text-2);
+}
+
+.rewards-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 9999px;
+  background: #eef0f7;
+}
+
+.rewards-seg__btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 7px 16px;
+  border-radius: 9999px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--rewards-text-2);
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.rewards-seg__btn:hover {
+  color: var(--rewards-text);
+}
+
+.rewards-seg__btn.is-active {
+  background: #ffffff;
+  color: var(--rewards-brand);
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgba(17, 24, 39, 0.1);
+}
+
+.rewards-bar__note {
+  font-size: 13px;
+  color: var(--rewards-text-3);
+}
+
+/* ---------- 赞赏名单 ---------- */
+.rewards-list {
+  margin-top: 14px;
+}
+
+.rewards-table {
+  padding: 8px 10px 12px;
+  background: var(--rewards-card);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 24px;
+  box-shadow: var(--rewards-shadow);
+}
+
+.rewards-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) 120px;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  font-size: 14.5px;
+  color: #1f2937;
+}
+
+.rewards-row--head {
+  padding: 14px 16px 12px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--rewards-line);
+  border-radius: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--rewards-text-3);
+}
+
+.rewards-row--head span:last-child {
+  text-align: right;
+}
+
+.rewards-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rewards-cell {
+  min-width: 0;
+}
+
+.rewards-cell--name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.rewards-cell--amount {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.rewards-cell--time {
+  text-align: right;
+  font-size: 14px;
+  color: var(--rewards-text-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* 金额分档高亮：≥100 玫红，≥20 橙，均取本站色板 */
+.rewards-row--mid {
+  background: rgba(245, 158, 11, 0.1);
+}
+
+.rewards-row--mid .rewards-cell--amount {
+  color: var(--rewards-orange);
+  font-weight: 800;
+}
+
+.rewards-row--high {
+  background: rgba(224, 86, 155, 0.09);
+}
+
+.rewards-row--high .rewards-cell--amount {
+  color: var(--rewards-pink);
+  font-weight: 800;
+}
+
+/* 空状态 */
+.rewards-empty {
+  padding: 54px 20px 58px;
+  text-align: center;
+}
+
+.rewards-empty[hidden] {
+  display: none;
+}
+
+.rewards-empty__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(124, 92, 255, 0.14), rgba(224, 86, 155, 0.14));
+  color: var(--rewards-brand);
+}
+
+.rewards-empty__icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.rewards-empty__title {
+  margin-top: 14px;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--rewards-text);
+}
+
+.rewards-empty__sub {
+  margin-top: 6px;
+  font-size: 13.5px;
+  color: var(--rewards-text-3);
+}
+
+/* ---------- 分页 ---------- */
+.rewards-pager {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.rewards-pager[hidden] {
+  display: none;
+}
+
+.rewards-pager__info {
+  padding: 0 4px;
+  font-size: 13.5px;
+  color: var(--rewards-text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.rewards-page-btn {
+  appearance: none;
+  padding: 8px 18px;
+  border: 1px solid #e6e9f2;
+  border-radius: 9999px;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #374151;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease, opacity 0.16s ease;
+}
+
+.rewards-page-btn:hover:not(:disabled) {
+  border-color: var(--rewards-brand);
+  color: var(--rewards-brand);
+}
+
+.rewards-page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .rewards-body {
+    padding: 12px 0 44px;
+  }
+
+  .rewards-hero {
+    padding: 28px 18px 30px;
+    border-radius: 24px;
+  }
+
+  .rewards-hero__badge {
+    width: 56px;
+    height: 56px;
+    border-radius: 18px;
+  }
+
+  .rewards-hero__badge img {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+  }
+
+  .rewards-hero__title {
+    margin-top: 14px;
+  }
+
+  .rewards-hero__sub {
+    font-size: 14px;
+  }
+
+  .rewards-qr {
+    margin-top: 22px;
+  }
+
+  .rewards-qr__card {
+    padding: 12px;
+    border-radius: 20px;
+  }
+
+  .rewards-bar {
+    padding: 12px 16px;
+    border-radius: 18px;
+  }
+
+  .rewards-sort__label {
+    display: none;
+  }
+
+  .rewards-bar__note {
+    font-size: 12.5px;
+  }
+
+  .rewards-table {
+    padding: 6px 6px 8px;
+    border-radius: 20px;
+  }
+
+  .rewards-row {
+    grid-template-columns: minmax(0, 1.5fr) auto 88px;
+    gap: 10px;
+    padding: 12px 12px;
+    font-size: 14px;
+  }
+
+  .rewards-row--head {
+    padding: 12px 12px 10px;
+    font-size: 12.5px;
+  }
+
+  .rewards-cell--time {
+    font-size: 12.5px;
+  }
+
+  .rewards-empty {
+    padding: 44px 16px 46px;
+  }
+}

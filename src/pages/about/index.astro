@@ -11,33 +11,6 @@ const tags = [
   { name: '少广告打扰', color: '#f59e0b' },
   { name: '人工精选', color: '#5b8def' },
 ];
-
-const cards = [
-  {
-    tone: 'purple',
-    title: '站点定位',
-    desc: '非盈利的在线资源导航站，主打纯净、免费、免登录、少广告打扰，帮你少踩坑、少绕路。',
-    icon: 'M12 3l7 4v5c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V7l7-4z',
-  },
-  {
-    tone: 'pink',
-    title: '收录分类',
-    desc: '在线影视、在线音乐、在线壁纸、在线工具，分门别类归档，持续补充与更新。',
-    icon: 'M4 6h16M4 12h16M4 18h10',
-  },
-  {
-    tone: 'orange',
-    title: '收录原则',
-    desc: '人工筛选、分类整理，只收真正用过觉得好用耐看的站点；跳转第三方后的内容与安全性请自行辨别。',
-    icon: 'M12 3l2.4 4.9L20 9l-4 3.9.9 5.6L12 15.9 7.1 18.5 8 12.9 4 9l5.6-1.1L12 3z',
-  },
-  {
-    tone: 'blue',
-    title: '联系交流',
-    desc: '有好用的站点想推荐，或遇到打不开的链接，欢迎通过邮箱联系站长。',
-    icon: 'M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-4 4V6z',
-  },
-];
 ---
 
 <Layout title="关于本站 · 不白搞机" themeColor="#f7f9fe">
@@ -101,23 +74,6 @@ const cards = [
           </p>
         </div>
       </div>
-    </section>
-
-    <section class="about-principles" aria-label="本站原则">
-      {cards.map((card, idx) => (
-        <article class={`about-card about-card--${card.tone}`}>
-          <div class="about-card__top">
-            <span class="about-card__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d={card.icon} />
-              </svg>
-            </span>
-            <span class="about-card__no" aria-hidden="true">{String(idx + 1).padStart(2, '0')}</span>
-          </div>
-          <h3 class="about-card__title">{card.title}</h3>
-          <p class="about-card__desc">{card.desc}</p>
-        </article>
-      ))}
     </section>
 
     <section class="about-cta">
