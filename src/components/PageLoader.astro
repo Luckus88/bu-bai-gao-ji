@@ -1,0 +1,232 @@
+---
+// 全站页面切换加载遮罩：进入/离开站内页面时显示居中 Logo 呼吸加载动效
+// 参考 Heo 主题的 loading-box 思路，按本站品牌色与 Logo 重新设计
+---
+
+<div class="site-loader" id="siteLoader" role="status" aria-live="polite" aria-label="页面加载中">
+  <div class="site-loader__inner">
+    <img class="site-loader__logo" src="/logo.svg" alt="" width="92" height="92" />
+    <div class="site-loader__text">加载中</div>
+    <div class="site-loader__bar" aria-hidden="true"><i></i></div>
+  </div>
+</div>
+<noscript><style>.site-loader{display:none !important}</style></noscript>
+
+<script is:inline>
+  (function () {
+    var loader = document.getElementById('siteLoader');
+    if (!loader) return;
+    // 挂到 <html> 根节点下，避免页面入场动画（body transform/opacity）改变 fixed 遮罩的定位基准
+    if (loader.parentElement !== document.documentElement) {
+      document.documentElement.appendChild(loader);
+    }
+
+    var MIN_SHOW = 360;      // 首屏加载遮罩最短展示时长（ms）
+    var LEAVE_DELAY = 170;   // 点击站内链接后延迟跳转，让遮罩先绘制出来
+    var startAt = performance.now();
+    var hiding = false;
+    var hideTimer = null;
+
+    function hideLoader() {
+      if (hiding) return;
+      hiding = true;
+      loader.classList.add('is-done');
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(function () {
+        if (loader.classList.contains('is-done')) loader.style.display = 'none';
+      }, 420);
+    }
+
+    function scheduleInitialHide() {
+      var wait = Math.max(0, MIN_SHOW - (performance.now() - startAt));
+      setTimeout(hideLoader, wait);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', scheduleInitialHide, { once: true });
+    } else {
+      scheduleInitialHide();
+    }
+    // 兜底：无论如何 1.8s 后必须淡出，避免遮罩卡死
+    setTimeout(hideLoader, 1800);
+
+    function showLoaderInstant() {
+      hiding = false;
+      clearTimeout(hideTimer);
+      loader.style.display = '';
+      loader.classList.add('is-instant');
+      loader.classList.remove('is-done');
+      void loader.offsetWidth;
+    }
+
+    window.__siteLoader = {
+      show: showLoaderInstant,
+      hide: function () {
+        loader.style.display = '';
+        loader.classList.remove('is-instant');
+        loader.classList.add('is-done');
+      },
+      go: function (url) {
+        showLoaderInstant();
+        setTimeout(function () {
+          window.location.href = url;
+        }, LEAVE_DELAY);
+      }
+    };
+
+    // 站内链接点击拦截：显示遮罩后再跳转
+    document.addEventListener('click', function (event) {
+      if (event.defaultPrevented) return;
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      var target = event.target;
+      var link = target && target.closest ? target.closest('a[href]') : null;
+      if (!link) return;
+      if (link.target && link.target !== '_self') return;
+      if (link.hasAttribute('download')) return;
+      var href = link.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || /^(javascript|mailto|tel):/i.test(href)) return;
+      var url;
+      try {
+        url = new URL(link.href, location.href);
+      } catch (err) {
+        return;
+      }
+      if (url.origin !== location.origin) return;
+      if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
+      // 同页锚点不触发遮罩
+      if (url.pathname === location.pathname && url.search === location.search && url.hash) return;
+      event.preventDefault();
+      window.__siteLoader.go(url.href);
+    }, true);
+
+    // 浏览器前进/后退命中缓存（bfcache）时，确保遮罩不残留
+    window.addEventListener('pageshow', function (event) {
+      if (event.persisted) {
+        loader.style.display = '';
+        loader.classList.remove('is-instant');
+        loader.classList.add('is-done');
+        hiding = true;
+      }
+    });
+  })();
+</script>
+
+<style is:global>
+  .site-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f7f9fe;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.32s ease, visibility 0.32s ease;
+  }
+
+  .site-loader.is-done {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  /* 遮罩显示期间锁定页面滚动，避免出现滚动条与背景滑动 */
+  html:has(> .site-loader:not(.is-done)) {
+    overflow: hidden;
+  }
+
+  .site-loader.is-instant {
+    transition: none !important;
+  }
+
+  .site-loader__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    transform: translateY(-6px);
+  }
+
+  .site-loader__logo {
+    width: 92px;
+    height: 92px;
+    border-radius: 26px;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 26px rgba(124, 92, 255, 0.22));
+    animation: siteLoaderPulse 1s ease-in-out infinite alternate;
+    will-change: transform, opacity;
+  }
+
+  .site-loader__text {
+    font-size: 13px;
+    line-height: 1;
+    letter-spacing: 0.18em;
+    text-indent: 0.18em;
+    color: #6b7280;
+    font-family: system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+
+  .site-loader__text::after {
+    display: inline-block;
+    width: 1.2em;
+    text-align: left;
+    text-indent: 0;
+    content: '';
+    animation: siteLoaderDots 1.2s steps(4, end) infinite;
+  }
+
+  .site-loader__bar {
+    width: 132px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(124, 92, 255, 0.12);
+    overflow: hidden;
+  }
+
+  .site-loader__bar i {
+    display: block;
+    width: 46%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #7c5cff, #e0569b, #f59e0b);
+    animation: siteLoaderSlide 1.15s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+  }
+
+  @keyframes siteLoaderPulse {
+    from {
+      transform: scale(1);
+      opacity: 1;
+    }
+    to {
+      transform: scale(0.92);
+      opacity: 0.62;
+    }
+  }
+
+  @keyframes siteLoaderDots {
+    0% { content: ''; }
+    25% { content: '.'; }
+    50% { content: '..'; }
+    75% { content: '...'; }
+  }
+
+  @keyframes siteLoaderSlide {
+    0% { transform: translateX(-110%); }
+    100% { transform: translateX(320%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-loader__logo,
+    .site-loader__bar i {
+      animation: none;
+    }
+    .site-loader__text::after {
+      content: '...';
+      animation: none;
+    }
+    .site-loader {
+      transition-duration: 0.12s;
+    }
+  }
+</style>

@@ -5,20 +5,28 @@ import { getCollection } from 'astro:content';
 
 const faqList = [
   {
-    q: '本站收录的内容从哪里来？',
-    a: '占位回答：内容整理自互联网公开收集，按在线影视、在线音乐、在线壁纸、在线工具等分类归档，后续会持续补充与更新。',
+    q: '本站是一个什么网站？收录的内容从哪来？',
+    a: '不白搞机是一个非盈利的在线资源导航站，主打纯净、免费、免登录、少广告打扰。站内站点由站长日常使用后人工筛选，再结合网上公开收集，按在线影视、在线音乐、在线壁纸、在线工具等分类整理，只留下真正好用、耐看的站点，并持续更新维护。',
   },
   {
-    q: '收录的站点可以直接访问吗？',
-    a: '占位回答：点击对应卡片即可跳转到目标站点，部分为站外链接；页面内容与安全性请自行辨别。',
+    q: '使用本站需要注册或付费吗？',
+    a: '都不需要。全站免费开放、无需登录，没有会员体系，也没有任何付费解锁的内容。如果觉得对你有帮助，可以到「赞赏」页自愿请站长喝杯咖啡，所有支持者都会记在赞赏名单里；不赞赏也完全不影响使用。',
   },
   {
-    q: '怎样联系站长或加入交流群？',
-    a: '占位回答：可通过页脚的邮箱、QQ 群或公众号入口联系，也欢迎反馈好用的站点与资源。',
+    q: '点击「直达」为什么先弹出跳转提示？',
+    a: '本站收录的都是站外链接，为避免误点进不明页面，点击「直达」后会出现“即将跳转到第三方网站”的确认提示，点「继续访问」才会在新窗口打开目标站点。第三方页面的内容与安全性无法由本站保证，请自行辨别。',
   },
   {
-    q: '本站收录内容收费吗？',
-    a: '占位回答：本站收录与导航免费，具体目标站点的收费情况以其自身页面为准。',
+    q: '收录的站点打不开了、失效了怎么办？',
+    a: '第三方站点可能会临时维护、更换域名或停止运营。遇到打不开、跳广告或内容变味的情况，欢迎通过页面底部的邮箱或 QQ 群反馈给站长，核实后我们会尽快更新链接或下架处理。',
+  },
+  {
+    q: '「推荐」角标和精选排行是怎么定的？',
+    a: '根据站长的实际体验、稳定性和好用程度综合来定。被选为优先推荐的站点，卡片左上角会带上「推荐」角标，并排在列表靠前的位置；排行也会随着站点状态和体验不定期调整，不涉及任何付费排名。',
+  },
+  {
+    q: '有好用的站点，怎么推荐给本站？',
+    a: '非常欢迎。把「站点名称 + 网址 + 一句简介」通过页脚的邮箱或 QQ 群发给站长即可，最好简单说明它好用在哪里。站长会亲自体验，合适的话会收录进对应的分类里。',
   },
 ];
 
@@ -227,23 +235,34 @@ const qqGroup =
       </div>
     </section>
 
-    <section class="section faq-section">
+    <section class="section faq-section" aria-labelledby="faqTitle">
       <div class="section-head section-head--center">
-        <h2 class="section-title">常见问题</h2>
-        <p class="section-sub">关于本站收录与使用，常被问到的几个问题。</p>
+        <span class="faq-eyebrow">FAQ · 常见问答</span>
+        <h2 class="section-title" id="faqTitle">常见问题</h2>
+        <p class="section-sub">关于收录、使用与反馈，你想知道的都在这里。</p>
       </div>
       <div class="faq-list">
-        {faqList.map((item) => (
-          <details class="faq-item">
+        {faqList.map((item, i) => (
+          <details class="faq-item" name="home-faq" open={i === 0}>
             <summary class="faq-item__summary">
-              <span>{item.q}</span>
-              <svg class="faq-item__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M6 9l6 6 6-6" />
-              </svg>
+              <span class="faq-item__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <span class="faq-item__q">{item.q}</span>
+              <span class="faq-item__chev" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </span>
             </summary>
             <p class="faq-item__body">{item.a}</p>
           </details>
         ))}
+      </div>
+      <div class="faq-more">
+        <span>没找到想看的答案？</span>
+        <a class="faq-more__link" href="/about/">
+          去「关于本站」联系站长
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+        </a>
       </div>
     </section>
 
@@ -465,7 +484,8 @@ const qqGroup =
     // 主页搜索 / chips：跳转到导航页并带上关键词
     function goSearch(keyword) {
       const url = '/websites/' + (keyword ? `?q=${encodeURIComponent(keyword)}` : '');
-      window.location.href = url;
+      if (window.__siteLoader) window.__siteLoader.go(url);
+      else window.location.href = url;
     }
     const homeSearch = document.getElementById('homeSearch');
     const searchBtn = document.querySelector('.search-btn');
@@ -1239,55 +1259,222 @@ const qqGroup =
   .rank-no--top { color: #111827; font-weight: 600; }
 
   /* ---------- FAQ ---------- */
+  .faq-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(124, 92, 255, 0.1);
+    color: var(--brand);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    line-height: 1.5;
+  }
+
   .faq-list {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    max-width: 720px;
+    max-width: 780px;
     margin: 0 auto;
   }
 
   .faq-item {
-    background: var(--card-80);
-    border: 1px solid var(--white);
-    border-radius: 24px;
-    padding: 0 20px;
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.03), 0 6px 18px rgba(17, 24, 39, 0.04);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+
+  .faq-item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 18px;
+    bottom: 18px;
+    width: 3px;
+    border-radius: 999px;
+    background: var(--grad-text);
+    opacity: 0;
+    transform: scaleY(0.35);
+    transition: opacity 0.24s ease, transform 0.24s ease;
+  }
+
+  .faq-item:hover {
+    border-color: rgba(124, 92, 255, 0.26);
+    box-shadow: 0 10px 26px rgba(17, 24, 39, 0.06);
+  }
+
+  .faq-item[open] {
+    background: #ffffff;
+    border-color: rgba(124, 92, 255, 0.32);
+    box-shadow: 0 14px 34px rgba(124, 92, 255, 0.1);
+  }
+
+  .faq-item[open]::before {
+    opacity: 1;
+    transform: none;
   }
 
   .faq-item__summary {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 18px 0;
+    gap: 14px;
+    padding: 17px 20px 17px 22px;
     font-size: 15px;
-    font-weight: 600;
+    font-weight: 650;
     color: var(--text);
     cursor: pointer;
     list-style: none;
+    user-select: none;
   }
 
   .faq-item__summary::-webkit-details-marker {
     display: none;
   }
 
-  .faq-item__chev {
+  .faq-item__num {
+    display: grid;
+    place-items: center;
     flex: none;
-    width: 18px;
-    height: 18px;
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    background: rgba(124, 92, 255, 0.1);
+    color: var(--brand);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    font-variant-numeric: tabular-nums;
+    transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .faq-item[open] .faq-item__num {
+    background: linear-gradient(135deg, #7c5cff 0%, #e0569b 100%);
+    color: #ffffff;
+    box-shadow: 0 6px 14px rgba(124, 92, 255, 0.28);
+  }
+
+  .faq-item__q {
+    flex: 1;
+    min-width: 0;
+    line-height: 1.5;
+  }
+
+  .faq-item__chev {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(17, 24, 39, 0.04);
     color: var(--text-3);
-    transition: transform 0.2s ease;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .faq-item__chev svg {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.22s ease;
+  }
+
+  .faq-item:hover .faq-item__chev {
+    background: rgba(124, 92, 255, 0.1);
+    color: var(--brand);
   }
 
   .faq-item[open] .faq-item__chev {
+    background: rgba(124, 92, 255, 0.12);
+    color: var(--brand);
+  }
+
+  .faq-item[open] .faq-item__chev svg {
     transform: rotate(180deg);
   }
 
   .faq-item__body {
-    padding: 0 0 18px;
+    padding: 0 22px 19px 66px;
     font-size: 14px;
-    line-height: 1.75;
+    line-height: 1.8;
     color: var(--text-2);
+  }
+
+  .faq-item[open] .faq-item__body {
+    animation: faqAnswerIn 0.26s ease both;
+  }
+
+  @keyframes faqAnswerIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .faq-more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--text-3);
+  }
+
+  .faq-more__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--card-80);
+    border: 1px solid var(--white);
+    color: var(--brand);
+    font-weight: 600;
+    transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+  }
+
+  .faq-more__link svg {
+    width: 13px;
+    height: 13px;
+    transition: transform 0.16s ease;
+  }
+
+  .faq-more__link:hover {
+    background: #ffffff;
+    border-color: rgba(124, 92, 255, 0.3);
+  }
+
+  .faq-more__link:hover svg {
+    transform: translateX(2px);
+  }
+
+  @media (max-width: 520px) {
+    .faq-item__summary {
+      gap: 10px;
+      padding: 15px 14px 15px 16px;
+      font-size: 14.5px;
+    }
+
+    .faq-item__num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      font-size: 11px;
+    }
+
+    .faq-item__chev {
+      width: 26px;
+      height: 26px;
+    }
+
+    .faq-item__body {
+      padding: 0 16px 16px 52px;
+      font-size: 13.5px;
+    }
   }
 
   /* ---------- 统计条 ---------- */

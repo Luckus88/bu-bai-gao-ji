@@ -46,47 +46,49 @@ body {
   color: var(--about-text);
 }
 
-/* 顶部柔光：品牌紫 / 玫红 / 橙，取自站点渐变字色 */
+/* 顶部柔光：品牌紫 / 玫红 / 橙，取自站点渐变字色；淡色处理并上下渐隐，与顶部玻璃导航自然过渡 */
 .about-decor {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 540px;
+  height: 520px;
   overflow: hidden;
   pointer-events: none;
   z-index: 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, 0.18) 14%, #000 36%, #000 58%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, 0.18) 14%, #000 36%, #000 58%, transparent 100%);
 }
 
 .about-decor i {
   position: absolute;
   display: block;
   border-radius: 50%;
-  filter: blur(72px);
+  filter: blur(86px);
 }
 
 .about-decor__a {
-  width: 320px;
-  height: 320px;
-  left: calc(50% - 430px);
-  top: -150px;
-  background: rgba(124, 92, 255, 0.26);
+  width: 300px;
+  height: 300px;
+  left: calc(50% - 420px);
+  top: -120px;
+  background: rgba(124, 92, 255, 0.15);
 }
 
 .about-decor__b {
-  width: 260px;
-  height: 260px;
-  left: calc(50% + 110px);
-  top: -120px;
-  background: rgba(224, 86, 155, 0.18);
+  width: 240px;
+  height: 240px;
+  left: calc(50% + 120px);
+  top: -100px;
+  background: rgba(224, 86, 155, 0.09);
 }
 
 .about-decor__c {
-  width: 240px;
-  height: 240px;
+  width: 220px;
+  height: 220px;
   left: calc(50% - 60px);
-  top: 100px;
-  background: rgba(245, 158, 11, 0.14);
+  top: 130px;
+  background: rgba(245, 158, 11, 0.08);
 }
 
 .about-wrap {

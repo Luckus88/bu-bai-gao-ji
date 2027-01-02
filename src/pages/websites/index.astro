@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import SiteNav from '../../components/SiteNav.astro';
+import PageLoader from '../../components/PageLoader.astro';
 import '../../styles/websites.css';
 
 const websites = (await getCollection('websites', ({ data }) => !data.draft))
@@ -49,6 +50,7 @@ const categoriesJson = JSON.stringify(categories).replace(/</g, '\\u003c');
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
+    <PageLoader />
     <script is:inline>
       (function () {
         var ua = navigator.userAgent;
@@ -381,29 +383,9 @@ const categoriesJson = JSON.stringify(categories).replace(/</g, '\\u003c');
         if (!url) return;
         event.preventDefault();
         if (/^https?:/.test(url)) openModal(url);
+        else if (window.__siteLoader) window.__siteLoader.go(url);
         else window.location.href = url;
       });
-
-      function leavePage(url) {
-        document.body.classList.add('page-leaving');
-        setTimeout(() => {
-          window.location.href = url;
-        }, 180);
-      }
-
-      document.addEventListener('click', (event) => {
-        const link = event.target.closest('a[href]');
-        if (!link) return;
-        const href = link.getAttribute('href');
-        if (link.target === '_blank') return;
-        if (/^https?:/.test(href)) return;
-        if (!href || href[0] === '#' || href === 'javascript:void(0)') return;
-        event.preventDefault();
-        leavePage(href);
-      });
-
-      window.addEventListener('pagehide', () => document.body.classList.remove('page-leaving'));
-      window.addEventListener('pageshow', () => document.body.classList.remove('page-leaving'));
 
       const startDate = new Date('2026-12-01 00:00:00');
       const runtimeEl = document.getElementById('runTimeText');
