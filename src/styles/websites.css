@@ -97,29 +97,17 @@ html {
 }
 
 .websites-current-page {
-  font-weight: 700;
-  color: var(--websites-text);
+  font-weight: 400;
+  color: var(--websites-text-2);
 }
 
 .websites-hero {
-  padding: 18px 0 22px;
+  padding: 4px 0 18px;
   text-align: center;
 }
 
 .websites-search-wrap {
-  margin-top: 20px;
-}
-
-.websites-hero h1 {
-  font-size: clamp(26px, 4vw, 36px);
-  font-weight: 900;
-  letter-spacing: 0.5px;
-}
-
-.websites-hero p {
-  margin-top: 10px;
-  font-size: 15px;
-  color: var(--websites-text-2);
+  margin-top: 14px;
 }
 
 .websites-search-pill {
@@ -777,7 +765,7 @@ html {
   }
 
   .websites-hero {
-    padding: 14px 0 18px;
+    padding: 4px 0 18px;
   }
 
   .websites-search-pill {
