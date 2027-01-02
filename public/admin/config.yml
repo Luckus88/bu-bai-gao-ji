@@ -22,7 +22,7 @@ collections:
     delete: true
     slug: "{{slug}}"
     summary: "{{title}}"
-    sortable_fields: ["publishedAt", "sort", "title"]
+    sortable_fields: ["sort", "title"]
     view_filters:
       - label: "置顶推荐"
         field: featured
@@ -61,6 +61,7 @@ collections:
         name: featured
         widget: boolean
         default: false
+        hint: 打开后，该站点在列表里固定排到最前面（优先于排序数字）
       - label: 草稿（不显示在前台）
         name: draft
         widget: boolean
@@ -70,15 +71,7 @@ collections:
         widget: number
         value_type: int
         default: 100
-        hint: 数字越小越靠前
-      - label: 发布时间
-        name: publishedAt
-        widget: datetime
-        required: false
-      - label: 备注/正文
-        name: body
-        widget: markdown
-        required: false
+        hint: 数字越小越靠前，例如 1 排最前、100 靠后；置顶的站点优先于它
 
   - name: rewards
     label: 赞赏

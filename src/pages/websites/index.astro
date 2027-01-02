@@ -4,7 +4,12 @@ import SiteNav from '../../components/SiteNav.astro';
 import '../../styles/websites.css';
 
 const websites = (await getCollection('websites', ({ data }) => !data.draft))
-  .sort((a, b) => a.data.sort - b.data.sort);
+  .sort(
+    (a, b) =>
+      Number(b.data.featured ?? false) - Number(a.data.featured ?? false) ||
+      a.data.sort - b.data.sort ||
+      a.data.title.localeCompare(b.data.title, 'zh-Hans-CN')
+  );
 
 const siteData = websites.map((site) => {
   const rawIcon = site.data.icon || '';

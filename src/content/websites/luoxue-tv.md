@@ -7,5 +7,4 @@ icon: ""
 featured: true
 draft: false
 sort: 1
-publishedAt: ""
 ---

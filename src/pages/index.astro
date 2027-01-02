@@ -33,7 +33,12 @@ const chips = ['影视', '音乐', '壁纸', '工具'];
 
 // —— 图标墙：抓取在线导航收录站点的 favicon ——
 const wallSites = (await getCollection('websites', ({ data }) => !data.draft))
-  .sort((a, b) => a.data.sort - b.data.sort)
+  .sort(
+    (a, b) =>
+      Number(b.data.featured ?? false) - Number(a.data.featured ?? false) ||
+      a.data.sort - b.data.sort ||
+      a.data.title.localeCompare(b.data.title, 'zh-Hans-CN')
+  )
   .map((site) => {
     let host = '';
     try { host = new URL(site.data.url).hostname; } catch { host = ''; }
